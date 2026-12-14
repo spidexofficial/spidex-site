@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>SPIDEX — GRAM / UAH</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--line:#292929;--red:#ef3038;--muted:#a4a4a4;--white:#f4f4f4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#351012 0,transparent 36%),var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+header{max-width:1050px;margin:auto;padding:24px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.logo{font-weight:900;letter-spacing:3px;font-size:23px}.logo span{color:var(--red)}nav a{color:#ddd;text-decoration:none;margin-left:18px;font-size:13px}
+main{max-width:900px;margin:55px auto;padding:0 20px}.eyebrow{color:var(--red);letter-spacing:3px;font-size:11px;font-weight:bold}
+h1{font-size:clamp(34px,7vw,58px);margin:12px 0}.sub{color:var(--muted);line-height:1.6;max-width:620px}
+.card{background:linear-gradient(145deg,#191919,#101010);border:1px solid var(--line);border-radius:20px;padding:26px;margin-top:30px;box-shadow:0 18px 60px #0008}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px}.label{color:var(--muted);font-size:13px}.price{font-size:clamp(35px,8vw,52px);font-weight:800;margin:12px 0}.unit{font-size:15px;color:#bbb}
+.status{font-size:12px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:8px;height:8px;background:#54c785;border-radius:50%;margin-right:7px}
+button{background:var(--red);color:white;border:0;border-radius:10px;padding:12px 17px;font-weight:bold;cursor:pointer}button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.field{background:#0d0d0d;border:1px solid var(--line);padding:15px;border-radius:12px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:9px}.field input{width:100%;background:transparent;border:0;outline:0;color:white;font-size:22px}
+.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:18px}.source{color:#ddd}.error{color:#ff7777}.footer{max-width:900px;margin:30px auto 55px;padding:0 20px;color:#777;font-size:12px;line-height:1.6}
+@media(max-width:600px){header{padding:18px 16px}nav a{margin-left:10px;font-size:12px}main{margin-top:35px}.card{padding:20px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">SPI<span>D</span>EX</div><nav><a href="#course">Курс</a><a href="#calc">Калькулятор</a></nav></header>
+<main>
+<div class="eyebrow">ИНФОРМАЦИОННЫЙ ПРОЕКТ</div>
+<h1>GRAM <span style="color:var(--red)">/</span> UAH</h1>
+<p class="sub">Справочная котировка Gram к гривне с автоматическим обновлением. Данные предназначены для ознакомления и могут отличаться от цены в конкретном сервисе.</p>
+<section class="card" id="course">
+<div class="row"><div><div class="label">Текущая справочная цена</div><div class="price" id="price">Загрузка…</div><div class="unit">за 1 GRAM в UAH</div></div><button id="refresh">Обновить</button></div>
+<div class="status" id="status">Получаем котировку…</div>
+<div class="note">Источник: <a class="source" href="https://www.coingecko.com/en/coins/the-open-network" target="_blank" rel="noopener">CoinGecko — The Open Network</a>. Обозначение Gram используется кошельком Telegram Money для нативного токена сети TON; отображение рыночной котировки зависит от соответствия актива в источнике.</div>
+</section>
+<section class="card" id="calc">
+<div class="eyebrow">КАЛЬКУЛЯТОР</div><h2 style="margin:9px 0 5px">Ориентировочный пересчёт</h2>
+<div class="grid">
+<div class="field"><label for="gram">GRAM</label><input id="gram" type="number" min="0" step="any" value="1"></div>
+<div class="field"><label for="uah">UAH</label><input id="uah" type="number" min="0" step="any" placeholder="—"></div>
+</div>
+<div class="note">Калькулятор использует справочную цену выше. Это не предложение купить, продать или обменять актив.</div>
+</section>
+</main>
+<div class="footer">SPIDEX • Информационный демонстрационный сайт. Котировки могут задерживаться, быть недоступны или не совпадать с ценами сторонних сервисов. SPIDEX не проводит операции, не принимает средства и не хранит активы.</div>
+<script>
+let rate=null;
+const priceEl=document.getElementById('price'),statusEl=document.getElementById('status');
+const gram=document.getElementById('gram'),uah=document.getElementById('uah');
+function updateCalc(from){if(!Number.isFinite(rate)||rate<=0)return;
+ if(from==='gram'){const v=Number(gram.value);uah.value=gram.value===''?'':(v*rate).toFixed(2)}
+ else{const v=Number(uah.value);gram.value=uah.value===''?'':(v/rate).toFixed(6)}
+}
+gram.addEventListener('input',()=>updateCalc('gram'));uah.addEventListener('input',()=>updateCalc('uah'));
+async function loadPrice(){
+ const btn=document.getElementById('refresh');btn.disabled=true;statusEl.textContent='Обновляем данные…';statusEl.className='status';
+ try{
+  const response=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=the-open-network&vs_currencies=uah&include_last_updated_at=true',{cache:'no-store'});
+  if(!response.ok)throw new Error('Источник временно недоступен (HTTP '+response.status+')');
+  const data=await response.json();const item=data['the-open-network'];
+  if(!item||!Number.isFinite(item.uah))throw new Error('Источник не вернул цену в UAH');
+  rate=item.uah;priceEl.textContent=new Intl.NumberFormat('uk-UA',{style:'currency',currency:'UAH',maximumFractionDigits:2}).format(rate);
+  const stamp=item.last_updated_at?new Date(item.last_updated_at*1000):new Date();
+  statusEl.innerHTML='<span class="dot"></span>Обновлено: '+stamp.toLocaleString('ru-RU')+' · автообновление каждые 60 сек.';
+  updateCalc('gram');
+ }catch(e){statusEl.textContent=e.message+'. Попробуйте обновить позже.';statusEl.className='status error';priceEl.textContent='Нет данных';}
+ finally{btn.disabled=false;}
+}
+document.getElementById('refresh').addEventListener('click',loadPrice);
+loadPrice();setInterval(loadPrice,60000);
+</script>
+</body></html>

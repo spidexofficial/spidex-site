@@ -161,6 +161,18 @@ margin:auto;
 padding:45px 20px;
 }
 
+.maint-banner{
+display:none;
+margin-bottom:20px;
+padding:15px 18px;
+border-radius:14px;
+background:#2b1015;
+border:1px solid #ed344188;
+color:#ffb4b9;
+font-size:14px;
+line-height:1.5;
+}
+
 .hero{padding:28px 0 20px}
 
 .tag{
@@ -329,6 +341,21 @@ font-size:22px;
 min-width:0;
 }
 
+.calc-summary{
+margin-top:12px;
+padding:12px 14px;
+background:#0c0e13;
+border:1px solid var(--line);
+border-radius:12px;
+font-size:12px;
+color:var(--muted);
+display:flex;
+flex-direction:column;
+gap:5px;
+}
+
+.calc-summary b{color:var(--text)}
+
 .presets{
 display:flex;
 flex-wrap:wrap;
@@ -398,6 +425,11 @@ color:var(--green);
 background:#10271e;
 padding:7px 10px;
 border-radius:8px;
+}
+
+.online.off{
+color:#ff9aa1;
+background:#2c1217;
 }
 
 .chart-card{margin-top:18px}
@@ -511,6 +543,63 @@ gap:14px;
 
 .info-grid .card{padding:20px}
 
+.search-row{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:16px;
+}
+
+.search-input{
+flex:1;
+min-width:210px;
+background:#0b0d11;
+border:1px solid var(--line);
+border-radius:10px;
+padding:11px 14px;
+color:white;
+font-size:14px;
+outline:none;
+}
+
+.search-input:focus{border-color:var(--red)}
+
+.scam-item,.review-item{
+background:#0c0e13;
+border:1px solid var(--line);
+border-radius:14px;
+padding:16px;
+margin-bottom:12px;
+}
+
+.scam-item:last-child,.review-item:last-child{margin-bottom:0}
+
+.scam-meta,.review-meta{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:8px;
+font-size:12px;
+color:var(--muted);
+}
+
+.scam-lines{
+font-family:monospace,sans-serif;
+font-size:13px;
+line-height:1.65;
+white-space:pre-line;
+color:var(--text);
+}
+
+.review-text{
+font-size:14px;
+line-height:1.6;
+color:var(--text);
+margin:0;
+}
+
 .badge{
 display:inline-block;
 padding:5px 8px;
@@ -599,6 +688,10 @@ main{padding-top:30px}
 
 <main>
 
+<div class="maint-banner" id="maintBanner" data-i="maintBanner">
+🔴 Бот временно недоступен, извините за неудобства.
+</div>
+
 <section class="hero reveal" id="home">
 <div class="tag" data-i="tag">ИНФОРМАЦИОННЫЙ ЦЕНТР</div>
 <h1>SPIDEX<span style="color:var(--red)">.</span></h1>
@@ -607,10 +700,13 @@ main{padding-top:30px}
 </p>
 
 <div class="cta-row">
-<a class="btn-link btn-buy" href="https://t.me/SpidexExchangeBot" target="_blank" rel="noopener noreferrer" data-i="bot">
+<a class="btn-link btn-buy" id="botOrderLink" href="https://t.me/SpidexExchangeBot?start=order" target="_blank" rel="noopener noreferrer" data-i="botOrder">
+Оформить заявку в боте
+</a>
+<a class="btn-link btn-support" href="https://t.me/SpidexExchangeBot" target="_blank" rel="noopener noreferrer" data-i="bot">
 Открыть Telegram-бот
 </a>
-<a class="btn-link btn-support" href="https://t.me/spidex_support" target="_blank" rel="noopener noreferrer" data-i="support">
+<a class="btn-link btn-support" href="https://t.me/SpidexSupport" target="_blank" rel="noopener noreferrer" data-i="support">
 Поддержка
 </a>
 </div>
@@ -633,7 +729,7 @@ main{padding-top:30px}
 </div>
 
 <p class="small" id="updated"></p>
-<p class="small" data-i="sourceNote">Источник: CoinGecko. Данные могут быть задержаны.</p>
+<p class="small" id="sourceNote" data-i="sourceNote">Источник: SPIDEX / CoinGecko. Данные могут быть задержаны.</p>
 </section>
 
 <section class="card">
@@ -642,8 +738,8 @@ main{padding-top:30px}
 
 <div class="fields">
 <div class="field">
-<label for="coin" data-i="tonLabel">Количество TON</label>
-<input id="coin" type="number" min="0" step="any" value="1">
+<label for="coin" data-i="tonLabel">Количество TON (GRAM)</label>
+<input id="coin" type="number" min="0" step="any" value="13">
 </div>
 <div class="field">
 <label for="fiat" data-i="uahLabel">Сумма в UAH</label>
@@ -651,18 +747,23 @@ main{padding-top:30px}
 </div>
 </div>
 
+<div class="calc-summary" id="calcSummary">
+<div><span data-i="calcNoFee">Без комиссии:</span> <b id="calcNoFeeVal">—</b></div>
+<div><span data-i="calcWithFee">С учётом комиссии</span> (<b id="calcFeePct">3%</b>): <b id="calcWithFeeVal">—</b></div>
+<div><span data-i="calcFeeAmt">Размер комиссии:</span> <b id="calcFeeAmtVal">—</b></div>
+</div>
+
 <div class="presets">
-<button class="preset-btn active" data-ton="1">1 TON</button>
-<button class="preset-btn" data-ton="5">5 TON</button>
-<button class="preset-btn" data-ton="10">10 TON</button>
-<button class="preset-btn" data-ton="50">50 TON</button>
-<button class="preset-btn" data-ton="100">100 TON</button>
+<button class="preset-btn active" data-ton="13">13 GRAM</button>
+<button class="preset-btn" data-ton="50">50 GRAM</button>
+<button class="preset-btn" data-ton="100">100 GRAM</button>
+<button class="preset-btn" data-ton="500">500 GRAM</button>
 <button class="preset-btn" data-uah="1000">1 000 ₴</button>
 <button class="preset-btn" data-uah="5000">5 000 ₴</button>
 <button class="reset-btn" id="resetCalc" data-i="reset">Сброс</button>
 </div>
 
-<p class="small" data-i="calcNote">Расчёт использует котировку TON/UAH, а не гарантированный курс GRAM.</p>
+<p class="small" data-i="calcNote">Расчёт справочный и использует актуальный курс и комиссию сервиса SPIDEX.</p>
 </section>
 </div>
 
@@ -681,15 +782,15 @@ main{padding-top:30px}
 <div class="live-value" id="livePrice">—</div>
 </div>
 <div class="live-item">
-<div class="live-label" data-i="liveChange">Изменение за 24 часа</div>
-<div class="live-value" id="liveChange">—</div>
+<div class="live-label" data-i="liveFee">Комиссия бота</div>
+<div class="live-value" id="liveFee">3%</div>
 </div>
 <div class="live-item">
 <div class="live-label" data-i="liveUpdate">Последнее обновление</div>
 <div class="live-value" id="liveUpdate">—</div>
 </div>
 </div>
-<p class="small" data-i="liveNote">Данные предоставляются CoinGecko и могут отличаться от котировок других площадок.</p>
+<p class="small" data-i="liveNote">Данные синхронизируются с сервером SPIDEX и источниками котировок.</p>
 </section>
 
 <section class="card chart-card reveal">
@@ -717,7 +818,7 @@ main{padding-top:30px}
 <div class="benefit">
 <div class="benefit-icon">📊</div>
 <h3 data-i="benefit1Title">Актуальные данные</h3>
-<p data-i="benefit1Text">Справочная информация поступает из публичного источника CoinGecko.</p>
+<p data-i="benefit1Text">Курс, комиссия и статус сервиса синхронизируются с сервером SPIDEX.</p>
 </div>
 
 <div class="benefit">
@@ -736,6 +837,8 @@ main{padding-top:30px}
 
 <div class="tabs">
 <button class="tab active" data-target="learn" data-i="tabLearn">О GRAM</button>
+<button class="tab" data-target="scam" data-i="tabScam">Scam-list</button>
+<button class="tab" data-target="reviews" data-i="tabReviews">Отзывы</button>
 <button class="tab" data-target="marketinfo" data-i="tabData">Данные</button>
 <button class="tab" data-target="faq" data-i="tabFaq">Вопросы</button>
 <button class="tab" data-target="safety" data-i="tabSafety">Безопасность</button>
@@ -764,10 +867,46 @@ main{padding-top:30px}
 </div>
 </section>
 
+<section class="page" id="scam">
+<div class="card">
+<div class="tag">SCAM-LIST SPIDEX</div>
+<h2 data-i="scamTitle">Проверка и база Scam-list</h2>
+<p class="muted" data-i="scamDesc">Проверьте @username или числовой ID перед сделкой либо подайте заявку через Telegram-бот.</p>
+
+<div class="search-row">
+<input class="search-input" id="scamSearch" type="text" placeholder="@username или ID..." data-i-placeholder="scamPlaceholder">
+<button id="scamSearchBtn" data-i="scamSearchBtn">Найти</button>
+<button class="outline" id="scamReloadBtn" data-i="scamReloadBtn">Обновить список</button>
+<a class="btn-link btn-buy" href="https://t.me/SpidexExchangeBot?start=scam" target="_blank" rel="noopener noreferrer" data-i="scamSubmitLink">Подать заявку в боте</a>
+</div>
+
+<div id="scamListContainer">
+<p class="muted" data-i="scamLoading">Загрузка базы Scam-list…</p>
+</div>
+</div>
+</section>
+
+<section class="page" id="reviews">
+<div class="card">
+<div class="tag">REVIEWS</div>
+<h2 data-i="reviewsTitle">Одобренные отзывы</h2>
+<p class="muted" data-i="reviewsDesc">Отзывы пользователей, прошедшие проверку модератора в боте SPIDEX.</p>
+
+<div class="cta-row" style="margin-bottom:18px;margin-top:12px">
+<a class="btn-link btn-buy" href="https://t.me/SpidexExchangeBot?start=reviews" target="_blank" rel="noopener noreferrer" data-i="reviewLeaveLink">Оставить отзыв в боте</a>
+<button class="outline" id="reviewsReloadBtn" data-i="reviewsReloadBtn">Обновить отзывы</button>
+</div>
+
+<div id="reviewsContainer">
+<p class="muted" data-i="reviewsLoading">Загрузка отзывов…</p>
+</div>
+</div>
+</section>
+
 <section class="page" id="marketinfo">
 <div class="card">
 <h2 data-i="dataTitle">Как устроены данные</h2>
-<p class="muted" data-i="dataText">SPIDEX запрашивает публичную справочную котировку TON/UAH у CoinGecko.</p>
+<p class="muted" data-i="dataText">SPIDEX получает курс, комиссию и статус бота из Cloudflare Worker с резервным обращением к CoinGecko.</p>
 <p class="muted">
 <a href="https://www.coingecko.com/en/api/" target="_blank" rel="noopener" data-i="apiLink">Официальная информация об API CoinGecko</a>.
 </p>
@@ -781,11 +920,11 @@ main{padding-top:30px}
 <h3 data-i="faq1q">Почему курс может не загрузиться?</h3>
 <p class="muted" data-i="faq1a">Источник может ограничить запросы или быть временно недоступен.</p>
 
-<h3 data-i="faq2q">Это точная цена GRAM из Telegram?</h3>
-<p class="muted" data-i="faq2a">Нет. Сейчас отображается справочная цена TON/UAH.</p>
+<h3 data-i="faq2q">Учитывается ли комиссия сервиса?</h3>
+<p class="muted" data-i="faq2a">Да, калькулятор показывает сумму без комиссии и с учётом актуальной комиссии бота.</p>
 
 <h3 data-i="faq3q">Как часто обновляются данные?</h3>
-<p class="muted" data-i="faq3a">Автоматически не чаще одного раза в пять минут.</p>
+<p class="muted" data-i="faq3a">Автоматически при открытии страницы и по кнопке обновления.</p>
 </div>
 </section>
 
@@ -808,12 +947,12 @@ main{padding-top:30px}
 
 <div class="rule">
 <h3 data-i="rule2Title">2. Источники информации</h3>
-<p class="muted" data-i="rule2Text">Данные TON/UAH получаются из публичного API CoinGecko. Возможны задержки, ошибки и расхождения.</p>
+<p class="muted" data-i="rule2Text">Данные поступают из сервера SPIDEX и публичных API. Возможны задержки, ошибки и расхождения.</p>
 </div>
 
 <div class="rule">
 <h3 data-i="rule3Title">3. Различие активов</h3>
-<p class="muted" data-i="rule3Text">Котировка TON не является подтверждённой котировкой GRAM или другого токена.</p>
+<p class="muted" data-i="rule3Text">Котировка TON является справочной и может отличаться от условий конкретной заявки.</p>
 </div>
 
 <div class="rule">
@@ -837,375 +976,464 @@ SPIDEX • Информационный проект. Котировки нос�
 </footer>
 
 <script>
-const translations={
-ru:{
+const WORKER_URL = "https://spidex.spidexofficial.workers.dev";
+const COINGECKO_API = "https://api.coingecko.com/api/v3/simple/price?ids=the-open-network&vs_currencies=uah&include_last_updated_at=true&include_24hr_change=true";
+
+const translations = {
+ru: {
 navHome:"Главная",navMarket:"Курс",navLearn:"О GRAM",navFaq:"FAQ",
+maintBanner:"🔴 Бот временно недоступен, извините за неудобства.",
 tag:"ИНФОРМАЦИОННЫЙ ЦЕНТР",
-description:"Информация об обозначении GRAM, справочных котировках и цифровых активах. Простой интерфейс, прозрачные источники и время обновления данных.",
-bot:"Открыть Telegram-бот",support:"Поддержка",
+description:"Информация об обозначении GRAM, справочных котировках, комиссии и статусе сервиса SPIDEX.",
+botOrder:"Оформить заявку в боте",bot:"Открыть Telegram-бот",support:"Поддержка",
 reference:"СПРАВОЧНЫЕ ДАННЫЕ",priceDescription:"Ориентировочная котировка TON в гривнах.",
 unit:"UAH за 1 TON",refresh:"Обновить",copy:"Копировать курс",details:"Источник",
-sourceNote:"Источник: CoinGecko. Данные могут быть задержаны и отличаться от других сервисов.",
+sourceNote:"Источник: SPIDEX / CoinGecko. Данные могут быть задержаны.",
 calculatorTag:"КАЛЬКУЛЯТОР",calculatorTitle:"Пересчёт для ознакомления",
-tonLabel:"Количество TON",uahLabel:"Сумма в UAH",reset:"Сброс",
-calcNote:"Расчёт использует котировку TON/UAH, а не гарантированный курс GRAM.",
-liveTitle:"Рыночная информация",livePrice:"Текущий курс",
-liveChange:"Изменение за 24 часа",liveUpdate:"Последнее обновление",
-liveNote:"Данные предоставляются CoinGecko и могут отличаться от котировок других площадок.",
+tonLabel:"Количество TON (GRAM)",uahLabel:"Сумма в UAH",reset:"Сброс",
+calcNoFee:"Без комиссии:",calcWithFee:"С учётом комиссии",calcFeeAmt:"Размер комиссии:",
+calcNote:"Расчёт справочный и использует актуальный курс и комиссию бота.",
+liveTitle:"Рыночная информация",livePrice:"Текущий курс",liveFee:"Комиссия бота",liveUpdate:"Последнее обновление",
+liveNote:"Данные синхронизируются с сервером SPIDEX.",
 chartTag:"АНАЛИТИКА",chartTitle:"История котировки TON",
-chartDescription:"История цен, успешно полученных этим браузером. Данные накапливаются по мере обновления.",
+chartDescription:"История цен, успешно полученных этим браузером.",
 chartEmpty:"Пока недостаточно данных для графика",
 whyTag:"ПОЧЕМУ SPIDEX",whyTitle:"Просто. Понятно. Прозрачно.",
-benefit1Title:"Актуальные данные",benefit1Text:"Справочная информация поступает из публичного источника CoinGecko.",
+benefit1Title:"Актуальные данные",benefit1Text:"Курс, комиссия и статус сервиса синхронизируются с сервером SPIDEX.",
 benefit2Title:"Три языка",benefit2Text:"Интерфейс доступен на русском, украинском и английском языках.",
 benefit3Title:"Безопасность",benefit3Text:"Сайт не запрашивает seed-фразы, пароли и приватные ключи.",
-tabLearn:"О GRAM",tabData:"Данные",tabFaq:"Вопросы",tabSafety:"Безопасность",tabRules:"Правила",
+tabLearn:"О GRAM",tabScam:"Scam-list",tabReviews:"Отзывы",tabData:"Данные",tabFaq:"Вопросы",tabSafety:"Безопасность",tabRules:"Правила",
+scamTitle:"Проверка и база Scam-list",scamDesc:"Проверьте @username или числовой ID перед сделкой либо подайте заявку через Telegram-бот.",
+scamPlaceholder:"@username или ID...",scamSearchBtn:"Найти",scamReloadBtn:"Обновить список",
+scamSubmitLink:"Подать заявку в боте",scamLoading:"Загрузка базы Scam-list…",
+scamEmpty:"База Scam-list пока пуста.",scamNotFound:"Совпадений в базе Scam-list не найдено.",
+scamReason:"ПРИЧИНА",
+reviewsTitle:"Одобренные отзывы",reviewsDesc:"Отзывы пользователей, прошедшие проверку модератора в боте SPIDEX.",
+reviewLeaveLink:"Оставить отзыв в боте",reviewsReloadBtn:"Обновить отзывы",reviewsLoading:"Загрузка отзывов…",
+reviewsEmpty:"Одобренных отзывов пока нет.",
 learn1Title:"GRAM и TON",learn1:"Названия и обозначения в кошельках и сторонних сервисах могут отличаться. Перед использованием котировки важно сверить точный актив и его идентификатор.",
 learn2Title:"Что такое цена",learn2:"Рыночная цена агрегируется из торговых площадок. В разных сервисах она может немного отличаться из-за ликвидности и времени обновления.",
 learn3Title:"Почему бывают ошибки",learn3:"Публичные API могут ограничивать частоту запросов или временно не отвечать. Сайт сохраняет последнюю успешную котировку.",
-dataTitle:"Как устроены данные",dataText:"SPIDEX запрашивает публичную справочную котировку TON/UAH у CoinGecko. Запрос выполняется при открытии страницы, затем не чаще одного раза в пять минут.",
+dataTitle:"Как устроены данные",dataText:"SPIDEX получает курс, комиссию и статус бота из Cloudflare Worker с резервным обращением к CoinGecko.",
 apiLink:"Официальная информация об API CoinGecko",dataNote:"Последняя сохранённая цена отображается с отметкой о времени её получения.",
 faqTitle:"Частые вопросы",faq1q:"Почему курс может не загрузиться?",faq1a:"Источник может ограничить запросы или быть временно недоступен.",
-faq2q:"Это точная цена GRAM из Telegram?",faq2a:"Нет. Сейчас отображается справочная цена TON/UAH. Она не подтверждает отдельную рыночную цену GRAM.",
-faq3q:"Как часто обновляются данные?",faq3a:"Автоматически не чаще одного раза в пять минут.",
+faq2q:"Учитывается ли комиссия сервиса?",faq2a:"Да, калькулятор показывает сумму без комиссии и с учётом актуальной комиссии бота.",
+faq3q:"Как часто обновляются данные?",faq3a:"Автоматически при открытии страницы и по кнопке обновления.",
 safetyTitle:"Безопасность и ограничения",safety1:"SPIDEX в этой версии — информационный сайт. Он не проводит обмены, не принимает платежи, не подключает кошельки и не запрашивает секретные данные.",
-safety2:"Никому не передавайте seed-фразу, приватные ключи, пароли и коды подтверждения. Проверяйте адреса сайтов и источники самостоятельно.",
+safety2:"Никому не передавайте seed-фразу, приватные ключи, пароли и коды подтверждения.",
 rulesTitle:"Правила и условия",rule1Title:"1. Информационный характер",rule1Text:"Материалы сайта предназначены для ознакомления. Котировки не являются гарантией цены сделки.",
-rule2Title:"2. Источники информации",rule2Text:"Данные TON/UAH получаются из публичного API CoinGecko. Возможны задержки, ошибки и расхождения.",
-rule3Title:"3. Различие активов",rule3Text:"Котировка TON не является подтверждённой котировкой GRAM или другого токена.",
+rule2Title:"2. Источники информации",rule2Text:"Данные поступают из сервера SPIDEX и публичных API. Возможны задержки, ошибки и расхождения.",
+rule3Title:"3. Различие активов",rule3Text:"Котировка TON является справочной и может отличаться от условий конкретной заявки.",
 rule4Title:"4. Безопасность",rule4Text:"Не передавайте третьим лицам пароли, коды подтверждения, seed-фразы и приватные ключи.",
 rule5Title:"5. Ответственность",rule5Text:"Пользователь самостоятельно проверяет информацию и условия сторонних сервисов.",
 footer:"SPIDEX • Информационный проект. Котировки носят справочный характер и не являются финансовой рекомендацией или предложением совершить операцию.",
-loading:"Загрузка…",getting:"Получаем котировку…",saved:"Показана последняя сохранённая котировка.",
+loading:"Загрузка…",getting:"Получаем данные…",saved:"Показана последняя сохранённая котировка.",
 success:"Успешно обновлено",failed:"Не удалось обновить.",noPrice:"Не удалось получить цену.",
-limited:"Источник временно ограничил запросы (429).",copySuccess:"Курс скопирован!",
-copyError:"Не удалось скопировать курс.",next:"Следующее обновление доступно через",
-minutes:"мин.",sourceError:"Источник ответил ошибкой",noData:"Источник не вернул цену TON в UAH.",
-time:"Последнее обновление",offline:"НЕТ СВЯЗИ",online:"● ONLINE"
+copySuccess:"Курс скопирован!",copyError:"Не удалось скопировать курс.",
+time:"Последнее обновление",offline:"OFFLINE / OFF",online:"● ONLINE"
 },
 
-uk:{
+uk: {
 navHome:"Головна",navMarket:"Курс",navLearn:"Про GRAM",navFaq:"FAQ",
+maintBanner:"🔴 Бот тимчасово недоступний, вибачте за незручності.",
 tag:"ІНФОРМАЦІЙНИЙ ЦЕНТР",
-description:"Інформація про позначення GRAM, довідкові котирування та цифрові активи. Простий інтерфейс, прозорі джерела та час оновлення даних.",
-bot:"Відкрити Telegram-бот",support:"Підтримка",
+description:"Інформація про позначення GRAM, довідкові котирування, комісію та статус сервісу SPIDEX.",
+botOrder:"Оформити заявку в боті",bot:"Відкрити Telegram-бот",support:"Підтримка",
 reference:"ДОВІДКОВІ ДАНІ",priceDescription:"Орієнтовне котирування TON у гривнях.",
 unit:"UAH за 1 TON",refresh:"Оновити",copy:"Копіювати курс",details:"Джерело",
-sourceNote:"Джерело: CoinGecko. Дані можуть затримуватися та відрізнятися від інших сервісів.",
+sourceNote:"Джерело: SPIDEX / CoinGecko. Дані можуть затримуватися.",
 calculatorTag:"КАЛЬКУЛЯТОР",calculatorTitle:"Перерахунок для ознайомлення",
-tonLabel:"Кількість TON",uahLabel:"Сума в UAH",reset:"Скинути",
-calcNote:"Розрахунок використовує котирування TON/UAH, а не гарантований курс GRAM.",
-liveTitle:"Ринкова інформація",livePrice:"Поточний курс",
-liveChange:"Зміна за 24 години",liveUpdate:"Останнє оновлення",
-liveNote:"Дані надаються CoinGecko та можуть відрізнятися від котирувань інших майданчиків.",
+tonLabel:"Кількість TON (GRAM)",uahLabel:"Сума в UAH",reset:"Скинути",
+calcNoFee:"Без комісії:",calcWithFee:"З урахуванням комісії",calcFeeAmt:"Розмір комісії:",
+calcNote:"Розрахунок довідковий і використовує актуальний курс та комісію бота.",
+liveTitle:"Ринкова інформація",livePrice:"Поточний курс",liveFee:"Комісія бота",liveUpdate:"Останнє оновлення",
+liveNote:"Дані синхронізуються із сервером SPIDEX.",
 chartTag:"АНАЛІТИКА",chartTitle:"Історія котирування TON",
-chartDescription:"Історія цін, успішно отриманих цим браузером. Дані накопичуються під час оновлення.",
+chartDescription:"Історія цін, успішно отриманих цим браузером.",
 chartEmpty:"Поки недостатньо даних для графіка",
 whyTag:"ЧОМУ SPIDEX",whyTitle:"Просто. Зрозуміло. Прозоро.",
-benefit1Title:"Актуальні дані",benefit1Text:"Довідкова інформація надходить із публічного джерела CoinGecko.",
+benefit1Title:"Актуальні дані",benefit1Text:"Курс, комісія та статус сервісу синхронізуються із сервером SPIDEX.",
 benefit2Title:"Три мови",benefit2Text:"Інтерфейс доступний російською, українською та англійською мовами.",
 benefit3Title:"Безпека",benefit3Text:"Сайт не запитує seed-фрази, паролі та приватні ключі.",
-tabLearn:"Про GRAM",tabData:"Дані",tabFaq:"Питання",tabSafety:"Безпека",tabRules:"Правила",
+tabLearn:"Про GRAM",tabScam:"Scam-list",tabReviews:"Відгуки",tabData:"Дані",tabFaq:"Питання",tabSafety:"Безпека",tabRules:"Правила",
+scamTitle:"Перевірка та база Scam-list",scamDesc:"Перевірте @username або числовий ID перед угодою чи подайте заявку через Telegram-бот.",
+scamPlaceholder:"@username або ID...",scamSearchBtn:"Знайти",scamReloadBtn:"Оновити список",
+scamSubmitLink:"Подати заявку в боті",scamLoading:"Завантаження бази Scam-list…",
+scamEmpty:"База Scam-list поки порожня.",scamNotFound:"Збігів у базі Scam-list не знайдено.",
+scamReason:"ПРИЧИНА",
+reviewsTitle:"Схвалені відгуки",reviewsDesc:"Відгуки користувачів, які пройшли перевірку модератора в боті SPIDEX.",
+reviewLeaveLink:"Залишити відгук у боті",reviewsReloadBtn:"Оновити відгуки",reviewsLoading:"Завантаження відгуків…",
+reviewsEmpty:"Схвалених відгуків поки немає.",
 learn1Title:"GRAM і TON",learn1:"Назви та позначення в гаманцях і сторонніх сервісах можуть відрізнятися. Перед використанням котирування важливо перевірити точний актив та його ідентифікатор.",
 learn2Title:"Що таке ціна",learn2:"Ринкова ціна агрегується з торговельних майданчиків. У різних сервісах вона може трохи відрізнятися через ліквідність і час оновлення.",
 learn3Title:"Чому виникають помилки",learn3:"Публічні API можуть обмежувати частоту запитів або тимчасово не відповідати. Сайт зберігає останнє успішне котирування.",
-dataTitle:"Як працюють дані",dataText:"SPIDEX отримує публічне довідкове котирування TON/UAH від CoinGecko.",
+dataTitle:"Як працюють дані",dataText:"SPIDEX отримує курс, комісію та статус бота з Cloudflare Worker із резервним зверненням до CoinGecko.",
 apiLink:"Офіційна інформація про API CoinGecko",dataNote:"Остання збережена ціна відображається з позначкою часу її отримання.",
 faqTitle:"Поширені запитання",faq1q:"Чому курс може не завантажитися?",faq1a:"Джерело може обмежити запити або бути тимчасово недоступним.",
-faq2q:"Це точна ціна GRAM із Telegram?",faq2a:"Ні. Зараз відображається довідкова ціна TON/UAH. Вона не підтверджує окрему ринкову ціну GRAM.",
-faq3q:"Як часто оновлюються дані?",faq3a:"Автоматично не частіше одного разу на п'ять хвилин.",
+faq2q:"Чи враховується комісія сервісу?",faq2a:"Так, калькулятор показує суму без комісії та з урахуванням актуальної комісії бота.",
+faq3q:"Як часто оновлюються дані?",faq3a:"Автоматично при відкритті сторінки та за кнопкою оновлення.",
 safetyTitle:"Безпека та обмеження",safety1:"SPIDEX у цій версії — інформаційний сайт. Він не проводить обміни, не приймає платежі, не підключає гаманці та не запитує секретні дані.",
-safety2:"Нікому не передавайте seed-фразу, приватні ключі, паролі та коди підтвердження. Перевіряйте адреси сайтів і джерела самостійно.",
+safety2:"Нікому не передавайте seed-фразу, приватні ключі, паролі та коди підтвердження.",
 rulesTitle:"Правила та умови",rule1Title:"1. Інформаційний характер",rule1Text:"Матеріали сайту призначені для ознайомлення. Котирування не є гарантією ціни угоди.",
-rule2Title:"2. Джерела інформації",rule2Text:"Дані TON/UAH отримуються з публічного API CoinGecko. Можливі затримки, помилки та розбіжності.",
-rule3Title:"3. Різниця активів",rule3Text:"Котирування TON не є підтвердженим котируванням GRAM або іншого токена.",
+rule2Title:"2. Джерела інформації",rule2Text:"Дані надходять із сервера SPIDEX та публічних API. Можливі затримки, помилки та розбіжності.",
+rule3Title:"3. Різниця активів",rule3Text:"Котирування TON є довідковим і може відрізнятися від умов конкретної заявки.",
 rule4Title:"4. Безпека",rule4Text:"Не передавайте третім особам паролі, коди підтвердження, seed-фрази та приватні ключі.",
 rule5Title:"5. Відповідальність",rule5Text:"Користувач самостійно перевіряє інформацію та умови сторонніх сервісів.",
 footer:"SPIDEX • Інформаційний проєкт. Котирування мають довідковий характер і не є фінансовою рекомендацією або пропозицією здійснити операцію.",
-loading:"Завантаження…",getting:"Отримуємо котирування…",saved:"Показано останнє збережене котирування.",
+loading:"Завантаження…",getting:"Отримуємо дані…",saved:"Показано останнє збережене котирування.",
 success:"Успішно оновлено",failed:"Не вдалося оновити.",noPrice:"Не вдалося отримати ціну.",
-limited:"Джерело тимчасово обмежило запити (429).",copySuccess:"Курс скопійовано!",
-copyError:"Не вдалося скопіювати курс.",next:"Наступне оновлення доступне через",
-minutes:"хв.",sourceError:"Джерело відповіло помилкою",noData:"Джерело не повернуло ціну TON в UAH.",
-time:"Останнє оновлення",offline:"НЕМАЄ ЗВ'ЯЗКУ",online:"● ONLINE"
+copySuccess:"Курс скопійовано!",copyError:"Не вдалося скопіювати курс.",
+time:"Останнє оновлення",offline:"OFFLINE / OFF",online:"● ONLINE"
 },
 
-en:{
+en: {
 navHome:"Home",navMarket:"Rate",navLearn:"About GRAM",navFaq:"FAQ",
+maintBanner:"🔴 The bot is temporarily unavailable, sorry for the inconvenience.",
 tag:"INFORMATION CENTER",
-description:"Information about GRAM, reference quotes and digital assets. A simple interface, transparent sources and data update times.",
-bot:"Open Telegram bot",support:"Support",
+description:"Information about GRAM, reference quotes, fee and service status for SPIDEX.",
+botOrder:"Submit request in bot",bot:"Open Telegram bot",support:"Support",
 reference:"REFERENCE DATA",priceDescription:"Indicative TON price in Ukrainian hryvnia.",
 unit:"UAH per 1 TON",refresh:"Refresh",copy:"Copy rate",details:"Source",
-sourceNote:"Source: CoinGecko. Data may be delayed or differ from other services.",
+sourceNote:"Source: SPIDEX / CoinGecko. Data may be delayed.",
 calculatorTag:"CALCULATOR",calculatorTitle:"Currency calculator",
-tonLabel:"TON amount",uahLabel:"Amount in UAH",reset:"Reset",
-calcNote:"This calculator uses the TON/UAH quote, not a guaranteed GRAM exchange rate.",
-liveTitle:"Market information",livePrice:"Current rate",
-liveChange:"24-hour change",liveUpdate:"Last update",
-liveNote:"Data is provided by CoinGecko and may differ from quotes on other platforms.",
+tonLabel:"TON (GRAM) amount",uahLabel:"Amount in UAH",reset:"Reset",
+calcNoFee:"Without fee:",calcWithFee:"With fee",calcFeeAmt:"Fee amount:",
+calcNote:"Reference calculation using the live rate and fee from SPIDEX.",
+liveTitle:"Market information",livePrice:"Current rate",liveFee:"Bot fee",liveUpdate:"Last update",
+liveNote:"Data is synced with the SPIDEX server.",
 chartTag:"ANALYTICS",chartTitle:"TON price history",
-chartDescription:"Prices successfully retrieved by this browser. History accumulates as updates are received.",
+chartDescription:"Prices successfully retrieved by this browser.",
 chartEmpty:"Not enough data for a chart yet",
 whyTag:"WHY SPIDEX",whyTitle:"Simple. Clear. Transparent.",
-benefit1Title:"Current data",benefit1Text:"Reference information comes from the public CoinGecko source.",
+benefit1Title:"Current data",benefit1Text:"Rate, fee and service status sync with the SPIDEX server.",
 benefit2Title:"Three languages",benefit2Text:"The interface is available in Russian, Ukrainian and English.",
 benefit3Title:"Security",benefit3Text:"The website does not request seed phrases, passwords or private keys.",
-tabLearn:"About GRAM",tabData:"Data",tabFaq:"Questions",tabSafety:"Security",tabRules:"Rules",
+tabLearn:"About GRAM",tabScam:"Scam-list",tabReviews:"Reviews",tabData:"Data",tabFaq:"Questions",tabSafety:"Security",tabRules:"Rules",
+scamTitle:"Scam-list check & database",scamDesc:"Check @username or numeric ID before a deal or submit a report via the Telegram bot.",
+scamPlaceholder:"@username or ID...",scamSearchBtn:"Search",scamReloadBtn:"Reload list",
+scamSubmitLink:"Submit report in bot",scamLoading:"Loading Scam-list…",
+scamEmpty:"Scam-list is empty.",scamNotFound:"No matches found in Scam-list.",
+scamReason:"REASON",
+reviewsTitle:"Approved reviews",reviewsDesc:"User reviews approved by moderators in the SPIDEX bot.",
+reviewLeaveLink:"Leave a review in bot",reviewsReloadBtn:"Reload reviews",reviewsLoading:"Loading reviews…",
+reviewsEmpty:"No approved reviews yet.",
 learn1Title:"GRAM and TON",learn1:"Names and symbols in wallets and third-party services may differ. Always verify the exact asset and its identifier before using a quote.",
 learn2Title:"What is a price?",learn2:"Market prices are aggregated from trading platforms. They may vary between services due to liquidity and update times.",
 learn3Title:"Why errors happen",learn3:"Public APIs may limit request frequency or become temporarily unavailable. The website saves the last successful quote.",
-dataTitle:"How the data works",dataText:"SPIDEX retrieves a public TON/UAH reference quote from CoinGecko.",
+dataTitle:"How the data works",dataText:"SPIDEX retrieves rate, fee and bot status from Cloudflare Worker with CoinGecko fallback.",
 apiLink:"Official CoinGecko API information",dataNote:"The last saved price is displayed with the time it was received.",
 faqTitle:"Frequently asked questions",faq1q:"Why might the rate fail to load?",faq1a:"The source may limit requests or be temporarily unavailable.",
-faq2q:"Is this the exact GRAM price from Telegram?",faq2a:"No. The current display shows a reference TON/UAH price. It does not confirm a separate market price for GRAM.",
-faq3q:"How often is the data updated?",faq3a:"Automatically, no more than once every five minutes.",
+faq2q:"Is the service fee included?",faq2a:"Yes, the calculator displays amounts without fee and with the current bot fee.",
+faq3q:"How often is the data updated?",faq3a:"Automatically when opening the page and via the refresh button.",
 safetyTitle:"Security and limitations",safety1:"In this version, SPIDEX is an informational website. It does not perform exchanges, accept payments, connect wallets or request secret information.",
-safety2:"Never share your seed phrase, private keys, passwords or verification codes. Check website addresses and sources independently.",
+safety2:"Never share your seed phrase, private keys, passwords or verification codes.",
 rulesTitle:"Rules and conditions",rule1Title:"1. Informational purpose",rule1Text:"The website materials are for informational purposes. Quotes do not guarantee a transaction price.",
-rule2Title:"2. Information sources",rule2Text:"TON/UAH data is obtained from the public CoinGecko API. Delays, errors and discrepancies are possible.",
-rule3Title:"3. Different assets",rule3Text:"A TON quote is not a confirmed quote for GRAM or another token.",
+rule2Title:"2. Information sources",rule2Text:"Data comes from the SPIDEX server and public APIs. Delays and discrepancies are possible.",
+rule3Title:"3. Different assets",rule3Text:"A TON quote is for reference and may differ from specific request terms.",
 rule4Title:"4. Security",rule4Text:"Do not share passwords, verification codes, seed phrases or private keys with third parties.",
 rule5Title:"5. Responsibility",rule5Text:"Users should independently verify information and third-party service conditions.",
 footer:"SPIDEX • Informational project. Quotes are for reference only and do not constitute financial advice or an offer to perform a transaction.",
-loading:"Loading…",getting:"Fetching quote…",saved:"Showing the last saved quote.",
+loading:"Loading…",getting:"Fetching data…",saved:"Showing the last saved quote.",
 success:"Successfully updated",failed:"Failed to update.",noPrice:"Unable to retrieve the price.",
-limited:"The source temporarily limited requests (429).",copySuccess:"Rate copied!",
-copyError:"Could not copy the rate.",next:"Next update available in",
-minutes:"min.",sourceError:"Source returned error",noData:"The source did not return a TON price in UAH.",
-time:"Last update",offline:"OFFLINE",online:"● ONLINE"
+copySuccess:"Rate copied!",copyError:"Could not copy the rate.",
+time:"Last update",offline:"OFFLINE / OFF",online:"● ONLINE"
 }
 };
 
-let currentLang=localStorage.getItem("spidex_language")||"ru";
+let currentLang = localStorage.getItem("spidex_language") || "ru";
 
 function t(key){
-return translations[currentLang][key]||translations.ru[key]||key;
+return translations[currentLang]?.[key] || translations.ru[key] || key;
+}
+
+function escapeHtml(str){
+return String(str ?? "").replace(/[&<>"]/g, c => ({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"
+}[c]));
 }
 
 function setLanguage(lang){
-if(!translations[lang])return;
-currentLang=lang;
-localStorage.setItem("spidex_language",lang);
-document.documentElement.lang=lang==="uk"?"uk":lang;
+if(!translations[lang]) return;
+currentLang = lang;
+localStorage.setItem("spidex_language", lang);
+document.documentElement.lang = lang;
 
 document.querySelectorAll("[data-i]").forEach(el=>{
-const key=el.dataset.i;
-if(translations[lang][key])el.textContent=translations[lang][key];
+const key = el.dataset.i;
+if(translations[lang][key]) el.textContent = translations[lang][key];
+});
+
+document.querySelectorAll("[data-i-placeholder]").forEach(el=>{
+const key = el.dataset.iPlaceholder;
+if(translations[lang][key]) el.placeholder = translations[lang][key];
 });
 
 document.querySelectorAll(".lang").forEach(btn=>{
-btn.classList.toggle("active",btn.dataset.lang===lang);
+btn.classList.toggle("active", btn.dataset.lang === lang);
 });
 
 updateTime();
+updateCalcSummary();
+renderScamList();
+renderReviews();
 }
 
 document.querySelectorAll(".lang").forEach(btn=>{
-btn.addEventListener("click",()=>setLanguage(btn.dataset.lang));
+btn.addEventListener("click", ()=>setLanguage(btn.dataset.lang));
 });
 
-const API="https://api.coingecko.com/api/v3/simple/price?ids=the-open-network&vs_currencies=uah&include_last_updated_at=true&include_24hr_change=true";
-const KEY="spidex_last_ton_uah_v4";
-const LAST="spidex_last_fetch_v4";
-const HISTORY="spidex_history_v4";
-const MIN_GAP=5*60*1000;
+const KEY = "spidex_last_ton_uah_v5";
+const HISTORY = "spidex_history_v5";
 
-let rate=null;
-let change24=null;
-let busy=false;
-let lastFetch=Number(localStorage.getItem(LAST)||0);
-let chartPeriod=1;
+let rate = null;
+let feePercent = 3;
+let botDisabled = false;
+let busy = false;
+let chartPeriod = 1;
+let scamItems = [];
+let reviewItems = [];
 
-const priceEl=document.getElementById("price");
-const statusEl=document.getElementById("status");
-const btn=document.getElementById("refresh");
-const coinInput=document.getElementById("coin");
-const fiatInput=document.getElementById("fiat");
+const priceEl = document.getElementById("price");
+const statusEl = document.getElementById("status");
+const btn = document.getElementById("refresh");
+const coinInput = document.getElementById("coin");
+const fiatInput = document.getElementById("fiat");
 
 function formatPrice(value){
 return new Intl.NumberFormat(
-currentLang==="en"?"en-US":"uk-UA",
-{style:"currency",currency:"UAH",maximumFractionDigits:2}
+currentLang === "en" ? "en-US" : "uk-UA",
+{ style:"currency", currency:"UAH", maximumFractionDigits:2 }
 ).format(value);
 }
 
+function formatNum(value, digits = 2){
+return Number(value).toLocaleString(
+currentLang === "en" ? "en-US" : "uk-UA",
+{ minimumFractionDigits:digits, maximumFractionDigits:digits }
+);
+}
+
+function updateMaintenanceBanner(){
+const banner = document.getElementById("maintBanner");
+const liveEl = document.getElementById("liveStatus");
+if(banner){
+banner.style.display = botDisabled ? "block" : "none";
+}
+if(liveEl){
+if(botDisabled){
+liveEl.textContent = t("offline");
+liveEl.className = "online off";
+}else{
+liveEl.textContent = t("online");
+liveEl.className = "online";
+}
+}
+}
+
+function updateFeeDisplay(){
+const feeText = `${feePercent}%`;
+const liveFeeEl = document.getElementById("liveFee");
+const calcFeePctEl = document.getElementById("calcFeePct");
+if(liveFeeEl) liveFeeEl.textContent = feeText;
+if(calcFeePctEl) calcFeePctEl.textContent = feeText;
+}
+
+function updateCalcSummary(){
+const amount = Number(coinInput.value);
+const noFeeEl = document.getElementById("calcNoFeeVal");
+const withFeeEl = document.getElementById("calcWithFeeVal");
+const feeAmtEl = document.getElementById("calcFeeAmtVal");
+
+if(!Number.isFinite(rate) || rate <= 0 || !Number.isFinite(amount) || amount <= 0){
+if(noFeeEl) noFeeEl.textContent = "—";
+if(withFeeEl) withFeeEl.textContent = "—";
+if(feeAmtEl) feeAmtEl.textContent = "—";
+return;
+}
+
+const gross = amount * rate;
+const feeAmt = gross * (feePercent / 100);
+const net = gross - feeAmt;
+
+if(noFeeEl) noFeeEl.textContent = `${formatNum(gross, 2)} UAH`;
+if(withFeeEl) withFeeEl.textContent = `${formatNum(net, 2)} UAH`;
+if(feeAmtEl) feeAmtEl.textContent = `${formatNum(feeAmt, 2)} UAH`;
+}
+
 function updateTime(){
-const saved=JSON.parse(localStorage.getItem(KEY)||"null");
-if(!saved)return;
-const date=new Date(saved.time);
-document.getElementById("updated").textContent=
-t("time")+": "+date.toLocaleString(currentLang==="en"?"en-US":currentLang==="uk"?"uk-UA":"ru-RU");
-document.getElementById("liveUpdate").textContent=
-date.toLocaleTimeString(currentLang==="en"?"en-US":"uk-UA",{hour:"2-digit",minute:"2-digit"});
+const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+if(!saved || !saved.time) return;
+const date = new Date(saved.time);
+const locale = currentLang === "en" ? "en-US" : currentLang === "uk" ? "uk-UA" : "ru-RU";
+document.getElementById("updated").textContent = t("time") + ": " + date.toLocaleString(locale);
+document.getElementById("liveUpdate").textContent = date.toLocaleTimeString(locale, { hour:"2-digit", minute:"2-digit" });
 }
 
 function updateLive(){
-if(rate===null)return;
-document.getElementById("livePrice").textContent=formatPrice(rate);
-const el=document.getElementById("liveChange");
-
-if(change24===null||!Number.isFinite(change24)){
-el.textContent="—";
-el.className="live-value";
-}else{
-el.textContent=(change24>0?"+":"")+change24.toFixed(2)+"%";
-el.className="live-value "+(change24>=0?"positive":"negative");
-}
+if(rate === null) return;
+document.getElementById("livePrice").textContent = formatPrice(rate);
+updateFeeDisplay();
+updateCalcSummary();
 }
 
 function syncPresets(){
-const ton=Number(coinInput.value);
-const uah=Number(fiatInput.value);
+const ton = Number(coinInput.value);
+const uah = Number(fiatInput.value);
 
 document.querySelectorAll(".preset-btn").forEach(b=>{
-const active=
-(b.dataset.ton!==undefined&&coinInput.value!==""&&Number(b.dataset.ton)===ton)||
-(b.dataset.uah!==undefined&&fiatInput.value!==""&&Number(b.dataset.uah)===uah);
-b.classList.toggle("active",active);
+const active =
+(b.dataset.ton !== undefined && coinInput.value !== "" && Number(b.dataset.ton) === ton) ||
+(b.dataset.uah !== undefined && fiatInput.value !== "" && Number(b.dataset.uah) === uah);
+b.classList.toggle("active", active);
 });
 }
 
 function calc(from){
 syncPresets();
-if(!Number.isFinite(rate)||rate<=0)return;
+if(!Number.isFinite(rate) || rate <= 0){
+updateCalcSummary();
+return;
+}
 
-if(from==="coin"){
-fiatInput.value=coinInput.value===""?"":(Number(coinInput.value)*rate).toFixed(2);
+if(from === "coin"){
+fiatInput.value = coinInput.value === "" ? "" : (Number(coinInput.value) * rate).toFixed(2);
 }else{
-coinInput.value=fiatInput.value===""?"":(Number(fiatInput.value)/rate).toFixed(6);
+coinInput.value = fiatInput.value === "" ? "" : (Number(fiatInput.value) / rate).toFixed(4);
 }
+updateCalcSummary();
 }
 
-coinInput.addEventListener("input",()=>calc("coin"));
-fiatInput.addEventListener("input",()=>calc("fiat"));
+coinInput.addEventListener("input", ()=>calc("coin"));
+fiatInput.addEventListener("input", ()=>calc("fiat"));
 
 document.querySelectorAll(".preset-btn").forEach(b=>{
-b.addEventListener("click",()=>{
-if(b.dataset.ton!==undefined){
-coinInput.value=b.dataset.ton;
+b.addEventListener("click", ()=>{
+if(b.dataset.ton !== undefined){
+coinInput.value = b.dataset.ton;
 calc("coin");
 }
-if(b.dataset.uah!==undefined){
-fiatInput.value=b.dataset.uah;
+if(b.dataset.uah !== undefined){
+fiatInput.value = b.dataset.uah;
 calc("fiat");
 }
 });
 });
 
-document.getElementById("resetCalc").addEventListener("click",()=>{
-coinInput.value="";
-fiatInput.value="";
+document.getElementById("resetCalc").addEventListener("click", ()=>{
+coinInput.value = "";
+fiatInput.value = "";
 syncPresets();
+updateCalcSummary();
 });
 
 function getHistory(){
-try{return JSON.parse(localStorage.getItem(HISTORY)||"[]");}
-catch(e){return [];}
+try{ return JSON.parse(localStorage.getItem(HISTORY) || "[]"); }
+catch(e){ return []; }
 }
 
 function saveHistory(value){
-let history=getHistory();
-const now=Date.now();
+let history = getHistory();
+const now = Date.now();
+if(history.length && now - history[history.length - 1].time < 60000) return;
 
-if(history.length&&now-history[history.length-1].time<MIN_GAP)return;
-
-history.push({time:now,rate:value});
-history=history.slice(-8640);
-localStorage.setItem(HISTORY,JSON.stringify(history));
+history.push({ time:now, rate:value });
+history = history.slice(-8640);
+localStorage.setItem(HISTORY, JSON.stringify(history));
 }
 
 function drawChart(){
-const canvas=document.getElementById("chart");
-const ctx=canvas.getContext("2d");
-const rect=canvas.getBoundingClientRect();
-const dpr=window.devicePixelRatio||1;
+const canvas = document.getElementById("chart");
+const ctx = canvas.getContext("2d");
+const rect = canvas.getBoundingClientRect();
+const dpr = window.devicePixelRatio || 1;
 
-canvas.width=rect.width*dpr;
-canvas.height=rect.height*dpr;
-ctx.setTransform(dpr,0,0,dpr,0,0);
+canvas.width = rect.width * dpr;
+canvas.height = rect.height * dpr;
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-const w=rect.width;
-const h=rect.height;
-ctx.clearRect(0,0,w,h);
+const w = rect.width;
+const h = rect.height;
+ctx.clearRect(0, 0, w, h);
 
-const cutoff=Date.now()-chartPeriod*24*60*60*1000;
-const history=getHistory().filter(x=>x.time>=cutoff);
-const empty=document.getElementById("chartEmpty");
+const cutoff = Date.now() - chartPeriod * 24 * 60 * 60 * 1000;
+const history = getHistory().filter(x => x.time >= cutoff);
+const empty = document.getElementById("chartEmpty");
 
-if(history.length<2){
-empty.style.display="flex";
+if(history.length < 2){
+empty.style.display = "flex";
 return;
 }
 
-empty.style.display="none";
+empty.style.display = "none";
 
-const values=history.map(x=>x.rate);
-const min=Math.min(...values);
-const max=Math.max(...values);
-const range=max-min||1;
-const pad=18;
+const values = history.map(x => x.rate);
+const min = Math.min(...values);
+const max = Math.max(...values);
+const range = max - min || 1;
+const pad = 18;
 
-ctx.strokeStyle="#292d36";
-ctx.lineWidth=1;
+ctx.strokeStyle = "#292d36";
+ctx.lineWidth = 1;
 
-for(let i=0;i<4;i++){
-const y=pad+i*(h-pad*2)/3;
+for(let i = 0; i < 4; i++){
+const y = pad + i * (h - pad * 2) / 3;
 ctx.beginPath();
-ctx.moveTo(0,y);
-ctx.lineTo(w,y);
+ctx.moveTo(0, y);
+ctx.lineTo(w, y);
 ctx.stroke();
 }
 
-const points=values.map((v,i)=>({
-x:pad+i*(w-pad*2)/(values.length-1),
-y:h-pad-((v-min)/range)*(h-pad*2)
+const points = values.map((v, i)=>({
+x: pad + i * (w - pad * 2) / (values.length - 1),
+y: h - pad - ((v - min) / range) * (h - pad * 2)
 }));
 
 ctx.beginPath();
-points.forEach((p,i)=>{
-if(i===0)ctx.moveTo(p.x,p.y);
-else ctx.lineTo(p.x,p.y);
+points.forEach((p, i)=>{
+if(i === 0) ctx.moveTo(p.x, p.y);
+else ctx.lineTo(p.x, p.y);
 });
 
-ctx.strokeStyle="#ed3441";
-ctx.lineWidth=2.5;
+ctx.strokeStyle = "#ed3441";
+ctx.lineWidth = 2.5;
 ctx.stroke();
 
-const gradient=ctx.createLinearGradient(0,pad,0,h);
-gradient.addColorStop(0,"rgba(237,52,65,0.25)");
-gradient.addColorStop(1,"rgba(237,52,65,0)");
+const gradient = ctx.createLinearGradient(0, pad, 0, h);
+gradient.addColorStop(0, "rgba(237,52,65,0.25)");
+gradient.addColorStop(1, "rgba(237,52,65,0)");
 
-ctx.lineTo(points[points.length-1].x,h);
-ctx.lineTo(points[0].x,h);
+ctx.lineTo(points[points.length - 1].x, h);
+ctx.lineTo(points[0].x, h);
 ctx.closePath();
-ctx.fillStyle=gradient;
+ctx.fillStyle = gradient;
 ctx.fill();
 
-const last=points[points.length-1];
+const last = points[points.length - 1];
 ctx.beginPath();
-ctx.arc(last.x,last.y,4,0,Math.PI*2);
-ctx.fillStyle="#ed3441";
+ctx.arc(last.x, last.y, 4, 0, Math.PI * 2);
+ctx.fillStyle = "#ed3441";
 ctx.fill();
 }
 
 document.querySelectorAll(".period").forEach(b=>{
-b.addEventListener("click",()=>{
-chartPeriod=Number(b.dataset.period);
-document.querySelectorAll(".period").forEach(x=>x.classList.toggle("active",x===b));
+b.addEventListener("click", ()=>{
+chartPeriod = Number(b.dataset.period);
+document.querySelectorAll(".period").forEach(x=>x.classList.toggle("active", x === b));
 drawChart();
 });
 });
 
 function showSaved(){
 try{
-const saved=JSON.parse(localStorage.getItem(KEY));
-if(saved&&Number.isFinite(saved.rate)){
-rate=saved.rate;
-change24=Number.isFinite(saved.change24)?saved.change24:null;
-priceEl.textContent=formatPrice(rate);
-statusEl.textContent=t("saved");
-statusEl.className="status";
+const saved = JSON.parse(localStorage.getItem(KEY));
+if(saved && Number.isFinite(saved.rate)){
+rate = saved.rate;
+if(Number.isFinite(saved.feePercent)) feePercent = saved.feePercent;
+if(typeof saved.botDisabled === "boolean") botDisabled = saved.botDisabled;
+priceEl.textContent = formatPrice(rate);
+statusEl.textContent = t("saved");
+statusEl.className = "status";
+updateMaintenanceBanner();
 calc("coin");
 updateTime();
 updateLive();
@@ -1213,165 +1441,255 @@ updateLive();
 }catch(e){}
 }
 
-async function requestWithRetry(){
-let delay=1800;
-
-for(let attempt=0;attempt<3;attempt++){
+async function fetchFromWorkerOrFallback(){
 try{
-const response=await fetch(API,{cache:"no-store"});
-
-if(!response.ok){
-if((response.status===429||response.status>=500)&&attempt<2){
-await new Promise(r=>setTimeout(r,delay));
-delay*=2;
-continue;
-}
-throw new Error(response.status===429?t("limited"):t("sourceError")+" "+response.status);
-}
-
-const data=await response.json();
-const item=data?.["the-open-network"];
-const value=item?.uah;
-
-if(!Number.isFinite(value)||value<=0)throw new Error(t("noData"));
-
-return{
-rate:value,
-change24:Number.isFinite(item.uah_24h_change)?item.uah_24h_change:null,
-time:(item.last_updated_at||Math.floor(Date.now()/1000))*1000
+const res = await fetch(`${WORKER_URL}/api/public`, { cache:"no-store" });
+if(res.ok){
+const data = await res.json();
+if(data && data.success && Number(data.uah) > 0){
+return {
+rate: Number(data.uah),
+feePercent: Number.isFinite(Number(data.feePercent)) ? Number(data.feePercent) : 3,
+botDisabled: Boolean(data.botDisabled),
+source: data.source || "SPIDEX Worker",
+time: data.updated ? Date.parse(data.updated) : Date.now()
 };
+}
+}
+}catch(_){}
 
-}catch(error){
-if(attempt===2)throw error;
-if(error instanceof TypeError){
-await new Promise(r=>setTimeout(r,delay));
-delay*=2;
-}else{
-throw error;
-}
-}
-}
-}
+const cgRes = await fetch(COINGECKO_API, { cache:"no-store" });
+if(!cgRes.ok) throw new Error("HTTP " + cgRes.status);
+const cgData = await cgRes.json();
+const val = Number(cgData?.["the-open-network"]?.uah);
+if(!Number.isFinite(val) || val <= 0) throw new Error("Invalid rate");
 
-async function load(force=false){
-if(busy)return;
-
-if(!force&&Date.now()-lastFetch<MIN_GAP){
-const remaining=Math.ceil((MIN_GAP-(Date.now()-lastFetch))/60000);
-statusEl.textContent=t("next")+" "+remaining+" "+t("minutes");
-return;
+return {
+rate: val,
+feePercent,
+botDisabled,
+source: "CoinGecko",
+time: (cgData?.["the-open-network"]?.last_updated_at || Math.floor(Date.now() / 1000)) * 1000
+};
 }
 
-busy=true;
-btn.disabled=true;
-statusEl.textContent=t("getting");
-statusEl.className="status";
+async function load(){
+if(busy) return;
+busy = true;
+btn.disabled = true;
+statusEl.textContent = t("getting");
+statusEl.className = "status";
 
 try{
-const result=await requestWithRetry();
+const result = await fetchFromWorkerOrFallback();
+rate = result.rate;
+feePercent = result.feePercent;
+botDisabled = result.botDisabled;
 
-rate=result.rate;
-change24=result.change24;
-lastFetch=Date.now();
-
-localStorage.setItem(LAST,String(lastFetch));
-localStorage.setItem(KEY,JSON.stringify(result));
+localStorage.setItem(KEY, JSON.stringify({
+rate,
+feePercent,
+botDisabled,
+time: result.time
+}));
 
 saveHistory(rate);
+updateMaintenanceBanner();
 
-priceEl.textContent=formatPrice(rate);
-statusEl.innerHTML='<span class="status-dot"></span>'+t("success");
-statusEl.className="status ok";
+priceEl.textContent = formatPrice(rate);
+statusEl.innerHTML = '<span class="status-dot"></span>' + t("success") + ` (${escapeHtml(result.source)})`;
+statusEl.className = "status ok";
 
-document.getElementById("liveStatus").textContent=t("online");
 updateTime();
 updateLive();
 calc("coin");
 drawChart();
-
 }catch(error){
-statusEl.textContent=(rate?t("failed"):t("noPrice"))+" "+error.message;
-statusEl.className="status bad";
-document.getElementById("liveStatus").textContent=t("offline");
+statusEl.textContent = (rate ? t("failed") : t("noPrice")) + " " + error.message;
+statusEl.className = "status bad";
 }finally{
-busy=false;
-btn.disabled=false;
+busy = false;
+btn.disabled = false;
 }
 }
 
-document.getElementById("refresh").addEventListener("click",()=>load(true));
+document.getElementById("refresh").addEventListener("click", load);
 
-document.getElementById("copy").addEventListener("click",async()=>{
+document.getElementById("copy").addEventListener("click", async()=>{
 if(!rate){
-statusEl.textContent=t("noPrice");
+statusEl.textContent = t("noPrice");
 return;
 }
 try{
-await navigator.clipboard.writeText("TON/UAH: "+rate.toFixed(2)+" UAH");
-statusEl.textContent=t("copySuccess");
-statusEl.className="status ok";
+await navigator.clipboard.writeText("TON/UAH: " + rate.toFixed(2) + " UAH");
+statusEl.textContent = t("copySuccess");
+statusEl.className = "status ok";
 }catch(e){
-statusEl.textContent=t("copyError");
-statusEl.className="status bad";
+statusEl.textContent = t("copyError");
+statusEl.className = "status bad";
 }
 });
 
-function activate(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
-document.querySelectorAll(".tab").forEach(tab=>tab.classList.toggle("active",tab.dataset.target===id));
+// ---------- SCAM-LIST & REVIEWS ----------
+
+function renderScamList(){
+const container = document.getElementById("scamListContainer");
+if(!container) return;
+
+const query = String(document.getElementById("scamSearch")?.value || "")
+.trim()
+.replace(/^@/, "")
+.toLowerCase();
+
+const filtered = query
+? scamItems.filter(it =>
+String(it.scamId || "").toLowerCase().includes(query) ||
+String(it.scamUsername || "").replace(/^@/, "").toLowerCase().includes(query)
+)
+: scamItems;
+
+if(!scamItems.length){
+container.innerHTML = `<p class="muted">${escapeHtml(t("scamEmpty"))}</p>`;
+return;
 }
 
-document.getElementById("details").addEventListener("click",()=>{
+if(!filtered.length){
+container.innerHTML = `<p class="muted">${escapeHtml(t("scamNotFound"))}</p>`;
+return;
+}
+
+container.innerHTML = filtered.map(it => {
+const uname = escapeHtml(it.scamUsername || "");
+const sid = escapeHtml(it.scamId || "");
+const reason = escapeHtml(it.reasonText || "");
+const code = it.code ? `<code>${escapeHtml(it.code)}</code>` : "";
+return (
+`<div class="scam-item">` +
+`<div class="scam-meta"><span>🚨 SPIDEX SCAM-LIST</span><span>${code}</span></div>` +
+`<div class="scam-lines">SKAMER - ${uname}\nid - [${sid}]\n\n${escapeHtml(t("scamReason"))} - ${reason}</div>` +
+`</div>`
+);
+}).join("");
+}
+
+async function loadScamList(){
+const container = document.getElementById("scamListContainer");
+if(container && !scamItems.length){
+container.innerHTML = `<p class="muted">${escapeHtml(t("scamLoading"))}</p>`;
+}
+try{
+const res = await fetch(`${WORKER_URL}/api/scam`, { cache:"no-store" });
+const data = await res.json();
+if(data && data.success && Array.isArray(data.items)){
+scamItems = data.items;
+}
+}catch(_){}
+renderScamList();
+}
+
+function renderReviews(){
+const container = document.getElementById("reviewsContainer");
+if(!container) return;
+
+if(!reviewItems.length){
+container.innerHTML = `<p class="muted">${escapeHtml(t("reviewsEmpty"))}</p>`;
+return;
+}
+
+container.innerHTML = reviewItems.map(r => {
+const num = escapeHtml(r.num ?? "");
+const uname = escapeHtml(r.username || "нет");
+const text = escapeHtml(r.text || "");
+return (
+`<div class="review-item">` +
+`<div class="review-meta"><b>#${num}</b><span>${uname}</span></div>` +
+`<p class="review-text">${text}</p>` +
+`</div>`
+);
+}).join("");
+}
+
+async function loadReviews(){
+const container = document.getElementById("reviewsContainer");
+if(container && !reviewItems.length){
+container.innerHTML = `<p class="muted">${escapeHtml(t("reviewsLoading"))}</p>`;
+}
+try{
+const res = await fetch(`${WORKER_URL}/api/reviews`, { cache:"no-store" });
+const data = await res.json();
+if(data && data.success && Array.isArray(data.items)){
+reviewItems = data.items;
+}
+}catch(_){}
+renderReviews();
+}
+
+document.getElementById("scamSearchBtn").addEventListener("click", renderScamList);
+document.getElementById("scamSearch").addEventListener("input", renderScamList);
+document.getElementById("scamReloadBtn").addEventListener("click", loadScamList);
+document.getElementById("reviewsReloadBtn").addEventListener("click", loadReviews);
+
+// ---------- NAVIGATION & TABS ----------
+
+function activate(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active", p.id === id));
+document.querySelectorAll(".tab").forEach(tab=>tab.classList.toggle("active", tab.dataset.target === id));
+if(id === "scam") loadScamList();
+if(id === "reviews") loadReviews();
+}
+
+document.getElementById("details").addEventListener("click", ()=>{
 activate("marketinfo");
-document.querySelector(".tabs").scrollIntoView({behavior:"smooth"});
+document.querySelector(".tabs").scrollIntoView({ behavior:"smooth" });
 });
 
 document.querySelectorAll(".tab").forEach(tab=>{
-tab.addEventListener("click",()=>activate(tab.dataset.target));
+tab.addEventListener("click", ()=>activate(tab.dataset.target));
 });
 
 document.querySelectorAll("nav a[data-page]").forEach(a=>{
-a.addEventListener("click",e=>{
+a.addEventListener("click", e=>{
 e.preventDefault();
-const id=a.dataset.page;
-
-if(id==="home"){
-window.scrollTo({top:0,behavior:"smooth"});
-}else if(id==="market"){
-document.getElementById("market").scrollIntoView({behavior:"smooth"});
+const id = a.dataset.page;
+if(id === "home"){
+window.scrollTo({ top:0, behavior:"smooth" });
+}else if(id === "market"){
+document.getElementById("market").scrollIntoView({ behavior:"smooth" });
 }else{
 activate(id);
-document.querySelector(".tabs").scrollIntoView({behavior:"smooth"});
+document.querySelector(".tabs").scrollIntoView({ behavior:"smooth" });
 }
 });
 });
 
-const observer=new IntersectionObserver(entries=>{
+const observer = new IntersectionObserver(entries=>{
 entries.forEach(entry=>{
 if(entry.isIntersecting){
 entry.target.classList.add("visible");
 observer.unobserve(entry.target);
 }
 });
-},{threshold:.08});
+}, { threshold:.08 });
 
 document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 
-window.addEventListener("resize",drawChart);
+window.addEventListener("resize", drawChart);
 
 setLanguage(currentLang);
 syncPresets();
 showSaved();
 drawChart();
 load();
+loadScamList();
+loadReviews();
 
-setInterval(()=>load(false),60000);
+setInterval(load, 120000);
 
-window.addEventListener("load",()=>{
+window.addEventListener("load", ()=>{
 setTimeout(()=>{
 document.getElementById("splash").classList.add("hide");
 document.body.classList.remove("loading");
-},700);
+}, 700);
 });
 </script>
 

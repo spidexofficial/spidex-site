@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://spidexofficial.github.io/spidex-site/sitemap.xml

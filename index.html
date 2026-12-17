@@ -205,6 +205,40 @@ font-size:14px;
 line-height:1.5;
 }
 
+#siteMaintenanceScreen{
+position:fixed;
+inset:0;
+z-index:10001;
+display:none;
+align-items:center;
+justify-content:center;
+padding:24px;
+background:radial-gradient(circle at 50% 0%,#4a1118 0,transparent 50%),#08090b;
+text-align:center;
+}
+
+#siteMaintenanceScreen.active{display:flex}
+
+.site-maintenance-card{
+max-width:460px;
+padding:34px 28px;
+border:1px solid var(--line);
+border-radius:20px;
+background:linear-gradient(145deg,#181b22,#101217);
+box-shadow:0 18px 55px #0008;
+}
+
+.site-maintenance-logo{
+margin-bottom:20px;
+font-size:24px;
+font-weight:900;
+letter-spacing:4px;
+}
+
+.site-maintenance-logo b{color:var(--red)}
+.site-maintenance-card h1{margin:0 0 12px;font-size:clamp(24px,6vw,34px)}
+.site-maintenance-card p{margin:0;color:var(--muted);line-height:1.6}
+
 .hero{padding:18px 0 10px}
 
 .tag{
@@ -746,6 +780,11 @@ color:#ff9aa1;
 background:#2c1217;
 }
 
+.online.unknown{
+color:var(--amber);
+background:#2a2210;
+}
+
 .steps-grid{
 display:grid;
 grid-template-columns:repeat(4,1fr);
@@ -1134,6 +1173,14 @@ main{padding-top:26px}
 <div class="splash-line"></div>
 </div>
 
+<div id="siteMaintenanceScreen" role="status" aria-live="polite">
+<div class="site-maintenance-card">
+<div class="site-maintenance-logo">SPI<b>D</b>EX</div>
+<h1 data-i="siteMaintenanceTitle">Сайт временно на обслуживании</h1>
+<p data-i="siteMaintenanceText">Мы скоро вернёмся. Попробуйте зайти немного позже.</p>
+</div>
+</div>
+
 <header>
 <div class="nav">
 <div class="logo">SPI<b>D</b>EX</div>
@@ -1167,6 +1214,8 @@ main{padding-top:26px}
 <p data-i="description">
 Информация об обозначении GRAM, справочных котировках, комиссии и статусе сервиса SPIDEX.
 </p>
+
+<div class="online unknown" id="heroBotStatus" data-i="botStatusChecking">⏳ Проверяем статус бота…</div>
 
 <div class="cta-row">
 <a class="btn-link btn-buy" id="botOrderLink" href="https://t.me/SpidexExchangeBot?start=order" target="_blank" rel="noopener noreferrer" data-i="botOrder">
@@ -1314,7 +1363,7 @@ main{padding-top:26px}
 <div class="tag">SPIDEX LIVE</div>
 <h2 data-i="liveTitle">Рыночная информация</h2>
 </div>
-<div class="online" id="liveStatus">● ONLINE</div>
+<div class="online unknown" id="liveStatus">⏳ Проверяем статус бота…</div>
 </div>
 
 <div class="live-grid">
@@ -1670,7 +1719,10 @@ shareSite:"🔗 Поделиться сайтом",siteCopied:"Ссылка на
 loading:"Загрузка…",getting:"Получаем данные…",saved:"Показана последняя сохранённая котировка.",
 success:"Успешно обновлено",failed:"Не удалось обновить.",noPrice:"Не удалось получить цену.",
 copySuccess:"Курс скопирован!",copyError:"Не удалось скопировать.",
-time:"Последнее обновление",offline:"OFFLINE / OFF",online:"● ONLINE"
+time:"Последнее обновление",offline:"OFFLINE / OFF",online:"● ONLINE",
+botOnline:"🟢 Бот включён",botOffline:"🔴 Бот выключен",
+botStatusChecking:"⏳ Проверяем статус бота…",botStatusUnknown:"⚠️ Статус бота неизвестен",
+siteMaintenanceTitle:"Сайт временно на обслуживании",siteMaintenanceText:"Мы скоро вернёмся. Попробуйте зайти немного позже."
 },
 uk: {
 navHome:"Головна",navMarket:"Курс",navLearn:"Про GRAM",navFaq:"FAQ",
@@ -1755,7 +1807,10 @@ shareSite:"🔗 Поділитися сайтом",siteCopied:"Посиланн�
 loading:"Завантаження…",getting:"Отримуємо дані…",saved:"Показано останнє збережене котирування.",
 success:"Успішно оновлено",failed:"Не вдалося оновити.",noPrice:"Не вдалося отримати ціну.",
 copySuccess:"Курс скопійовано!",copyError:"Не вдалося скопіювати.",
-time:"Останнє оновлення",offline:"OFFLINE / OFF",online:"● ONLINE"
+time:"Останнє оновлення",offline:"OFFLINE / OFF",online:"● ONLINE",
+botOnline:"🟢 Бот увімкнено",botOffline:"🔴 Бот вимкнено",
+botStatusChecking:"⏳ Перевіряємо статус бота…",botStatusUnknown:"⚠️ Статус бота невідомий",
+siteMaintenanceTitle:"Сайт тимчасово на обслуговуванні",siteMaintenanceText:"Ми скоро повернемося. Спробуйте зайти трохи пізніше."
 },
 en: {
 navHome:"Home",navMarket:"Rate",navLearn:"About GRAM",navFaq:"FAQ",
@@ -1840,7 +1895,10 @@ shareSite:"🔗 Share website",siteCopied:"Website link copied!",
 loading:"Loading…",getting:"Fetching data…",saved:"Showing the last saved quote.",
 success:"Successfully updated",failed:"Failed to update.",noPrice:"Unable to retrieve the price.",
 copySuccess:"Rate copied!",copyError:"Could not copy.",
-time:"Last update",offline:"OFFLINE / OFF",online:"● ONLINE"
+time:"Last update",offline:"OFFLINE / OFF",online:"● ONLINE",
+botOnline:"🟢 Bot is online",botOffline:"🔴 Bot is offline",
+botStatusChecking:"⏳ Checking bot status…",botStatusUnknown:"⚠️ Bot status is unavailable",
+siteMaintenanceTitle:"The site is under maintenance",siteMaintenanceText:"We’ll be back soon. Please try again later."
 }
 };
 
@@ -1850,6 +1908,8 @@ let scenarioShift = 0;
 let rate = null;
 let feePercent = 5;
 let botDisabled = false;
+let siteDisabled = false;
+let serviceStatusAvailable = false;
 let busy = false;
 let chartPeriod = 1;
 let scamItems = [];
@@ -1931,6 +1991,7 @@ function setLanguage(lang){
   if(sortBtn) sortBtn.textContent = reviewsSortDesc ? t("sortNew") : t("sortOld");
 
   updateAlertUI();
+  updateMaintenanceBanner();
   updateTime();
   updateCalcSummary();
   renderCalcHistory();
@@ -1964,10 +2025,41 @@ function getEffectiveRate(){
 function updateMaintenanceBanner(){
   const banner = document.getElementById("maintBanner");
   const liveEl = document.getElementById("liveStatus");
+  const heroEl = document.getElementById("heroBotStatus");
+  const siteScreen = document.getElementById("siteMaintenanceScreen");
   if(banner) banner.style.display = botDisabled ? "block" : "none";
+  const botStatusText = t(serviceStatusAvailable
+    ? (botDisabled ? "botOffline" : "botOnline")
+    : "botStatusUnknown");
   if(liveEl){
-    liveEl.textContent = botDisabled ? t("offline") : t("online");
-    liveEl.className = botDisabled ? "online off" : "online";
+    liveEl.textContent = botStatusText;
+    liveEl.className = serviceStatusAvailable ? (botDisabled ? "online off" : "online") : "online unknown";
+  }
+  if(heroEl){
+    heroEl.textContent = botStatusText;
+    heroEl.className = serviceStatusAvailable ? (botDisabled ? "online off" : "online") : "online unknown";
+  }
+  if(siteScreen) siteScreen.classList.toggle("active", siteDisabled);
+}
+
+async function loadServiceStatus(){
+  try{
+    const res = await fetch(`${WORKER_URL}/api/status`, { cache:"no-store" });
+    if(!res.ok){
+      if(!serviceStatusAvailable) updateMaintenanceBanner();
+      return;
+    }
+    const data = await res.json();
+    if(!data || data.success !== true){
+      if(!serviceStatusAvailable) updateMaintenanceBanner();
+      return;
+    }
+    botDisabled = Boolean(data.botDisabled);
+    siteDisabled = Boolean(data.siteDisabled);
+    serviceStatusAvailable = true;
+    updateMaintenanceBanner();
+  }catch(_){
+    if(!serviceStatusAvailable) updateMaintenanceBanner();
   }
 }
 
@@ -2734,9 +2826,17 @@ syncPresets();
 showSaved();
 renderCalcHistory();
 drawChart();
+loadServiceStatus();
 load();
 loadScamList();
 loadReviews();
+
+setInterval(()=>{
+  if(document.visibilityState === "visible") loadServiceStatus();
+}, 30_000);
+document.addEventListener("visibilitychange", ()=>{
+  if(document.visibilityState === "visible") loadServiceStatus();
+});
 
 // Keep the moderated scam list and reviews in sync with the bot.
 function refreshModeratedLists(){
@@ -2757,4 +2857,3 @@ window.addEventListener("load", ()=>{
 
 </body>
 </html>
-Фильтр файлов

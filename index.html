@@ -2738,6 +2738,15 @@ load();
 loadScamList();
 loadReviews();
 
+// Keep the moderated scam list and reviews in sync with the bot.
+function refreshModeratedLists(){
+  if(document.visibilityState !== "visible") return;
+  loadScamList();
+  loadReviews();
+}
+setInterval(refreshModeratedLists, 60_000);
+document.addEventListener("visibilitychange", refreshModeratedLists);
+
 window.addEventListener("load", ()=>{
   setTimeout(()=>{
     document.getElementById("splash").classList.add("hide");

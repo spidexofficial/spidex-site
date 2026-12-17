@@ -30,9 +30,16 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 
+section[id],div[id]{
+scroll-margin-top:84px;
+}
+
 body{
 margin:0;
-background:radial-gradient(ellipse at 50% -20%,#4a1118 0,transparent 42%),var(--bg);
+background:
+  radial-gradient(circle at 15% 5%, rgba(237,52,65,0.14), transparent 36%),
+  radial-gradient(ellipse at 50% -20%, #4a1118 0, transparent 44%),
+  var(--bg);
 color:var(--text);
 font-family:Inter,Arial,sans-serif;
 }
@@ -90,19 +97,28 @@ from{transform:translateX(-120%)}
 to{transform:translateX(240%)}
 }
 
+@keyframes focusGlow{
+0%{box-shadow:0 0 0 0 rgba(237,52,65,0.55),0 18px 55px #0005;border-color:#ed3441}
+100%{box-shadow:0 0 0 12px rgba(237,52,65,0),0 18px 55px #0005;border-color:var(--line)}
+}
+
+.focus-highlight{
+animation:focusGlow 1.1s ease-out;
+}
+
 header{
 position:sticky;
 top:0;
-z-index:10;
-background:#090a0def;
-backdrop-filter:blur(14px);
+z-index:20;
+background:#090a0de6;
+backdrop-filter:blur(16px);
 border-bottom:1px solid var(--line);
 }
 
 .nav{
 max-width:1100px;
 margin:auto;
-padding:15px 20px;
+padding:14px 20px;
 display:flex;
 justify-content:space-between;
 align-items:center;
@@ -120,12 +136,12 @@ letter-spacing:3px;
 .nav-right{
 display:flex;
 align-items:center;
-gap:25px;
+gap:22px;
 }
 
 nav{
 display:flex;
-gap:18px;
+gap:6px;
 flex-wrap:wrap;
 }
 
@@ -133,10 +149,17 @@ nav a{
 font-size:13px;
 color:#d8dbe1;
 text-decoration:none;
+padding:6px 10px;
+border-radius:8px;
 transition:.2s;
 }
 
 nav a:hover{color:var(--red)}
+nav a.active{
+color:#fff;
+background:#231317;
+box-shadow:inset 0 0 0 1px #ed344166;
+}
 
 .languages{
 display:flex;
@@ -167,7 +190,7 @@ box-shadow:0 3px 12px #ed344155;
 main{
 max-width:1100px;
 margin:auto;
-padding:45px 20px;
+padding:38px 20px 46px;
 }
 
 .maint-banner{
@@ -182,7 +205,7 @@ font-size:14px;
 line-height:1.5;
 }
 
-.hero{padding:28px 0 12px}
+.hero{padding:18px 0 10px}
 
 .tag{
 color:var(--red);
@@ -192,9 +215,9 @@ letter-spacing:3px;
 }
 
 .hero h1{
-font-size:clamp(42px,8vw,75px);
+font-size:clamp(42px,8vw,72px);
 line-height:1;
-margin:14px 0;
+margin:12px 0;
 }
 
 .hero p{
@@ -207,7 +230,7 @@ line-height:1.7;
 display:flex;
 flex-wrap:wrap;
 gap:12px;
-margin-top:22px;
+margin-top:20px;
 }
 
 .btn-link{
@@ -236,8 +259,71 @@ color:white;
 border:1px solid #3a404d;
 }
 
+.quick-check{
+margin-top:18px;
+padding:14px 16px;
+border-radius:16px;
+background:linear-gradient(145deg,#151821,#101218);
+border:1px solid #2b303c;
+}
+
+.quick-check-title{
+font-size:12px;
+font-weight:800;
+color:#e5e7eb;
+margin-bottom:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.quick-check-form{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.quick-check-input{
+flex:1;
+min-width:190px;
+background:#0b0d11;
+border:1px solid var(--line);
+border-radius:10px;
+padding:10px 13px;
+color:#fff;
+font-size:13px;
+outline:none;
+}
+
+.quick-check-input:focus{border-color:var(--red)}
+
+.quick-check-result{
+margin-top:10px;
+font-size:12px;
+line-height:1.5;
+display:none;
+padding:9px 12px;
+border-radius:10px;
+}
+
+.quick-check-result.safe{
+display:block;
+background:#0f241c;
+border:1px solid #5bd49a66;
+color:var(--green);
+}
+
+.quick-check-result.danger{
+display:block;
+background:#2d1116;
+border:1px solid #ed344188;
+color:#ff9aa1;
+}
+
 .safety-checklist{
-margin-top:22px;
+margin-top:16px;
 padding:14px 16px;
 border-radius:14px;
 background:#101319;
@@ -262,7 +348,7 @@ line-height:1.45;
 display:grid;
 grid-template-columns:1.1fr .9fr;
 gap:18px;
-margin-top:26px;
+margin-top:24px;
 }
 
 .card{
@@ -335,6 +421,43 @@ border:1px solid #f5b94266;
 color:var(--amber);
 font-size:12px;
 font-weight:700;
+}
+
+.alert-box{
+margin-top:12px;
+padding:11px 12px;
+border-radius:12px;
+background:#0c0e13;
+border:1px solid var(--line);
+font-size:12px;
+}
+
+.alert-row{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+align-items:center;
+margin-top:7px;
+}
+
+.alert-input{
+width:120px;
+background:#08090b;
+border:1px solid var(--line);
+border-radius:8px;
+padding:7px 10px;
+color:#fff;
+font-size:12px;
+outline:none;
+}
+
+.alert-input:focus{border-color:var(--red)}
+
+.alert-triggered{
+margin-top:7px;
+color:var(--green);
+font-weight:700;
+display:none;
 }
 
 .status-dot{
@@ -440,6 +563,32 @@ outline:0;
 color:white;
 font-size:22px;
 min-width:0;
+}
+
+.scenarios-bar{
+display:flex;
+gap:6px;
+flex-wrap:wrap;
+align-items:center;
+margin-top:10px;
+font-size:11px;
+color:var(--muted);
+}
+
+.scen-btn{
+padding:5px 9px;
+border-radius:8px;
+background:#151821;
+border:1px solid var(--line);
+color:#cfd4de;
+font-size:11px;
+font-weight:700;
+}
+
+.scen-btn.active{
+background:#2c1419;
+border-color:var(--red);
+color:#ff9aa1;
 }
 
 .limit-warn{
@@ -628,6 +777,23 @@ margin-bottom:10px;
 .step-card h3{margin:0 0 6px;font-size:14px}
 .step-card p{margin:0;font-size:12px;color:var(--muted);line-height:1.55}
 
+.scam-schemes{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+margin-top:14px;
+}
+
+.scheme-card{
+background:#0c0e13;
+border:1px solid var(--line);
+border-radius:14px;
+padding:15px;
+}
+
+.scheme-card h3{margin:0 0 6px;font-size:14px;color:#ffb4b9}
+.scheme-card p{margin:0;font-size:12px;color:var(--muted);line-height:1.55}
+
 .chart-card{margin-top:18px}
 
 .chart-toolbar{
@@ -637,6 +803,12 @@ align-items:center;
 gap:10px;
 flex-wrap:wrap;
 margin:15px 0;
+}
+
+.chart-btns{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
 }
 
 .chart-wrap{
@@ -698,7 +870,7 @@ border-color:var(--red);
 display:grid;
 grid-template-columns:repeat(3,1fr);
 gap:14px;
-margin-top:35px;
+margin-top:24px;
 }
 
 .benefit{
@@ -730,7 +902,7 @@ line-height:1.6;
 display:flex;
 gap:8px;
 flex-wrap:wrap;
-margin:32px 0 14px;
+margin:30px 0 14px;
 }
 
 .tab{
@@ -881,8 +1053,8 @@ flex-wrap:wrap;
 
 .reveal{
 opacity:0;
-transform:translateY(18px);
-transition:opacity .6s,transform .6s;
+transform:translateY(16px);
+transition:opacity .55s,transform .55s;
 }
 
 .reveal.visible{
@@ -945,9 +1117,9 @@ transform:translateX(-50%) translateY(0);
 @media(max-width:760px){
 .nav{align-items:flex-start;flex-direction:column}
 .nav-right{width:100%;justify-content:space-between;gap:10px}
-nav{gap:13px}
-.grid,.info-grid,.benefits,.steps-grid,.fields,.live-grid,.safety-checklist{grid-template-columns:1fr}
-main{padding-top:30px}
+nav{gap:6px}
+.grid,.info-grid,.benefits,.steps-grid,.scam-schemes,.fields,.live-grid,.safety-checklist{grid-template-columns:1fr}
+main{padding-top:26px}
 .btn-link{width:100%}
 .chart-wrap{height:185px}
 .live-value{font-size:17px}
@@ -968,7 +1140,7 @@ main{padding-top:30px}
 
 <div class="nav-right">
 <nav>
-<a href="#home" data-page="home" data-i="navHome">Главная</a>
+<a href="#home" data-page="home" class="active" data-i="navHome">Главная</a>
 <a href="#market" data-page="market" data-i="navMarket">Курс</a>
 <a href="#learn" data-page="learn" data-i="navLearn">О GRAM</a>
 <a href="#faq" data-page="faq" data-i="navFaq">FAQ</a>
@@ -1008,6 +1180,18 @@ main{padding-top:30px}
 </a>
 </div>
 
+<div class="quick-check">
+<div class="quick-check-title">
+<span data-i="quickCheckTitle">🔎 Быстрая проверка перед сделкой (@username или ID)</span>
+<a href="#scam" id="openFullScamLink" style="color:var(--red);font-size:11px;text-decoration:none" data-i="openFullScam">Открыть полную базу →</a>
+</div>
+<div class="quick-check-form">
+<input class="quick-check-input" id="quickScamInput" type="text" placeholder="@username или числовой ID..." data-i-placeholder="scamPlaceholder">
+<button id="quickScamBtn" style="padding:10px 14px;font-size:12px" data-i="quickCheckBtn">Проверить</button>
+</div>
+<div class="quick-check-result" id="quickScamResult"></div>
+</div>
+
 <div class="safety-checklist">
 <div>🛡️ <span><b data-i="chk1Title">Сверяйте @username</b> — <span data-i="chk1Text">переходите в бот только по кнопкам с этого сайта.</span></span></div>
 <div>⚠️ <span><b data-i="chk2Title">Без «менеджеров» в ЛС</b> — <span data-i="chk2Text">мы не пишем первыми с левых аккаунтов.</span></span></div>
@@ -1035,6 +1219,17 @@ main{padding-top:30px}
 <button class="outline" id="details" data-i="details">Источник</button>
 </div>
 
+<div class="alert-box">
+<div style="font-weight:700;color:#e5e7eb" data-i="alertTitle">🔔 Оповещение о целевом курсе (UAH)</div>
+<div class="alert-row">
+<input class="alert-input" id="alertTargetInput" type="number" min="0" step="0.01" placeholder="Например 180">
+<button class="mini-btn" id="setAlertBtn" data-i="setAlert">Включить</button>
+<button class="mini-btn" id="clearAlertBtn" data-i="clearHist">Сброс</button>
+<span id="alertStatusText" style="color:var(--muted)"></span>
+</div>
+<div class="alert-triggered" id="alertTriggered"></div>
+</div>
+
 <div class="auto-row">
 <label style="display:flex;align-items:center;gap:7px;cursor:pointer">
 <input type="checkbox" id="autoRefreshToggle" checked style="accent-color:#ed3441">
@@ -1047,7 +1242,7 @@ main{padding-top:30px}
 <p class="small" id="sourceNote" data-i="sourceNote">Источник: SPIDEX / CoinGecko. Данные могут быть задержаны.</p>
 </section>
 
-<section class="card">
+<section class="card" id="calcCard">
 <div class="tag" data-i="calculatorTag">КАЛЬКУЛЯТОР</div>
 <h2 data-i="calculatorTitle">Пересчёт для ознакомления</h2>
 
@@ -1065,6 +1260,15 @@ main{padding-top:30px}
 <label for="fiat" data-i="uahLabel">Сумма в UAH</label>
 <input id="fiat" type="number" min="0" step="any" placeholder="—">
 </div>
+</div>
+
+<div class="scenarios-bar">
+<span data-i="scenLabel">Сценарий курса:</span>
+<button class="scen-btn" data-shift="-5">-5%</button>
+<button class="scen-btn" data-shift="-2">-2%</button>
+<button class="scen-btn active" data-shift="0">0%</button>
+<button class="scen-btn" data-shift="2">+2%</button>
+<button class="scen-btn" data-shift="5">+5%</button>
 </div>
 
 <div class="limit-warn" id="limitWarn"></div>
@@ -1104,7 +1308,7 @@ main{padding-top:30px}
 </section>
 </div>
 
-<section class="card reveal" style="margin-top:18px">
+<section class="card reveal" style="margin-top:18px" id="liveSection">
 <div class="live-heading">
 <div>
 <div class="tag">SPIDEX LIVE</div>
@@ -1130,7 +1334,7 @@ main{padding-top:30px}
 <p class="small" data-i="liveNote">Данные синхронизируются с сервером SPIDEX.</p>
 </section>
 
-<section class="card reveal" style="margin-top:18px">
+<section class="card reveal" style="margin-top:18px" id="howSection">
 <div class="tag" data-i="howTag">ПРОЦЕСС</div>
 <h2 data-i="howTitle">Как проходит обмен</h2>
 <div class="steps-grid">
@@ -1155,9 +1359,24 @@ main{padding-top:30px}
 <p data-i="step4Text">После проверки оплаты вы получаете средства на карту или кошелёк.</p>
 </div>
 </div>
+
+<div class="scam-schemes">
+<div class="scheme-card">
+<h3 data-i="sch1Title">Фейк-менеджеры в ЛС</h3>
+<p data-i="sch1Text">Мошенники пишут первыми от похожих ников и просят перевести деньги напрямую.</p>
+</div>
+<div class="scheme-card">
+<h3 data-i="sch2Title">Подмена символов в @username</h3>
+<p data-i="sch2Text">Всегда проверяйте точный @username и переходите по официальным кнопкам.</p>
+</div>
+<div class="scheme-card">
+<h3 data-i="sch3Title">Запрос кодов и сид-фраз</h3>
+<p data-i="sch3Text">Настоящий сервис никогда не просит пароли, коды входа и ключи кошелька.</p>
+</div>
+</div>
 </section>
 
-<section class="card chart-card reveal">
+<section class="card chart-card reveal" id="chartSection">
 <div class="tag" data-i="chartTag">АНАЛИТИКА</div>
 <h2 data-i="chartTitle">История котировки TON</h2>
 <p class="small" data-i="chartDescription">История цен, успешно полученных этим браузером. Наведите курсор на график, чтобы увидеть точку.</p>
@@ -1168,7 +1387,10 @@ main{padding-top:30px}
 <button class="period" data-period="7">7D</button>
 <button class="period" data-period="30">30D</button>
 </div>
+<div class="chart-btns">
+<button class="mini-btn" id="exportCsvBtn" data-i="exportCsv">⬇ CSV</button>
 <button class="mini-btn" id="clearChartBtn" data-i="clearChart">Очистить график</button>
+</div>
 </div>
 
 <div class="chart-wrap">
@@ -1178,8 +1400,8 @@ main{padding-top:30px}
 </div>
 </section>
 
-<section class="reveal">
-<div class="tag" style="margin-top:38px" data-i="whyTag">ПОЧЕМУ SPIDEX</div>
+<section class="reveal" id="whySection">
+<div class="tag" style="margin-top:30px" data-i="whyTag">ПОЧЕМУ SPIDEX</div>
 <h2 data-i="whyTitle">Просто. Понятно. Прозрачно.</h2>
 
 <div class="benefits">
@@ -1203,7 +1425,7 @@ main{padding-top:30px}
 </div>
 </section>
 
-<div class="tabs">
+<div class="tabs" id="infoTabs">
 <button class="tab active" data-target="learn" data-i="tabLearn">О GRAM</button>
 <button class="tab" data-target="scam" data-i="tabScam">Scam-list</button>
 <button class="tab" data-target="reviews" data-i="tabReviews">Отзывы</button>
@@ -1265,6 +1487,7 @@ main{padding-top:30px}
 
 <div class="search-row">
 <input class="search-input" id="reviewsSearch" type="text" placeholder="Поиск по тексту или @username..." data-i-placeholder="reviewsPlaceholder">
+<button class="outline" id="reviewsSortBtn" data-i="sortNew">Сначала новые</button>
 <button class="outline" id="reviewsClearBtn" data-i="scamClearBtn">Очистить</button>
 <button class="outline" id="reviewsReloadBtn" data-i="reviewsReloadBtn">Обновить отзывы</button>
 <a class="btn-link btn-buy" href="https://t.me/SpidexExchangeBot?start=reviews" target="_blank" rel="noopener noreferrer" data-i="reviewLeaveLink">Оставить отзыв в боте</a>
@@ -1370,17 +1593,24 @@ maintBanner:"🔴 Бот временно недоступен, извините
 tag:"ИНФОРМАЦИОННЫЙ ЦЕНТР",
 description:"Информация об обозначении GRAM, справочных котировках, комиссии и статусе сервиса SPIDEX.",
 botOrder:"Оформить заявку в боте",bot:"Открыть Telegram-бот",support:"Поддержка",
+quickCheckTitle:"🔎 Быстрая проверка перед сделкой (@username или ID)",openFullScam:"Открыть полную базу →",
+quickCheckBtn:"Проверить",
+quickFound:"🚨 Найдено совпадений в Scam-list: {n}. Будьте осторожны!",
+quickSafe:"✅ Совпадений в локально загруженной базе Scam-list не найдено.",
 chk1Title:"Сверяйте @username",chk1Text:"переходите в бот только по кнопкам с этого сайта.",
 chk2Title:"Без «менеджеров» в ЛС",chk2Text:"мы не пишем первыми с левых аккаунтов.",
 chk3Title:"Не давайте секреты",chk3Text:"никогда не передавайте seed-фразы, пароли и коды.",
 reference:"СПРАВОЧНЫЕ ДАННЫЕ",priceDescription:"Ориентировочная котировка TON в гривнах.",
 unit:"UAH за 1 TON",refresh:"Обновить",copy:"Копировать курс",details:"Источник",
 staleWarn:"⚠️ Данные старше 5 минут — нажмите «Обновить».",
+alertTitle:"🔔 Оповещение о целевом курсе (UAH)",setAlert:"Включить",
+alertActive:"Цель: {val} UAH",alertHit:"🔔 Курс достиг цели {val} UAH!",
 autoRefresh:"Автообновление",
 sourceNote:"Источник: SPIDEX / CoinGecko. Данные могут быть задержаны.",
 calculatorTag:"КАЛЬКУЛЯТОР",calculatorTitle:"Пересчёт для ознакомления",
 dirSell:"📤 GRAM → UAH",dirBuy:"📥 UAH → GRAM",
 tonLabel:"Количество TON (GRAM)",uahLabel:"Сумма в UAH",reset:"Сброс",
+scenLabel:"Сценарий курса:",
 calcNoFee:"Без комиссии:",calcWithFeeSell:"К получению",calcWithFeeBuy:"К оплате",
 calcFeeAmt:"Размер комиссии:",calcLimitLabel:"Лимит направления:",
 copyCalc:"📋 Копировать расчёт",saveCalc:"💾 В историю",calcCopied:"Расчёт скопирован!",
@@ -1396,8 +1626,12 @@ step1Title:"Расчёт",step1Text:"Выберите направление GRA
 step2Title:"Заявка",step2Text:"Нажмите кнопку оформления и заполните короткую форму в Telegram-боте SPIDEX.",
 step3Title:"Подтверждение",step3Text:"Администратор примет заявку и пришлёт точные реквизиты для перевода.",
 step4Title:"Выплата",step4Text:"После проверки оплаты вы получаете средства на карту или кошелёк.",
+sch1Title:"Фейк-менеджеры в ЛС",sch1Text:"Мошенники пишут первыми от похожих ников и просят перевести деньги напрямую.",
+sch2Title:"Подмена символов в @username",sch2Text:"Всегда проверяйте точный @username и переходите по официальным кнопкам.",
+sch3Title:"Запрос кодов и сид-фраз",sch3Text:"Настоящий сервис никогда не просит пароли, коды входа и ключи кошелька.",
 chartTag:"АНАЛИТИКА",chartTitle:"История котировки TON",
 chartDescription:"История цен, успешно полученных этим браузером. Наведите курсор на график, чтобы увидеть точку.",
+exportCsv:"⬇ CSV",csvEmpty:"Нет данных графика для экспорта.",csvExported:"CSV файл выгружен!",
 clearChart:"Очистить график",chartCleared:"История графика очищена.",
 chartEmpty:"Пока недостаточно данных для графика",
 whyTag:"ПОЧЕМУ SPIDEX",whyTitle:"Просто. Понятно. Прозрачно.",
@@ -1413,6 +1647,7 @@ scamReason:"ПРИЧИНА",scamCopy:"Копировать",scamCopied:"Запи
 shownOf:"Показано {a} из {b}",
 reviewsTitle:"Одобренные отзывы",reviewsDesc:"Отзывы пользователей, прошедшие проверку модератора в боте SPIDEX.",
 reviewsPlaceholder:"Поиск по тексту или @username...",
+sortNew:"Сначала новые",sortOld:"Сначала старые",
 reviewLeaveLink:"Оставить отзыв в боте",reviewsReloadBtn:"Обновить отзывы",reviewsLoading:"Загрузка отзывов…",
 reviewsEmpty:"Одобренных отзывов пока нет.",reviewsNotFound:"По вашему запросу отзывов не найдено.",
 learn1Title:"GRAM и TON",learn1:"Названия и обозначения в кошельках и сторонних сервисах могут отличаться. Перед использованием котировки важно сверить точный актив и его идентификатор.",
@@ -1443,17 +1678,24 @@ maintBanner:"🔴 Бот тимчасово недоступний, вибачт
 tag:"ІНФОРМАЦІЙНИЙ ЦЕНТР",
 description:"Інформація про позначення GRAM, довідкові котирування, комісію та статус сервісу SPIDEX.",
 botOrder:"Оформити заявку в боті",bot:"Відкрити Telegram-бот",support:"Підтримка",
+quickCheckTitle:"🔎 Швидка перевірка перед угодою (@username або ID)",openFullScam:"Відкрити повну базу →",
+quickCheckBtn:"Перевірити",
+quickFound:"🚨 Знайдено збігів у Scam-list: {n}. Будьте обережні!",
+quickSafe:"✅ Збігів у завантаженій базі Scam-list не знайдено.",
 chk1Title:"Звіряйте @username",chk1Text:"переходьте в бот лише за кнопками з цього сайту.",
 chk2Title:"Без «менеджерів» у ПП",chk2Text:"ми не пишемо першими з лівих акаунтів.",
 chk3Title:"Не давайте секрети",chk3Text:"ніколи не передавайте seed-фрази, паролі та коди.",
 reference:"ДОВІДКОВІ ДАНІ",priceDescription:"Орієнтовне котирування TON у гривнях.",
 unit:"UAH за 1 TON",refresh:"Оновити",copy:"Копіювати курс",details:"Джерело",
 staleWarn:"⚠️ Дані старіші за 5 хвилин — натисніть «Оновити».",
+alertTitle:"🔔 Сповіщення про цільовий курс (UAH)",setAlert:"Увімкнути",
+alertActive:"Ціль: {val} UAH",alertHit:"🔔 Курс досяг цілі {val} UAH!",
 autoRefresh:"Автооновлення",
 sourceNote:"Джерело: SPIDEX / CoinGecko. Дані можуть затримуватися.",
 calculatorTag:"КАЛЬКУЛЯТОР",calculatorTitle:"Перерахунок для ознайомлення",
 dirSell:"📤 GRAM → UAH",dirBuy:"📥 UAH → GRAM",
 tonLabel:"Кількість TON (GRAM)",uahLabel:"Сума в UAH",reset:"Скинути",
+scenLabel:"Сценарій курсу:",
 calcNoFee:"Без комісії:",calcWithFeeSell:"До отримання",calcWithFeeBuy:"До оплати",
 calcFeeAmt:"Розмір комісії:",calcLimitLabel:"Ліміт напрямку:",
 copyCalc:"📋 Копіювати розрахунок",saveCalc:"💾 В історію",calcCopied:"Розрахунок скопійовано!",
@@ -1469,8 +1711,12 @@ step1Title:"Розрахунок",step1Text:"Оберіть напрямок GRA
 step2Title:"Заявка",step2Text:"Натисніть кнопку оформлення і заповніть коротку форму в Telegram-боті SPIDEX.",
 step3Title:"Підтвердження",step3Text:"Адміністратор прийме заявку та надішле точні реквізити для переказу.",
 step4Title:"Виплата",step4Text:"Після перевірки оплати ви отримуєте кошти на картку або гаманець.",
+sch1Title:"Фейк-менеджери в ПП",sch1Text:"Шахраї пишуть першими зі схожих ніків і просять переказати кошти напряму.",
+sch2Title:"Підміна символів у @username",sch2Text:"Завжди перевіряйте точний @username та переходьте за офіційними кнопками.",
+sch3Title:"Запит кодів і seed-фраз",sch3Text:"Справжній сервіс ніколи не просить паролі, коди входу та ключі гаманця.",
 chartTag:"АНАЛІТИКА",chartTitle:"Історія котирування TON",
 chartDescription:"Історія цін, успішно отриманих цим браузером. Наведіть курсор на графік, щоб побачити точку.",
+exportCsv:"⬇ CSV",csvEmpty:"Немає даних графіка для експорту.",csvExported:"CSV файл завантажено!",
 clearChart:"Очистити графік",chartCleared:"Історію графіка очищено.",
 chartEmpty:"Поки недостатньо даних для графіка",
 whyTag:"ЧОМУ SPIDEX",whyTitle:"Просто. Зрозуміло. Прозоро.",
@@ -1484,26 +1730,27 @@ scamSubmitLink:"Подати заявку в боті",scamLoading:"Завант
 scamEmpty:"База Scam-list поки порожня.",scamNotFound:"Збігів у базі Scam-list не знайдено.",
 scamReason:"ПРИЧИНА",scamCopy:"Копіювати",scamCopied:"Запис скопійовано!",
 shownOf:"Показано {a} з {b}",
-reviewsTitle:"Схвалені відгуки",reviewsDesc:"Відгуки користувачів, які пройшли перевірку модератора в боті SPIDEX.",
-reviewsPlaceholder:"Пошук за текстом або @username...",
-reviewLeaveLink:"Залишити відгук у боті",reviewsReloadBtn:"Оновити відгуки",reviewsLoading:"Завантаження відгуків…",
+reviewsTitle:"Схвалені відгуки",reviewsDesc:"Відгуки користувачів, які пройшли перевірку модератора в боте SPIDEX.",
+reviewsPlaceholder:"Пошук по тексту або @username...",
+sortNew:"Спочатку нові",sortOld:"Спочатку старі",
+reviewLeaveLink:"Залишити відгук в боті",reviewsReloadBtn:"Оновити отзывы",reviewsLoading:"Завантаження відгуків…",
 reviewsEmpty:"Схвалених відгуків поки немає.",reviewsNotFound:"За вашим запитом відгуків не знайдено.",
 learn1Title:"GRAM і TON",learn1:"Назви та позначення в гаманцях і сторонніх сервісах можуть відрізнятися. Перед використанням котирування важливо перевірити точний актив та його ідентифікатор.",
 learn2Title:"Що таке ціна",learn2:"Ринкова ціна агрегується з торговельних майданчиків. У різних сервісах вона може трохи відрізнятися через ліквідність і час оновлення.",
 learn3Title:"Чому виникають помилки",learn3:"Публічні API можуть обмежувати частоту запитів або тимчасово не відповідати. Сайт зберігає останнє успішне котирування.",
 dataTitle:"Як працюють дані",dataText:"SPIDEX отримує курс, комісію та статус бота з Cloudflare Worker із резервним зверненням до CoinGecko.",
 apiLink:"Офіційна інформація про API CoinGecko",dataNote:"Остання збережена ціна відображається з позначкою часу її отримання.",
-faqTitle:"Поширені запитання",faq1q:"Чому курс може не завантажитися?",faq1a:"Джерело може обмежити запити або бути тимчасово недоступним.",
+faqTitle:"Поширені запитання",faq1q:"Почему курс может не загрузиться?",faq1a:"Джерело може обмежити запити або бути тимчасово недоступним.",
 faq2q:"Чи враховується комісія сервісу?",faq2a:"Так, калькулятор показує суму без комісії та з урахуванням актуальної комісії бота.",
 faq3q:"Як часто оновлюються дані?",faq3a:"Автоматично при відкритті сторінки та за кнопкою оновлення.",
-safetyTitle:"Безпека та обмеження",safety1:"SPIDEX у цій версії — інформаційний сайт. Він не проводить обміни, не приймає платежі, не підключає гаманці та не запитує секретні дані.",
+safetyTitle:"Безпека та обмеження",safety1:"SPIDEX у цій версії — інформаційний сайт. Он не проводит обмены, не принимает платежи, не подключает кошельки и не запрашивает секретные данные.",
 safety2:"Нікому не передавайте seed-фразу, приватні ключі, паролі та коди підтвердження.",
-rulesTitle:"Правила та умови",rule1Title:"1. Інформаційний характер",rule1Text:"Матеріали сайту призначені для ознайомлення. Котирування не є гарантією ціни угоди.",
+rulesTitle:"Правила и условия",rule1Title:"1. Інформаційний характер",rule1Text:"Матеріали сайта призначені для ознайомлення. Котировки не являются гарантией цены сделки.",
 rule2Title:"2. Джерела інформації",rule2Text:"Дані надходять із сервера SPIDEX та публічних API. Можливі затримки, помилки та розбіжності.",
 rule3Title:"3. Різниця активів",rule3Text:"Котирування TON є довідковим і може відрізнятися від умов конкретної заявки.",
-rule4Title:"4. Безпека",rule4Text:"Не передавайте третім особам паролі, коди підтвердження, seed-фрази та приватні ключі.",
+rule4Title:"4. Безпека",rule4Text:"Не передавайте третім особам паролі, коди підтвердження, seed-фрази та приватні ключи.",
 rule5Title:"5. Відповідальність",rule5Text:"Користувач самостійно перевіряє інформацію та умови сторонніх сервісів.",
-footer:"SPIDEX • Інформаційний проєкт. Котирування мають довідковий характер і не є фінансовою рекомендацією або пропозицією здійснити операцію.",
+footer:"SPIDEX • Інформаційний проєкт. Котировки мають довідковий характер і не є фінансовою рекомендацією або пропозицією здійснити операцію.",
 shareSite:"🔗 Поділитися сайтом",siteCopied:"Посилання на сайт скопійовано!",
 loading:"Завантаження…",getting:"Отримуємо дані…",saved:"Показано останнє збережене котирування.",
 success:"Успішно оновлено",failed:"Не вдалося оновити.",noPrice:"Не вдалося отримати ціну.",
@@ -1516,17 +1763,24 @@ maintBanner:"🔴 The bot is temporarily unavailable, sorry for the inconvenienc
 tag:"INFORMATION CENTER",
 description:"Information about GRAM, reference quotes, fee and service status for SPIDEX.",
 botOrder:"Submit request in bot",bot:"Open Telegram bot",support:"Support",
+quickCheckTitle:"🔎 Quick pre-deal check (@username or ID)",openFullScam:"Open full database →",
+quickCheckBtn:"Check",
+quickFound:"🚨 Scam-list matches found: {n}. Stay cautious!",
+quickSafe:"✅ No matches in the loaded Scam-list database.",
 chk1Title:"Verify @username",chk1Text:"open the bot only via buttons on this website.",
 chk2Title:"No DM managers",chk2Text:"we never message you first from random accounts.",
 chk3Title:"Protect secrets",chk3Text:"never share seed phrases, passwords or codes.",
 reference:"REFERENCE DATA",priceDescription:"Indicative TON price in Ukrainian hryvnia.",
 unit:"UAH per 1 TON",refresh:"Refresh",copy:"Copy rate",details:"Source",
 staleWarn:"⚠️ Data is older than 5 minutes — tap Refresh.",
+alertTitle:"🔔 Price alert target (UAH)",setAlert:"Set",
+alertActive:"Target: {val} UAH",alertHit:"🔔 Rate reached target {val} UAH!",
 autoRefresh:"Auto-refresh",
 sourceNote:"Source: SPIDEX / CoinGecko. Data may be delayed.",
 calculatorTag:"CALCULATOR",calculatorTitle:"Currency calculator",
 dirSell:"📤 GRAM → UAH",dirBuy:"📥 UAH → GRAM",
 tonLabel:"TON (GRAM) amount",uahLabel:"Amount in UAH",reset:"Reset",
+scenLabel:"Rate scenario:",
 calcNoFee:"Without fee:",calcWithFeeSell:"You receive",calcWithFeeBuy:"You pay",
 calcFeeAmt:"Fee amount:",calcLimitLabel:"Direction limit:",
 copyCalc:"📋 Copy calculation",saveCalc:"💾 Save",calcCopied:"Calculation copied!",
@@ -1542,8 +1796,12 @@ step1Title:"Calculate",step1Text:"Choose GRAM → UAH or UAH → GRAM and check 
 step2Title:"Request",step2Text:"Tap the button and fill in the short form inside the SPIDEX Telegram bot.",
 step3Title:"Confirm",step3Text:"An administrator accepts the request and sends exact payment details.",
 step4Title:"Payout",step4Text:"After payment verification, funds are sent to your card or wallet.",
+sch1Title:"Fake DM managers",sch1Text:"Scammers message first from lookalike accounts asking for direct transfers.",
+sch2Title:"Lookalike @username",sch2Text:"Always verify the exact @username and use official buttons.",
+sch3Title:"Code & seed requests",sch3Text:"Real support never asks for passwords, login codes or wallet keys.",
 chartTag:"ANALYTICS",chartTitle:"TON price history",
 chartDescription:"Prices successfully retrieved by this browser. Hover over the chart to inspect a point.",
+exportCsv:"⬇ CSV",csvEmpty:"No chart data to export.",csvExported:"CSV file downloaded!",
 clearChart:"Clear chart",chartCleared:"Chart history cleared.",
 chartEmpty:"Not enough data for a chart yet",
 whyTag:"WHY SPIDEX",whyTitle:"Simple. Clear. Transparent.",
@@ -1559,6 +1817,7 @@ scamReason:"REASON",scamCopy:"Copy",scamCopied:"Entry copied!",
 shownOf:"Showing {a} of {b}",
 reviewsTitle:"Approved reviews",reviewsDesc:"User reviews approved by moderators in the SPIDEX bot.",
 reviewsPlaceholder:"Search text or @username...",
+sortNew:"Newest first",sortOld:"Oldest first",
 reviewLeaveLink:"Leave a review in bot",reviewsReloadBtn:"Reload reviews",reviewsLoading:"Loading reviews…",
 reviewsEmpty:"No approved reviews yet.",reviewsNotFound:"No reviews match your search.",
 learn1Title:"GRAM and TON",learn1:"Names and symbols in wallets and third-party services may differ. Always verify the exact asset and its identifier before using a quote.",
@@ -1587,6 +1846,7 @@ time:"Last update",offline:"OFFLINE / OFF",online:"● ONLINE"
 
 let currentLang = localStorage.getItem("spidex_language") || "ru";
 let calcDirection = "sell";
+let scenarioShift = 0;
 let rate = null;
 let feePercent = 5;
 let botDisabled = false;
@@ -1594,10 +1854,13 @@ let busy = false;
 let chartPeriod = 1;
 let scamItems = [];
 let reviewItems = [];
+let reviewsSortDesc = true;
 let lastSavedTime = 0;
 let autoSecondsLeft = 120;
 let lastFinalCalcVal = null;
 let chartPointsCache = [];
+let alertTarget = Number(localStorage.getItem("spidex_alert_target") || 0) || null;
+let alertNotifiedForCurrent = false;
 
 const KEY = "spidex_last_ton_uah_v5";
 const HISTORY = "spidex_history_v5";
@@ -1617,6 +1880,14 @@ function showToast(msg){
   el.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=>el.classList.remove("show"), 2500);
+}
+
+function pulseFocus(el){
+  if(!el) return;
+  el.classList.remove("focus-highlight");
+  void el.offsetWidth;
+  el.classList.add("focus-highlight");
+  setTimeout(()=>el.classList.remove("focus-highlight"), 1200);
 }
 
 function t(key){
@@ -1656,6 +1927,10 @@ function setLanguage(lang){
     b.classList.toggle("active", b.dataset.lang === lang);
   });
 
+  const sortBtn = document.getElementById("reviewsSortBtn");
+  if(sortBtn) sortBtn.textContent = reviewsSortDesc ? t("sortNew") : t("sortOld");
+
+  updateAlertUI();
   updateTime();
   updateCalcSummary();
   renderCalcHistory();
@@ -1679,6 +1954,11 @@ function formatNum(value, digits = 2){
     currentLang === "en" ? "en-US" : "uk-UA",
     { minimumFractionDigits:digits, maximumFractionDigits:digits }
   );
+}
+
+function getEffectiveRate(){
+  if(!Number.isFinite(rate) || rate <= 0) return null;
+  return rate * (1 + scenarioShift / 100);
 }
 
 function updateMaintenanceBanner(){
@@ -1715,7 +1995,48 @@ function updateRateDelta(newRate){
   el.className = "rate-delta " + (pct > 0 ? "up" : "down");
 }
 
+function updateAlertUI(){
+  const input = document.getElementById("alertTargetInput");
+  const statusTxt = document.getElementById("alertStatusText");
+  const hitEl = document.getElementById("alertTriggered");
+  if(input && alertTarget && !input.value) input.value = String(alertTarget);
+  if(statusTxt){
+    statusTxt.textContent = alertTarget ? t("alertActive").replace("{val}", formatNum(alertTarget, 2)) : "";
+  }
+  if(hitEl){
+    if(alertTarget && Number.isFinite(rate) && rate >= alertTarget){
+      hitEl.textContent = t("alertHit").replace("{val}", formatNum(alertTarget, 2));
+      hitEl.style.display = "block";
+      if(!alertNotifiedForCurrent){
+        alertNotifiedForCurrent = true;
+        showToast(t("alertHit").replace("{val}", formatNum(alertTarget, 2)));
+      }
+    }else{
+      hitEl.style.display = "none";
+    }
+  }
+}
+
+document.getElementById("setAlertBtn").addEventListener("click", ()=>{
+  const val = Number(document.getElementById("alertTargetInput").value);
+  if(!Number.isFinite(val) || val <= 0){ showToast(t("noPrice")); return; }
+  alertTarget = val;
+  alertNotifiedForCurrent = false;
+  localStorage.setItem("spidex_alert_target", String(val));
+  updateAlertUI();
+  showToast(t("alertActive").replace("{val}", formatNum(val, 2)));
+});
+
+document.getElementById("clearAlertBtn").addEventListener("click", ()=>{
+  alertTarget = null;
+  alertNotifiedForCurrent = false;
+  localStorage.removeItem("spidex_alert_target");
+  document.getElementById("alertTargetInput").value = "";
+  updateAlertUI();
+});
+
 function updateCalcSummary(){
+  const effRate = getEffectiveRate();
   const amount = Number(coinInput.value);
   const noFeeEl = document.getElementById("calcNoFeeVal");
   const withFeeEl = document.getElementById("calcWithFeeVal");
@@ -1732,7 +2053,7 @@ function updateCalcSummary(){
   if(limitWarnEl){
     if(coinInput.value !== "" && Number.isFinite(amount) && amount < lim.min){
       const need = Math.max(0, lim.min - amount);
-      const uahNeed = (Number.isFinite(rate) && rate > 0) ? ` (~${formatNum(need * rate, 2)} UAH)` : "";
+      const uahNeed = (Number.isFinite(effRate) && effRate > 0) ? ` (~${formatNum(need * effRate, 2)} UAH)` : "";
       limitWarnEl.textContent = t("limitLow")
         .replace("{min}", lim.min)
         .replace("{need}", formatNum(need, 2))
@@ -1746,7 +2067,7 @@ function updateCalcSummary(){
     }
   }
 
-  if(!Number.isFinite(rate) || rate <= 0 || !Number.isFinite(amount) || amount <= 0){
+  if(!Number.isFinite(effRate) || effRate <= 0 || !Number.isFinite(amount) || amount <= 0){
     if(noFeeEl) noFeeEl.textContent = "—";
     if(withFeeEl) withFeeEl.textContent = "—";
     if(feeAmtEl) feeAmtEl.textContent = "—";
@@ -1754,7 +2075,7 @@ function updateCalcSummary(){
     return;
   }
 
-  const gross = amount * rate;
+  const gross = amount * effRate;
   const feeAmt = gross * (feePercent / 100);
   const finalVal = calcDirection === "sell" ? (gross - feeAmt) : (gross + feeAmt);
 
@@ -1780,6 +2101,14 @@ document.querySelectorAll(".dir-btn").forEach(b=>{
     calcDirection = b.dataset.dir;
     document.querySelectorAll(".dir-btn").forEach(x=>x.classList.toggle("active", x === b));
     updateCalcSummary();
+  });
+});
+
+document.querySelectorAll(".scen-btn").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    scenarioShift = Number(b.dataset.shift || 0);
+    document.querySelectorAll(".scen-btn").forEach(x=>x.classList.toggle("active", x === b));
+    calc("coin");
   });
 });
 
@@ -1850,6 +2179,7 @@ function updateLive(){
   document.getElementById("livePrice").textContent = formatPrice(rate);
   updateFeeDisplay();
   updateCalcSummary();
+  updateAlertUI();
 }
 
 function syncPresets(){
@@ -1865,11 +2195,12 @@ function syncPresets(){
 
 function calc(from){
   syncPresets();
-  if(!Number.isFinite(rate) || rate <= 0){ updateCalcSummary(); return; }
+  const effRate = getEffectiveRate();
+  if(!Number.isFinite(effRate) || effRate <= 0){ updateCalcSummary(); return; }
   if(from === "coin"){
-    fiatInput.value = coinInput.value === "" ? "" : (Number(coinInput.value) * rate).toFixed(2);
+    fiatInput.value = coinInput.value === "" ? "" : (Number(coinInput.value) * effRate).toFixed(2);
   }else{
-    coinInput.value = fiatInput.value === "" ? "" : (Number(fiatInput.value) / rate).toFixed(4);
+    coinInput.value = fiatInput.value === "" ? "" : (Number(fiatInput.value) / effRate).toFixed(4);
   }
   updateCalcSummary();
 }
@@ -1887,6 +2218,8 @@ document.querySelectorAll(".preset-btn").forEach(b=>{
 document.getElementById("resetCalc").addEventListener("click", ()=>{
   coinInput.value = "";
   fiatInput.value = "";
+  scenarioShift = 0;
+  document.querySelectorAll(".scen-btn").forEach(x=>x.classList.toggle("active", Number(x.dataset.shift) === 0));
   lastFinalCalcVal = null;
   syncPresets();
   updateCalcSummary();
@@ -1896,8 +2229,10 @@ document.getElementById("copyCalcBtn").addEventListener("click", async()=>{
   const amount = coinInput.value || "0";
   const finalVal = document.getElementById("calcWithFeeVal").textContent;
   const dirText = calcDirection === "sell" ? "GRAM → UAH" : "UAH → GRAM";
-  const rateText = rate ? `${rate.toFixed(2)} UAH` : "—";
-  const summary = `SPIDEX (${dirText})\nTON/UAH: ${rateText}\nGRAM: ${amount}\n${document.getElementById("calcFinalLabel").textContent} (${feePercent}%): ${finalVal}`;
+  const effRate = getEffectiveRate();
+  const rateText = effRate ? `${effRate.toFixed(2)} UAH` : "—";
+  const scenText = scenarioShift ? ` (${scenarioShift > 0 ? "+" : ""}${scenarioShift}%)` : "";
+  const summary = `SPIDEX (${dirText}${scenText})\nTON/UAH: ${rateText}\nGRAM: ${amount}\n${document.getElementById("calcFinalLabel").textContent} (${feePercent}%): ${finalVal}`;
   try{
     await navigator.clipboard.writeText(summary);
     showToast(t("calcCopied"));
@@ -1995,8 +2330,23 @@ chartCanvas.addEventListener("mousemove", e=>{
 });
 chartCanvas.addEventListener("mouseleave", ()=>{ chartTooltip.style.display = "none"; });
 
+document.getElementById("exportCsvBtn").addEventListener("click", ()=>{
+  const hist = getHistory();
+  if(!hist.length){ showToast(t("csvEmpty")); return; }
+  const rows = ["timestamp_iso,rate_uah", ...hist.map(x => `${new Date(x.time).toISOString()},${x.rate}`)];
+  const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "spidex-ton-uah-history.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast(t("csvExported"));
+});
+
 document.getElementById("clearChartBtn").addEventListener("click", ()=>{
   localStorage.removeItem(HISTORY);
+  chartTooltip.style.display = "none";
   drawChart();
   showToast(t("chartCleared"));
 });
@@ -2118,7 +2468,46 @@ setInterval(()=>{
   if(cdEl) cdEl.textContent = `${m}:${s}`;
 }, 1000);
 
-// ---------- SCAM-LIST & REVIEWS ----------
+// ---------- QUICK CHECK, SCAM-LIST & REVIEWS ----------
+
+function runQuickCheck(){
+  const input = document.getElementById("quickScamInput");
+  const resEl = document.getElementById("quickScamResult");
+  if(!input || !resEl) return;
+  const q = input.value.trim().replace(/^@/, "").toLowerCase();
+  if(!q){ resEl.className = "quick-check-result"; resEl.textContent = ""; return; }
+  const matches = scamItems.filter(it =>
+    String(it.scamId || "").toLowerCase().includes(q) ||
+    String(it.scamUsername || "").replace(/^@/, "").toLowerCase().includes(q)
+  );
+  if(matches.length){
+    resEl.className = "quick-check-result danger";
+    resEl.textContent = t("quickFound").replace("{n}", matches.length);
+  }else{
+    resEl.className = "quick-check-result safe";
+    resEl.textContent = t("quickSafe");
+  }
+}
+
+document.getElementById("quickScamBtn").addEventListener("click", ()=>{
+  if(!scamItems.length) loadScamList().then(runQuickCheck);
+  else runQuickCheck();
+});
+document.getElementById("quickScamInput").addEventListener("keydown", e=>{
+  if(e.key === "Enter"){
+    if(!scamItems.length) loadScamList().then(runQuickCheck);
+    else runQuickCheck();
+  }
+});
+document.getElementById("openFullScamLink").addEventListener("click", e=>{
+  e.preventDefault();
+  const qVal = document.getElementById("quickScamInput").value.trim();
+  if(qVal) document.getElementById("scamSearch").value = qVal;
+  activate("scam");
+  const tabsEl = document.getElementById("infoTabs");
+  tabsEl.scrollIntoView({ behavior:"smooth" });
+  pulseFocus(document.querySelector("#scam .card"));
+});
 
 function renderScamList(){
   const container = document.getElementById("scamListContainer");
@@ -2190,12 +2579,17 @@ function renderReviews(){
   const rawQuery = String(document.getElementById("reviewsSearch")?.value || "").trim();
   const query = rawQuery.toLowerCase();
 
-  const filtered = query
+  let filtered = query
     ? reviewItems.filter(r =>
         String(r.text || "").toLowerCase().includes(query) ||
         String(r.username || "").toLowerCase().includes(query)
       )
-    : reviewItems;
+    : reviewItems.slice();
+
+  filtered.sort((a, b)=>{
+    const na = Number(a.num ?? 0), nb = Number(b.num ?? 0);
+    return reviewsSortDesc ? (nb - na) : (na - nb);
+  });
 
   if(countEl){
     countEl.textContent = reviewItems.length ? t("shownOf").replace("{a}", filtered.length).replace("{b}", reviewItems.length) : "";
@@ -2232,13 +2626,36 @@ document.getElementById("scamClearBtn").addEventListener("click", ()=>{
 document.getElementById("scamReloadBtn").addEventListener("click", loadScamList);
 
 document.getElementById("reviewsSearch").addEventListener("input", renderReviews);
+document.getElementById("reviewsSortBtn").addEventListener("click", ()=>{
+  reviewsSortDesc = !reviewsSortDesc;
+  document.getElementById("reviewsSortBtn").textContent = reviewsSortDesc ? t("sortNew") : t("sortOld");
+  renderReviews();
+});
 document.getElementById("reviewsClearBtn").addEventListener("click", ()=>{
   document.getElementById("reviewsSearch").value = "";
   renderReviews();
 });
 document.getElementById("reviewsReloadBtn").addEventListener("click", loadReviews);
 
-// ---------- NAVIGATION, TABS & SCROLL TO TOP ----------
+document.addEventListener("keydown", e=>{
+  if(e.key === "Escape"){
+    chartTooltip.style.display = "none";
+    const s = document.getElementById("scamSearch");
+    const r = document.getElementById("reviewsSearch");
+    const q = document.getElementById("quickScamInput");
+    if(document.activeElement === s && s.value){ s.value = ""; renderScamList(); }
+    if(document.activeElement === r && r.value){ r.value = ""; renderReviews(); }
+    if(document.activeElement === q && q.value){ q.value = ""; runQuickCheck(); }
+  }
+});
+
+// ---------- NAVIGATION, SCROLL SPY, TABS & SCROLL TO TOP ----------
+
+function setActiveNav(key){
+  document.querySelectorAll("nav a[data-page]").forEach(a=>{
+    a.classList.toggle("active", a.dataset.page === key);
+  });
+}
 
 function activate(id){
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active", p.id === id));
@@ -2249,27 +2666,58 @@ function activate(id){
 
 document.getElementById("details").addEventListener("click", ()=>{
   activate("marketinfo");
-  document.querySelector(".tabs").scrollIntoView({ behavior:"smooth" });
+  const tabsEl = document.getElementById("infoTabs");
+  tabsEl.scrollIntoView({ behavior:"smooth" });
+  pulseFocus(document.querySelector("#marketinfo .card"));
 });
 
 document.querySelectorAll(".tab").forEach(tab=>{
-  tab.addEventListener("click", ()=>activate(tab.dataset.target));
+  tab.addEventListener("click", ()=>{
+    const target = tab.dataset.target;
+    activate(target);
+    const activePage = document.getElementById(target);
+    if(activePage) pulseFocus(activePage.querySelector(".card") || activePage);
+  });
 });
 
 document.querySelectorAll("nav a[data-page]").forEach(a=>{
   a.addEventListener("click", e=>{
     e.preventDefault();
     const id = a.dataset.page;
-    if(id === "home") window.scrollTo({ top:0, behavior:"smooth" });
-    else if(id === "market") document.getElementById("market").scrollIntoView({ behavior:"smooth" });
-    else { activate(id); document.querySelector(".tabs").scrollIntoView({ behavior:"smooth" }); }
+    setActiveNav(id);
+    if(id === "home"){
+      window.scrollTo({ top:0, behavior:"smooth" });
+    }else if(id === "market"){
+      const m = document.getElementById("market");
+      m.scrollIntoView({ behavior:"smooth" });
+      pulseFocus(m);
+    }else{
+      activate(id);
+      const tabsEl = document.getElementById("infoTabs");
+      tabsEl.scrollIntoView({ behavior:"smooth" });
+      const pg = document.getElementById(id);
+      if(pg) pulseFocus(pg.querySelector(".card") || pg);
+    }
   });
 });
 
 const toTopBtn = document.getElementById("toTopBtn");
 window.addEventListener("scroll", ()=>{
   toTopBtn.classList.toggle("show", window.scrollY > 360);
-});
+  const marketEl = document.getElementById("market");
+  const tabsEl = document.getElementById("infoTabs");
+  const y = window.scrollY + 140;
+  if(tabsEl && y >= tabsEl.offsetTop){
+    const activeTab = document.querySelector(".tab.active");
+    if(activeTab?.dataset.target === "faq") setActiveNav("faq");
+    else setActiveNav("learn");
+  }else if(marketEl && y >= marketEl.offsetTop){
+    setActiveNav("market");
+  }else{
+    setActiveNav("home");
+  }
+}, { passive: true });
+
 toTopBtn.addEventListener("click", ()=>window.scrollTo({ top:0, behavior:"smooth" }));
 
 const observer = new IntersectionObserver(entries=>{

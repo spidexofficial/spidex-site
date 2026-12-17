@@ -6,6 +6,14 @@
 <meta name="theme-color" content="#090909">
 <title>SPIDEX — Information Center</title>
 
+<!-- Open Graph / Telegram preview -->
+<meta property="og:title" content="SPIDEX — Information Center">
+<meta property="og:description" content="Актуальный курс TON/UAH, калькулятор GRAM с комиссией, график, база Scam-list и отзывы SPIDEX.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SPIDEX">
+<meta name="description" content="Информационный центр SPIDEX: курс TON/UAH, калькулятор GRAM, проверка Scam-list и одобренные отзывы.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090b'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='900' font-size='34' fill='%23ed3441'%3ES%3C/text%3E%3C/svg%3E">
+
 <style>
 :root{
 --bg:#08090b;
@@ -174,7 +182,7 @@ font-size:14px;
 line-height:1.5;
 }
 
-.hero{padding:28px 0 20px}
+.hero{padding:28px 0 12px}
 
 .tag{
 color:var(--red);
@@ -228,11 +236,33 @@ color:white;
 border:1px solid #3a404d;
 }
 
+.safety-checklist{
+margin-top:22px;
+padding:14px 16px;
+border-radius:14px;
+background:#101319;
+border:1px solid #2b313e;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+font-size:12px;
+color:var(--muted);
+}
+
+.safety-checklist div{
+display:flex;
+align-items:flex-start;
+gap:8px;
+line-height:1.45;
+}
+
+.safety-checklist b{color:var(--text)}
+
 .grid{
 display:grid;
 grid-template-columns:1.1fr .9fr;
 gap:18px;
-margin-top:28px;
+margin-top:26px;
 }
 
 .card{
@@ -422,6 +452,7 @@ border:1px solid #ed344177;
 color:#ffb4b9;
 font-size:12px;
 font-weight:700;
+line-height:1.45;
 }
 
 .calc-summary{
@@ -438,6 +469,15 @@ gap:5px;
 }
 
 .calc-summary b{color:var(--text)}
+
+.calc-diff{
+margin-top:2px;
+font-size:11px;
+color:var(--muted);
+}
+
+.calc-diff .up{color:var(--green)}
+.calc-diff .down{color:#ff9aa1}
 
 .calc-actions{
 display:flex;
@@ -477,6 +517,39 @@ color:white;
 background:transparent;
 color:var(--muted);
 }
+
+.calc-history{
+margin-top:14px;
+padding-top:12px;
+border-top:1px solid var(--line);
+}
+
+.calc-history-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:11px;
+color:var(--muted);
+margin-bottom:8px;
+}
+
+.history-chips{
+display:flex;
+flex-wrap:wrap;
+gap:6px;
+}
+
+.history-chip{
+padding:5px 9px;
+font-size:11px;
+border-radius:8px;
+background:#0d1016;
+border:1px solid var(--line);
+color:#d8dbe1;
+font-weight:700;
+}
+
+.history-chip:hover{border-color:var(--red)}
 
 .live-grid{
 display:grid;
@@ -557,13 +630,22 @@ margin-bottom:10px;
 
 .chart-card{margin-top:18px}
 
+.chart-toolbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+margin:15px 0;
+}
+
 .chart-wrap{
-height:210px;
+height:220px;
 position:relative;
 width:100%;
 }
 
-canvas{width:100%;height:100%}
+canvas{width:100%;height:100%;cursor:crosshair}
 
 .chart-empty{
 position:absolute;
@@ -577,10 +659,26 @@ pointer-events:none;
 text-align:center;
 }
 
+.chart-tooltip{
+position:absolute;
+display:none;
+pointer-events:none;
+background:#151821f2;
+border:1px solid #ed344188;
+color:#fff;
+padding:6px 10px;
+border-radius:8px;
+font-size:11px;
+line-height:1.4;
+white-space:nowrap;
+box-shadow:0 8px 20px #0008;
+transform:translate(-50%,-115%);
+z-index:5;
+}
+
 .periods{
 display:flex;
 gap:7px;
-margin:15px 0;
 }
 
 .period{
@@ -670,7 +768,7 @@ gap:14px;
 display:flex;
 gap:10px;
 flex-wrap:wrap;
-margin-bottom:16px;
+margin-bottom:12px;
 }
 
 .search-input{
@@ -686,6 +784,12 @@ outline:none;
 }
 
 .search-input:focus{border-color:var(--red)}
+
+.count-note{
+font-size:12px;
+color:var(--muted);
+margin-bottom:12px;
+}
 
 .scam-item,.review-item{
 background:#0c0e13;
@@ -716,7 +820,7 @@ white-space:pre-line;
 color:var(--text);
 }
 
-.scam-lines mark{
+.scam-lines mark,.review-text mark,.review-meta mark{
 background:#ed344144;
 color:#fff;
 padding:0 3px;
@@ -842,13 +946,10 @@ transform:translateX(-50%) translateY(0);
 .nav{align-items:flex-start;flex-direction:column}
 .nav-right{width:100%;justify-content:space-between;gap:10px}
 nav{gap:13px}
-.grid{grid-template-columns:1fr}
-.info-grid,.benefits,.steps-grid{grid-template-columns:1fr}
-.fields{grid-template-columns:1fr}
-.live-grid{grid-template-columns:1fr}
+.grid,.info-grid,.benefits,.steps-grid,.fields,.live-grid,.safety-checklist{grid-template-columns:1fr}
 main{padding-top:30px}
 .btn-link{width:100%}
-.chart-wrap{height:180px}
+.chart-wrap{height:185px}
 .live-value{font-size:17px}
 }
 </style>
@@ -905,6 +1006,12 @@ main{padding-top:30px}
 <a class="btn-link btn-support" href="https://t.me/SpidexSupport" target="_blank" rel="noopener noreferrer" data-i="support">
 Поддержка
 </a>
+</div>
+
+<div class="safety-checklist">
+<div>🛡️ <span><b data-i="chk1Title">Сверяйте @username</b> — <span data-i="chk1Text">переходите в бот только по кнопкам с этого сайта.</span></span></div>
+<div>⚠️ <span><b data-i="chk2Title">Без «менеджеров» в ЛС</b> — <span data-i="chk2Text">мы не пишем первыми с левых аккаунтов.</span></span></div>
+<div>🔑 <span><b data-i="chk3Title">Не давайте секреты</b> — <span data-i="chk3Text">никогда не передавайте seed-фразы, пароли и коды.</span></span></div>
 </div>
 </section>
 
@@ -967,10 +1074,12 @@ main{padding-top:30px}
 <div><span id="calcFinalLabel" data-i="calcWithFeeSell">К получению</span> (<b id="calcFeePct">5%</b>): <b id="calcWithFeeVal">—</b></div>
 <div><span data-i="calcFeeAmt">Размер комиссии:</span> <b id="calcFeeAmtVal">—</b></div>
 <div><span data-i="calcLimitLabel">Лимит направления:</span> <b id="calcLimitVal">13 – 2000 GRAM</b></div>
+<div class="calc-diff" id="calcDiff"></div>
 </div>
 
 <div class="calc-actions">
 <button class="outline" id="copyCalcBtn" data-i="copyCalc">📋 Копировать расчёт</button>
+<button class="outline" id="saveCalcBtn" data-i="saveCalc">💾 В историю</button>
 <button class="reset-btn" id="resetCalc" data-i="reset">Сброс</button>
 </div>
 
@@ -981,6 +1090,14 @@ main{padding-top:30px}
 <button class="preset-btn" data-ton="500">500 GRAM</button>
 <button class="preset-btn" data-uah="1000">1 000 ₴</button>
 <button class="preset-btn" data-uah="5000">5 000 ₴</button>
+</div>
+
+<div class="calc-history" id="calcHistoryBox" style="display:none">
+<div class="calc-history-head">
+<span data-i="calcHistTitle">Недавние расчёты:</span>
+<button class="mini-btn" id="clearCalcHistBtn" data-i="clearHist">Очистить</button>
+</div>
+<div class="history-chips" id="calcHistoryChips"></div>
 </div>
 
 <p class="small" data-i="calcNote">Расчёт справочный и использует актуальный курс и комиссию сервиса SPIDEX.</p>
@@ -1043,16 +1160,20 @@ main{padding-top:30px}
 <section class="card chart-card reveal">
 <div class="tag" data-i="chartTag">АНАЛИТИКА</div>
 <h2 data-i="chartTitle">История котировки TON</h2>
-<p class="small" data-i="chartDescription">История цен, успешно полученных этим браузером.</p>
+<p class="small" data-i="chartDescription">История цен, успешно полученных этим браузером. Наведите курсор на график, чтобы увидеть точку.</p>
 
+<div class="chart-toolbar">
 <div class="periods">
 <button class="period active" data-period="1">24H</button>
 <button class="period" data-period="7">7D</button>
 <button class="period" data-period="30">30D</button>
 </div>
+<button class="mini-btn" id="clearChartBtn" data-i="clearChart">Очистить график</button>
+</div>
 
 <div class="chart-wrap">
 <canvas id="chart"></canvas>
+<div class="chart-tooltip" id="chartTooltip"></div>
 <div class="chart-empty" id="chartEmpty" data-i="chartEmpty">Пока недостаточно данных для графика</div>
 </div>
 </section>
@@ -1128,6 +1249,8 @@ main{padding-top:30px}
 <a class="btn-link btn-buy" href="https://t.me/SpidexExchangeBot?start=scam" target="_blank" rel="noopener noreferrer" data-i="scamSubmitLink">Подать заявку в боте</a>
 </div>
 
+<div class="count-note" id="scamCountNote"></div>
+
 <div id="scamListContainer">
 <p class="muted" data-i="scamLoading">Загрузка базы Scam-list…</p>
 </div>
@@ -1140,10 +1263,14 @@ main{padding-top:30px}
 <h2 data-i="reviewsTitle">Одобренные отзывы</h2>
 <p class="muted" data-i="reviewsDesc">Отзывы пользователей, прошедшие проверку модератора в боте SPIDEX.</p>
 
-<div class="cta-row" style="margin-bottom:18px;margin-top:12px">
-<a class="btn-link btn-buy" href="https://t.me/SpidexExchangeBot?start=reviews" target="_blank" rel="noopener noreferrer" data-i="reviewLeaveLink">Оставить отзыв в боте</a>
+<div class="search-row">
+<input class="search-input" id="reviewsSearch" type="text" placeholder="Поиск по тексту или @username..." data-i-placeholder="reviewsPlaceholder">
+<button class="outline" id="reviewsClearBtn" data-i="scamClearBtn">Очистить</button>
 <button class="outline" id="reviewsReloadBtn" data-i="reviewsReloadBtn">Обновить отзывы</button>
+<a class="btn-link btn-buy" href="https://t.me/SpidexExchangeBot?start=reviews" target="_blank" rel="noopener noreferrer" data-i="reviewLeaveLink">Оставить отзыв в боте</a>
 </div>
+
+<div class="count-note" id="reviewsCountNote"></div>
 
 <div id="reviewsContainer">
 <p class="muted" data-i="reviewsLoading">Загрузка отзывов…</p>
@@ -1243,6 +1370,9 @@ maintBanner:"🔴 Бот временно недоступен, извините
 tag:"ИНФОРМАЦИОННЫЙ ЦЕНТР",
 description:"Информация об обозначении GRAM, справочных котировках, комиссии и статусе сервиса SPIDEX.",
 botOrder:"Оформить заявку в боте",bot:"Открыть Telegram-бот",support:"Поддержка",
+chk1Title:"Сверяйте @username",chk1Text:"переходите в бот только по кнопкам с этого сайта.",
+chk2Title:"Без «менеджеров» в ЛС",chk2Text:"мы не пишем первыми с левых аккаунтов.",
+chk3Title:"Не давайте секреты",chk3Text:"никогда не передавайте seed-фразы, пароли и коды.",
 reference:"СПРАВОЧНЫЕ ДАННЫЕ",priceDescription:"Ориентировочная котировка TON в гривнах.",
 unit:"UAH за 1 TON",refresh:"Обновить",copy:"Копировать курс",details:"Источник",
 staleWarn:"⚠️ Данные старше 5 минут — нажмите «Обновить».",
@@ -1253,8 +1383,11 @@ dirSell:"📤 GRAM → UAH",dirBuy:"📥 UAH → GRAM",
 tonLabel:"Количество TON (GRAM)",uahLabel:"Сумма в UAH",reset:"Сброс",
 calcNoFee:"Без комиссии:",calcWithFeeSell:"К получению",calcWithFeeBuy:"К оплате",
 calcFeeAmt:"Размер комиссии:",calcLimitLabel:"Лимит направления:",
-copyCalc:"📋 Копировать расчёт",calcCopied:"Расчёт скопирован!",
-limitError:"⚠️ Вне лимита: укажите от {min} до {max} GRAM.",
+copyCalc:"📋 Копировать расчёт",saveCalc:"💾 В историю",calcCopied:"Расчёт скопирован!",
+calcSaved:"Сохранено в историю!",calcHistTitle:"Недавние расчёты:",clearHist:"Очистить",
+calcDiffLabel:"К прошлому расчёту:",
+limitLow:"⚠️ Ниже минимума ({min} GRAM). Не хватает: {need} GRAM{uah}.",
+limitHigh:"⚠️ Выше максимума ({max} GRAM). Уменьшите сумму.",
 calcNote:"Расчёт справочный и использует актуальный курс и комиссию сервиса SPIDEX.",
 liveTitle:"Рыночная информация",livePrice:"Текущий курс",liveFee:"Комиссия бота",liveUpdate:"Последнее обновление",
 liveNote:"Данные синхронизируются с сервером SPIDEX.",
@@ -1264,7 +1397,8 @@ step2Title:"Заявка",step2Text:"Нажмите кнопку оформле�
 step3Title:"Подтверждение",step3Text:"Администратор примет заявку и пришлёт точные реквизиты для перевода.",
 step4Title:"Выплата",step4Text:"После проверки оплаты вы получаете средства на карту или кошелёк.",
 chartTag:"АНАЛИТИКА",chartTitle:"История котировки TON",
-chartDescription:"История цен, успешно полученных этим браузером.",
+chartDescription:"История цен, успешно полученных этим браузером. Наведите курсор на график, чтобы увидеть точку.",
+clearChart:"Очистить график",chartCleared:"История графика очищена.",
 chartEmpty:"Пока недостаточно данных для графика",
 whyTag:"ПОЧЕМУ SPIDEX",whyTitle:"Просто. Понятно. Прозрачно.",
 benefit1Title:"Актуальные данные",benefit1Text:"Курс, комиссия и статус сервиса синхронизируются с сервером SPIDEX.",
@@ -1276,9 +1410,11 @@ scamPlaceholder:"@username или ID...",scamSearchBtn:"Найти",scamClearBtn
 scamSubmitLink:"Подать заявку в боте",scamLoading:"Загрузка базы Scam-list…",
 scamEmpty:"База Scam-list пока пуста.",scamNotFound:"Совпадений в базе Scam-list не найдено.",
 scamReason:"ПРИЧИНА",scamCopy:"Копировать",scamCopied:"Запись скопирована!",
+shownOf:"Показано {a} из {b}",
 reviewsTitle:"Одобренные отзывы",reviewsDesc:"Отзывы пользователей, прошедшие проверку модератора в боте SPIDEX.",
+reviewsPlaceholder:"Поиск по тексту или @username...",
 reviewLeaveLink:"Оставить отзыв в боте",reviewsReloadBtn:"Обновить отзывы",reviewsLoading:"Загрузка отзывов…",
-reviewsEmpty:"Одобренных отзывов пока нет.",
+reviewsEmpty:"Одобренных отзывов пока нет.",reviewsNotFound:"По вашему запросу отзывов не найдено.",
 learn1Title:"GRAM и TON",learn1:"Названия и обозначения в кошельках и сторонних сервисах могут отличаться. Перед использованием котировки важно сверить точный актив и его идентификатор.",
 learn2Title:"Что такое цена",learn2:"Рыночная цена агрегируется из торговых площадок. В разных сервисах она может немного отличаться из-за ликвидности и времени обновления.",
 learn3Title:"Почему бывают ошибки",learn3:"Публичные API могут ограничивать частоту запросов или временно не отвечать. Сайт сохраняет последнюю успешную котировку.",
@@ -1307,6 +1443,9 @@ maintBanner:"🔴 Бот тимчасово недоступний, вибачт
 tag:"ІНФОРМАЦІЙНИЙ ЦЕНТР",
 description:"Інформація про позначення GRAM, довідкові котирування, комісію та статус сервісу SPIDEX.",
 botOrder:"Оформити заявку в боті",bot:"Відкрити Telegram-бот",support:"Підтримка",
+chk1Title:"Звіряйте @username",chk1Text:"переходьте в бот лише за кнопками з цього сайту.",
+chk2Title:"Без «менеджерів» у ПП",chk2Text:"ми не пишемо першими з лівих акаунтів.",
+chk3Title:"Не давайте секрети",chk3Text:"ніколи не передавайте seed-фрази, паролі та коди.",
 reference:"ДОВІДКОВІ ДАНІ",priceDescription:"Орієнтовне котирування TON у гривнях.",
 unit:"UAH за 1 TON",refresh:"Оновити",copy:"Копіювати курс",details:"Джерело",
 staleWarn:"⚠️ Дані старіші за 5 хвилин — натисніть «Оновити».",
@@ -1317,8 +1456,11 @@ dirSell:"📤 GRAM → UAH",dirBuy:"📥 UAH → GRAM",
 tonLabel:"Кількість TON (GRAM)",uahLabel:"Сума в UAH",reset:"Скинути",
 calcNoFee:"Без комісії:",calcWithFeeSell:"До отримання",calcWithFeeBuy:"До оплати",
 calcFeeAmt:"Розмір комісії:",calcLimitLabel:"Ліміт напрямку:",
-copyCalc:"📋 Копіювати розрахунок",calcCopied:"Розрахунок скопійовано!",
-limitError:"⚠️ Поза лімітом: вкажіть від {min} до {max} GRAM.",
+copyCalc:"📋 Копіювати розрахунок",saveCalc:"💾 В історію",calcCopied:"Розрахунок скопійовано!",
+calcSaved:"Збережено в історію!",calcHistTitle:"Нещодавні розрахунки:",clearHist:"Очистити",
+calcDiffLabel:"До попереднього розрахунку:",
+limitLow:"⚠️ Нижче мінімуму ({min} GRAM). Не вистачає: {need} GRAM{uah}.",
+limitHigh:"⚠️ Вище максимуму ({max} GRAM). Зменште суму.",
 calcNote:"Розрахунок довідковий і використовує актуальний курс та комісію сервісу SPIDEX.",
 liveTitle:"Ринкова інформація",livePrice:"Поточний курс",liveFee:"Комісія бота",liveUpdate:"Останнє оновлення",
 liveNote:"Дані синхронізуються із сервером SPIDEX.",
@@ -1328,7 +1470,8 @@ step2Title:"Заявка",step2Text:"Натисніть кнопку оформ�
 step3Title:"Підтвердження",step3Text:"Адміністратор прийме заявку та надішле точні реквізити для переказу.",
 step4Title:"Виплата",step4Text:"Після перевірки оплати ви отримуєте кошти на картку або гаманець.",
 chartTag:"АНАЛІТИКА",chartTitle:"Історія котирування TON",
-chartDescription:"Історія цін, успішно отриманих цим браузером.",
+chartDescription:"Історія цін, успішно отриманих цим браузером. Наведіть курсор на графік, щоб побачити точку.",
+clearChart:"Очистити графік",chartCleared:"Історію графіка очищено.",
 chartEmpty:"Поки недостатньо даних для графіка",
 whyTag:"ЧОМУ SPIDEX",whyTitle:"Просто. Зрозуміло. Прозоро.",
 benefit1Title:"Актуальні дані",benefit1Text:"Курс, комісія та статус сервісу синхронізуються із сервером SPIDEX.",
@@ -1340,9 +1483,11 @@ scamPlaceholder:"@username або ID...",scamSearchBtn:"Знайти",scamClearB
 scamSubmitLink:"Подати заявку в боті",scamLoading:"Завантаження бази Scam-list…",
 scamEmpty:"База Scam-list поки порожня.",scamNotFound:"Збігів у базі Scam-list не знайдено.",
 scamReason:"ПРИЧИНА",scamCopy:"Копіювати",scamCopied:"Запис скопійовано!",
+shownOf:"Показано {a} з {b}",
 reviewsTitle:"Схвалені відгуки",reviewsDesc:"Відгуки користувачів, які пройшли перевірку модератора в боті SPIDEX.",
+reviewsPlaceholder:"Пошук за текстом або @username...",
 reviewLeaveLink:"Залишити відгук у боті",reviewsReloadBtn:"Оновити відгуки",reviewsLoading:"Завантаження відгуків…",
-reviewsEmpty:"Схвалених відгуків поки немає.",
+reviewsEmpty:"Схвалених відгуків поки немає.",reviewsNotFound:"За вашим запитом відгуків не знайдено.",
 learn1Title:"GRAM і TON",learn1:"Назви та позначення в гаманцях і сторонніх сервісах можуть відрізнятися. Перед використанням котирування важливо перевірити точний актив та його ідентифікатор.",
 learn2Title:"Що таке ціна",learn2:"Ринкова ціна агрегується з торговельних майданчиків. У різних сервісах вона може трохи відрізнятися через ліквідність і час оновлення.",
 learn3Title:"Чому виникають помилки",learn3:"Публічні API можуть обмежувати частоту запитів або тимчасово не відповідати. Сайт зберігає останнє успішне котирування.",
@@ -1371,6 +1516,9 @@ maintBanner:"🔴 The bot is temporarily unavailable, sorry for the inconvenienc
 tag:"INFORMATION CENTER",
 description:"Information about GRAM, reference quotes, fee and service status for SPIDEX.",
 botOrder:"Submit request in bot",bot:"Open Telegram bot",support:"Support",
+chk1Title:"Verify @username",chk1Text:"open the bot only via buttons on this website.",
+chk2Title:"No DM managers",chk2Text:"we never message you first from random accounts.",
+chk3Title:"Protect secrets",chk3Text:"never share seed phrases, passwords or codes.",
 reference:"REFERENCE DATA",priceDescription:"Indicative TON price in Ukrainian hryvnia.",
 unit:"UAH per 1 TON",refresh:"Refresh",copy:"Copy rate",details:"Source",
 staleWarn:"⚠️ Data is older than 5 minutes — tap Refresh.",
@@ -1381,8 +1529,11 @@ dirSell:"📤 GRAM → UAH",dirBuy:"📥 UAH → GRAM",
 tonLabel:"TON (GRAM) amount",uahLabel:"Amount in UAH",reset:"Reset",
 calcNoFee:"Without fee:",calcWithFeeSell:"You receive",calcWithFeeBuy:"You pay",
 calcFeeAmt:"Fee amount:",calcLimitLabel:"Direction limit:",
-copyCalc:"📋 Copy calculation",calcCopied:"Calculation copied!",
-limitError:"⚠️ Out of limits: enter {min} to {max} GRAM.",
+copyCalc:"📋 Copy calculation",saveCalc:"💾 Save",calcCopied:"Calculation copied!",
+calcSaved:"Saved to history!",calcHistTitle:"Recent calculations:",clearHist:"Clear",
+calcDiffLabel:"Vs previous:",
+limitLow:"⚠️ Below minimum ({min} GRAM). Missing: {need} GRAM{uah}.",
+limitHigh:"⚠️ Above maximum ({max} GRAM). Lower the amount.",
 calcNote:"Reference calculation using the live rate and fee from SPIDEX.",
 liveTitle:"Market information",livePrice:"Current rate",liveFee:"Bot fee",liveUpdate:"Last update",
 liveNote:"Data is synced with the SPIDEX server.",
@@ -1392,7 +1543,8 @@ step2Title:"Request",step2Text:"Tap the button and fill in the short form inside
 step3Title:"Confirm",step3Text:"An administrator accepts the request and sends exact payment details.",
 step4Title:"Payout",step4Text:"After payment verification, funds are sent to your card or wallet.",
 chartTag:"ANALYTICS",chartTitle:"TON price history",
-chartDescription:"Prices successfully retrieved by this browser.",
+chartDescription:"Prices successfully retrieved by this browser. Hover over the chart to inspect a point.",
+clearChart:"Clear chart",chartCleared:"Chart history cleared.",
 chartEmpty:"Not enough data for a chart yet",
 whyTag:"WHY SPIDEX",whyTitle:"Simple. Clear. Transparent.",
 benefit1Title:"Current data",benefit1Text:"Rate, fee and service status sync with the SPIDEX server.",
@@ -1404,9 +1556,11 @@ scamPlaceholder:"@username or ID...",scamSearchBtn:"Search",scamClearBtn:"Clear"
 scamSubmitLink:"Submit report in bot",scamLoading:"Loading Scam-list…",
 scamEmpty:"Scam-list is empty.",scamNotFound:"No matches found in Scam-list.",
 scamReason:"REASON",scamCopy:"Copy",scamCopied:"Entry copied!",
+shownOf:"Showing {a} of {b}",
 reviewsTitle:"Approved reviews",reviewsDesc:"User reviews approved by moderators in the SPIDEX bot.",
+reviewsPlaceholder:"Search text or @username...",
 reviewLeaveLink:"Leave a review in bot",reviewsReloadBtn:"Reload reviews",reviewsLoading:"Loading reviews…",
-reviewsEmpty:"No approved reviews yet.",
+reviewsEmpty:"No approved reviews yet.",reviewsNotFound:"No reviews match your search.",
 learn1Title:"GRAM and TON",learn1:"Names and symbols in wallets and third-party services may differ. Always verify the exact asset and its identifier before using a quote.",
 learn2Title:"What is a price?",learn2:"Market prices are aggregated from trading platforms. They may vary between services due to liquidity and update times.",
 learn3Title:"Why errors happen",learn3:"Public APIs may limit request frequency or become temporarily unavailable. The website saves the last successful quote.",
@@ -1442,9 +1596,12 @@ let scamItems = [];
 let reviewItems = [];
 let lastSavedTime = 0;
 let autoSecondsLeft = 120;
+let lastFinalCalcVal = null;
+let chartPointsCache = [];
 
 const KEY = "spidex_last_ton_uah_v5";
 const HISTORY = "spidex_history_v5";
+const CALC_HISTORY = "spidex_calc_history_v1";
 
 const priceEl = document.getElementById("price");
 const statusEl = document.getElementById("status");
@@ -1495,12 +1652,13 @@ function setLanguage(lang){
     if(translations[lang][key]) el.placeholder = translations[lang][key];
   });
 
-  document.querySelectorAll(".lang").forEach(btn=>{
-    btn.classList.toggle("active", btn.dataset.lang === lang);
+  document.querySelectorAll(".lang").forEach(b=>{
+    b.classList.toggle("active", b.dataset.lang === lang);
   });
 
   updateTime();
   updateCalcSummary();
+  renderCalcHistory();
   renderScamList();
   renderReviews();
 }
@@ -1565,14 +1723,23 @@ function updateCalcSummary(){
   const finalLabelEl = document.getElementById("calcFinalLabel");
   const limitValEl = document.getElementById("calcLimitVal");
   const limitWarnEl = document.getElementById("limitWarn");
+  const diffEl = document.getElementById("calcDiff");
 
   const lim = LIMITS[calcDirection];
   if(limitValEl) limitValEl.textContent = `${lim.min} – ${lim.max} GRAM`;
   if(finalLabelEl) finalLabelEl.textContent = calcDirection === "sell" ? t("calcWithFeeSell") : t("calcWithFeeBuy");
 
   if(limitWarnEl){
-    if(coinInput.value !== "" && Number.isFinite(amount) && (amount < lim.min || amount > lim.max)){
-      limitWarnEl.textContent = t("limitError").replace("{min}", lim.min).replace("{max}", lim.max);
+    if(coinInput.value !== "" && Number.isFinite(amount) && amount < lim.min){
+      const need = Math.max(0, lim.min - amount);
+      const uahNeed = (Number.isFinite(rate) && rate > 0) ? ` (~${formatNum(need * rate, 2)} UAH)` : "";
+      limitWarnEl.textContent = t("limitLow")
+        .replace("{min}", lim.min)
+        .replace("{need}", formatNum(need, 2))
+        .replace("{uah}", uahNeed);
+      limitWarnEl.style.display = "block";
+    }else if(coinInput.value !== "" && Number.isFinite(amount) && amount > lim.max){
+      limitWarnEl.textContent = t("limitHigh").replace("{max}", lim.max);
       limitWarnEl.style.display = "block";
     }else{
       limitWarnEl.style.display = "none";
@@ -1583,6 +1750,7 @@ function updateCalcSummary(){
     if(noFeeEl) noFeeEl.textContent = "—";
     if(withFeeEl) withFeeEl.textContent = "—";
     if(feeAmtEl) feeAmtEl.textContent = "—";
+    if(diffEl) diffEl.textContent = "";
     return;
   }
 
@@ -1593,6 +1761,18 @@ function updateCalcSummary(){
   if(noFeeEl) noFeeEl.textContent = `${formatNum(gross, 2)} UAH`;
   if(withFeeEl) withFeeEl.textContent = `${formatNum(finalVal, 2)} UAH`;
   if(feeAmtEl) feeAmtEl.textContent = `${formatNum(feeAmt, 2)} UAH`;
+
+  if(diffEl){
+    if(lastFinalCalcVal !== null && Math.abs(finalVal - lastFinalCalcVal) >= 0.01){
+      const diff = finalVal - lastFinalCalcVal;
+      const cls = diff > 0 ? "up" : "down";
+      const sign = diff > 0 ? "+" : "";
+      diffEl.innerHTML = `${escapeHtml(t("calcDiffLabel"))} <span class="${cls}">${sign}${formatNum(diff, 2)} UAH</span>`;
+    }else{
+      diffEl.textContent = "";
+    }
+  }
+  lastFinalCalcVal = finalVal;
 }
 
 document.querySelectorAll(".dir-btn").forEach(b=>{
@@ -1601,6 +1781,50 @@ document.querySelectorAll(".dir-btn").forEach(b=>{
     document.querySelectorAll(".dir-btn").forEach(x=>x.classList.toggle("active", x === b));
     updateCalcSummary();
   });
+});
+
+function getCalcHistory(){
+  try{ return JSON.parse(localStorage.getItem(CALC_HISTORY) || "[]"); }
+  catch(_){ return []; }
+}
+
+function renderCalcHistory(){
+  const box = document.getElementById("calcHistoryBox");
+  const chips = document.getElementById("calcHistoryChips");
+  if(!box || !chips) return;
+  const items = getCalcHistory();
+  if(!items.length){ box.style.display = "none"; return; }
+  box.style.display = "block";
+  chips.innerHTML = items.map((it, idx)=>{
+    const arrow = it.dir === "sell" ? "→" : "←";
+    return `<button class="history-chip" data-idx="${idx}">${escapeHtml(it.ton)} GRAM ${arrow}</button>`;
+  }).join("");
+  chips.querySelectorAll(".history-chip").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const it = items[Number(b.dataset.idx)];
+      if(!it) return;
+      calcDirection = it.dir || "sell";
+      document.querySelectorAll(".dir-btn").forEach(x=>x.classList.toggle("active", x.dataset.dir === calcDirection));
+      coinInput.value = it.ton;
+      calc("coin");
+    });
+  });
+}
+
+document.getElementById("saveCalcBtn").addEventListener("click", ()=>{
+  const val = Number(coinInput.value);
+  if(!Number.isFinite(val) || val <= 0) return;
+  let items = getCalcHistory().filter(x => !(x.ton === coinInput.value && x.dir === calcDirection));
+  items.unshift({ ton: String(val), dir: calcDirection });
+  items = items.slice(0, 5);
+  localStorage.setItem(CALC_HISTORY, JSON.stringify(items));
+  renderCalcHistory();
+  showToast(t("calcSaved"));
+});
+
+document.getElementById("clearCalcHistBtn").addEventListener("click", ()=>{
+  localStorage.removeItem(CALC_HISTORY);
+  renderCalcHistory();
 });
 
 function updateStaleBadge(){
@@ -1663,6 +1887,7 @@ document.querySelectorAll(".preset-btn").forEach(b=>{
 document.getElementById("resetCalc").addEventListener("click", ()=>{
   coinInput.value = "";
   fiatInput.value = "";
+  lastFinalCalcVal = null;
   syncPresets();
   updateCalcSummary();
 });
@@ -1709,7 +1934,11 @@ function drawChart(){
   const cutoff = Date.now() - chartPeriod * 24 * 60 * 60 * 1000;
   const history = getHistory().filter(x => x.time >= cutoff);
   const empty = document.getElementById("chartEmpty");
-  if(history.length < 2){ empty.style.display = "flex"; return; }
+  if(history.length < 2){
+    chartPointsCache = [];
+    empty.style.display = "flex";
+    return;
+  }
   empty.style.display = "none";
 
   const values = history.map(x => x.rate);
@@ -1722,26 +1951,55 @@ function drawChart(){
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
   }
 
-  const points = values.map((v, i)=>({
-    x: pad + i * (w - pad * 2) / (values.length - 1),
-    y: h - pad - ((v - min) / range) * (h - pad * 2)
+  chartPointsCache = history.map((item, i)=>({
+    x: pad + i * (w - pad * 2) / (history.length - 1),
+    y: h - pad - ((item.rate - min) / range) * (h - pad * 2),
+    rate: item.rate,
+    time: item.time
   }));
 
   ctx.beginPath();
-  points.forEach((p, i)=>{ if(i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+  chartPointsCache.forEach((p, i)=>{ if(i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
   ctx.strokeStyle = "#ed3441"; ctx.lineWidth = 2.5; ctx.stroke();
 
   const gradient = ctx.createLinearGradient(0, pad, 0, h);
   gradient.addColorStop(0, "rgba(237,52,65,0.25)");
   gradient.addColorStop(1, "rgba(237,52,65,0)");
-  ctx.lineTo(points[points.length - 1].x, h);
-  ctx.lineTo(points[0].x, h);
+  ctx.lineTo(chartPointsCache[chartPointsCache.length - 1].x, h);
+  ctx.lineTo(chartPointsCache[0].x, h);
   ctx.closePath(); ctx.fillStyle = gradient; ctx.fill();
 
-  const last = points[points.length - 1];
+  const last = chartPointsCache[chartPointsCache.length - 1];
   ctx.beginPath(); ctx.arc(last.x, last.y, 4, 0, Math.PI * 2);
   ctx.fillStyle = "#ed3441"; ctx.fill();
 }
+
+const chartCanvas = document.getElementById("chart");
+const chartTooltip = document.getElementById("chartTooltip");
+chartCanvas.addEventListener("mousemove", e=>{
+  if(!chartPointsCache.length){ chartTooltip.style.display = "none"; return; }
+  const rect = chartCanvas.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  let nearest = chartPointsCache[0];
+  let best = Math.abs(nearest.x - mx);
+  for(const p of chartPointsCache){
+    const d = Math.abs(p.x - mx);
+    if(d < best){ best = d; nearest = p; }
+  }
+  const locale = currentLang === "en" ? "en-US" : currentLang === "uk" ? "uk-UA" : "ru-RU";
+  const ts = new Date(nearest.time).toLocaleString(locale, { day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" });
+  chartTooltip.innerHTML = `<b>${formatPrice(nearest.rate)}</b><br>${ts}`;
+  chartTooltip.style.left = `${nearest.x}px`;
+  chartTooltip.style.top = `${nearest.y}px`;
+  chartTooltip.style.display = "block";
+});
+chartCanvas.addEventListener("mouseleave", ()=>{ chartTooltip.style.display = "none"; });
+
+document.getElementById("clearChartBtn").addEventListener("click", ()=>{
+  localStorage.removeItem(HISTORY);
+  drawChart();
+  showToast(t("chartCleared"));
+});
 
 document.querySelectorAll(".period").forEach(b=>{
   b.addEventListener("click", ()=>{
@@ -1848,20 +2106,13 @@ document.getElementById("shareSiteBtn").addEventListener("click", async()=>{
   }
 });
 
-// Автообновление с таймером
 setInterval(()=>{
   updateStaleBadge();
   const toggle = document.getElementById("autoRefreshToggle");
   const cdEl = document.getElementById("autoCountdown");
-  if(!toggle?.checked){
-    if(cdEl) cdEl.textContent = "—";
-    return;
-  }
+  if(!toggle?.checked){ if(cdEl) cdEl.textContent = "—"; return; }
   autoSecondsLeft -= 1;
-  if(autoSecondsLeft <= 0){
-    load();
-    autoSecondsLeft = 120;
-  }
+  if(autoSecondsLeft <= 0){ load(); autoSecondsLeft = 120; }
   const m = String(Math.floor(autoSecondsLeft / 60)).padStart(2, "0");
   const s = String(autoSecondsLeft % 60).padStart(2, "0");
   if(cdEl) cdEl.textContent = `${m}:${s}`;
@@ -1871,6 +2122,7 @@ setInterval(()=>{
 
 function renderScamList(){
   const container = document.getElementById("scamListContainer");
+  const countEl = document.getElementById("scamCountNote");
   if(!container) return;
 
   const rawQuery = String(document.getElementById("scamSearch")?.value || "").trim().replace(/^@/, "");
@@ -1882,6 +2134,10 @@ function renderScamList(){
         String(it.scamUsername || "").replace(/^@/, "").toLowerCase().includes(query)
       )
     : scamItems;
+
+  if(countEl){
+    countEl.textContent = scamItems.length ? t("shownOf").replace("{a}", filtered.length).replace("{b}", scamItems.length) : "";
+  }
 
   if(!scamItems.length){ container.innerHTML = `<p class="muted">${escapeHtml(t("scamEmpty"))}</p>`; return; }
   if(!filtered.length){ container.innerHTML = `<p class="muted">${escapeHtml(t("scamNotFound"))}</p>`; return; }
@@ -1928,13 +2184,30 @@ async function loadScamList(){
 
 function renderReviews(){
   const container = document.getElementById("reviewsContainer");
+  const countEl = document.getElementById("reviewsCountNote");
   if(!container) return;
-  if(!reviewItems.length){ container.innerHTML = `<p class="muted">${escapeHtml(t("reviewsEmpty"))}</p>`; return; }
 
-  container.innerHTML = reviewItems.map(r => (
+  const rawQuery = String(document.getElementById("reviewsSearch")?.value || "").trim();
+  const query = rawQuery.toLowerCase();
+
+  const filtered = query
+    ? reviewItems.filter(r =>
+        String(r.text || "").toLowerCase().includes(query) ||
+        String(r.username || "").toLowerCase().includes(query)
+      )
+    : reviewItems;
+
+  if(countEl){
+    countEl.textContent = reviewItems.length ? t("shownOf").replace("{a}", filtered.length).replace("{b}", reviewItems.length) : "";
+  }
+
+  if(!reviewItems.length){ container.innerHTML = `<p class="muted">${escapeHtml(t("reviewsEmpty"))}</p>`; return; }
+  if(!filtered.length){ container.innerHTML = `<p class="muted">${escapeHtml(t("reviewsNotFound"))}</p>`; return; }
+
+  container.innerHTML = filtered.map(r => (
     `<div class="review-item">` +
-    `<div class="review-meta"><b>#${escapeHtml(r.num ?? "")}</b><span>${escapeHtml(r.username || "нет")}</span></div>` +
-    `<p class="review-text">${escapeHtml(r.text || "")}</p>` +
+    `<div class="review-meta"><b>#${escapeHtml(r.num ?? "")}</b><span>${highlightMatch(r.username || "нет", rawQuery)}</span></div>` +
+    `<p class="review-text">${highlightMatch(r.text || "", rawQuery)}</p>` +
     `</div>`
   )).join("");
 }
@@ -1957,6 +2230,12 @@ document.getElementById("scamClearBtn").addEventListener("click", ()=>{
   renderScamList();
 });
 document.getElementById("scamReloadBtn").addEventListener("click", loadScamList);
+
+document.getElementById("reviewsSearch").addEventListener("input", renderReviews);
+document.getElementById("reviewsClearBtn").addEventListener("click", ()=>{
+  document.getElementById("reviewsSearch").value = "";
+  renderReviews();
+});
 document.getElementById("reviewsReloadBtn").addEventListener("click", loadReviews);
 
 // ---------- NAVIGATION, TABS & SCROLL TO TOP ----------
@@ -2005,6 +2284,7 @@ window.addEventListener("resize", drawChart);
 setLanguage(currentLang);
 syncPresets();
 showSaved();
+renderCalcHistory();
 drawChart();
 load();
 loadScamList();

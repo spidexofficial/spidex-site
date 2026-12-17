@@ -16,6 +16,7 @@
 --text:#f3f4f6;
 --muted:#a4a9b4;
 --green:#5bd49a;
+--amber:#f5b942;
 }
 
 *{box-sizing:border-box}
@@ -229,7 +230,7 @@ border:1px solid #3a404d;
 
 .grid{
 display:grid;
-grid-template-columns:1.2fr .8fr;
+grid-template-columns:1.1fr .9fr;
 gap:18px;
 margin-top:28px;
 }
@@ -255,11 +256,29 @@ color:var(--muted);
 line-height:1.65;
 }
 
-.price{
-font-size:clamp(34px,7vw,52px);
-font-weight:850;
-margin:12px 0;
+.price-row{
+display:flex;
+align-items:baseline;
+gap:12px;
+flex-wrap:wrap;
+margin:12px 0 6px;
 }
+
+.price{
+font-size:clamp(34px,7vw,50px);
+font-weight:850;
+}
+
+.rate-delta{
+font-size:13px;
+font-weight:800;
+padding:4px 9px;
+border-radius:8px;
+display:none;
+}
+
+.rate-delta.up{display:inline-block;color:var(--green);background:#10271e}
+.rate-delta.down{display:inline-block;color:#ff9aa1;background:#2c1217}
 
 .small{
 font-size:12px;
@@ -275,6 +294,18 @@ margin:12px 0;
 
 .status.ok{color:var(--green)}
 .status.bad{color:#ff858b}
+
+.stale-badge{
+display:none;
+margin-top:8px;
+padding:7px 11px;
+border-radius:9px;
+background:#2a2210;
+border:1px solid #f5b94266;
+color:var(--amber);
+font-size:12px;
+font-weight:700;
+}
 
 .status-dot{
 display:inline-block;
@@ -303,12 +334,52 @@ button:disabled{opacity:.5;cursor:wait}
 .outline{
 background:transparent;
 border:1px solid #444a56;
+color:var(--text);
 }
 
 .actions{
 display:flex;
 gap:10px;
 flex-wrap:wrap;
+align-items:center;
+}
+
+.auto-row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin-top:14px;
+padding-top:12px;
+border-top:1px solid var(--line);
+font-size:12px;
+color:var(--muted);
+}
+
+.dir-switch{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:6px;
+padding:4px;
+background:#0b0d11;
+border:1px solid var(--line);
+border-radius:12px;
+margin-bottom:14px;
+}
+
+.dir-btn{
+background:transparent;
+color:var(--muted);
+padding:9px 10px;
+border-radius:8px;
+font-size:12px;
+font-weight:800;
+}
+
+.dir-btn.active{
+background:var(--red);
+color:#fff;
+box-shadow:0 3px 12px #ed344144;
 }
 
 .fields{
@@ -341,6 +412,18 @@ font-size:22px;
 min-width:0;
 }
 
+.limit-warn{
+display:none;
+margin-top:10px;
+padding:9px 12px;
+border-radius:10px;
+background:#2b1015;
+border:1px solid #ed344177;
+color:#ffb4b9;
+font-size:12px;
+font-weight:700;
+}
+
 .calc-summary{
 margin-top:12px;
 padding:12px 14px;
@@ -355,6 +438,18 @@ gap:5px;
 }
 
 .calc-summary b{color:var(--text)}
+
+.calc-actions{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-top:11px;
+}
+
+.calc-actions button{
+padding:8px 12px;
+font-size:12px;
+}
 
 .presets{
 display:flex;
@@ -408,9 +503,6 @@ font-size:19px;
 font-weight:850;
 }
 
-.positive{color:var(--green)}
-.negative{color:#ff858b}
-
 .live-heading{
 display:flex;
 justify-content:space-between;
@@ -431,6 +523,37 @@ border-radius:8px;
 color:#ff9aa1;
 background:#2c1217;
 }
+
+.steps-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+margin-top:16px;
+}
+
+.step-card{
+background:#0c0e13;
+border:1px solid var(--line);
+border-radius:14px;
+padding:16px;
+}
+
+.step-num{
+display:inline-flex;
+width:28px;
+height:28px;
+border-radius:8px;
+background:#321217;
+color:#ff9aa1;
+align-items:center;
+justify-content:center;
+font-size:12px;
+font-weight:900;
+margin-bottom:10px;
+}
+
+.step-card h3{margin:0 0 6px;font-size:14px}
+.step-card p{margin:0;font-size:12px;color:var(--muted);line-height:1.55}
 
 .chart-card{margin-top:18px}
 
@@ -593,6 +716,22 @@ white-space:pre-line;
 color:var(--text);
 }
 
+.scam-lines mark{
+background:#ed344144;
+color:#fff;
+padding:0 3px;
+border-radius:3px;
+}
+
+.mini-btn{
+padding:5px 9px;
+font-size:11px;
+border-radius:7px;
+background:#171a22;
+border:1px solid var(--line);
+color:#d8dbe1;
+}
+
 .review-text{
 font-size:14px;
 line-height:1.6;
@@ -629,6 +768,11 @@ line-height:1.7;
 .foot{
 max-width:1100px;
 margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:14px;
+flex-wrap:wrap;
 }
 
 .reveal{
@@ -642,12 +786,64 @@ opacity:1;
 transform:translateY(0);
 }
 
+#toTopBtn{
+position:fixed;
+right:20px;
+bottom:22px;
+width:44px;
+height:44px;
+padding:0;
+border-radius:50%;
+background:var(--red);
+color:#fff;
+font-size:18px;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 8px 24px #ed344166;
+opacity:0;
+pointer-events:none;
+transform:translateY(10px);
+transition:opacity .25s,transform .25s;
+z-index:50;
+}
+
+#toTopBtn.show{
+opacity:1;
+pointer-events:auto;
+transform:translateY(0);
+}
+
+#toast{
+position:fixed;
+left:50%;
+bottom:24px;
+transform:translateX(-50%) translateY(16px);
+background:#151821;
+border:1px solid #ed344188;
+color:#fff;
+padding:10px 18px;
+border-radius:12px;
+font-size:13px;
+font-weight:700;
+box-shadow:0 12px 32px #0008;
+opacity:0;
+pointer-events:none;
+transition:opacity .25s,transform .25s;
+z-index:999;
+}
+
+#toast.show{
+opacity:1;
+transform:translateX(-50%) translateY(0);
+}
+
 @media(max-width:760px){
 .nav{align-items:flex-start;flex-direction:column}
 .nav-right{width:100%;justify-content:space-between;gap:10px}
 nav{gap:13px}
 .grid{grid-template-columns:1fr}
-.info-grid,.benefits{grid-template-columns:1fr}
+.info-grid,.benefits,.steps-grid{grid-template-columns:1fr}
 .fields{grid-template-columns:1fr}
 .live-grid{grid-template-columns:1fr}
 main{padding-top:30px}
@@ -696,7 +892,7 @@ main{padding-top:30px}
 <div class="tag" data-i="tag">ИНФОРМАЦИОННЫЙ ЦЕНТР</div>
 <h1>SPIDEX<span style="color:var(--red)">.</span></h1>
 <p data-i="description">
-Информация об обозначении GRAM, справочных котировках и цифровых активах. Простой интерфейс, прозрачные источники и время обновления данных.
+Информация об обозначении GRAM, справочных котировках, комиссии и статусе сервиса SPIDEX.
 </p>
 
 <div class="cta-row">
@@ -718,14 +914,26 @@ main{padding-top:30px}
 <div class="tag" data-i="reference">СПРАВОЧНЫЕ ДАННЫЕ</div>
 <h2>TON / UAH</h2>
 <div class="small" data-i="priceDescription">Ориентировочная котировка TON в гривнах.</div>
+<div class="price-row">
 <div class="price" id="price">Загрузка…</div>
+<span class="rate-delta" id="rateDelta"></span>
+</div>
 <div class="small" data-i="unit">UAH за 1 TON</div>
 <div id="status" class="status">Получаем данные…</div>
+<div id="staleBadge" class="stale-badge" data-i="staleWarn">⚠️ Данные старше 5 минут — нажмите «Обновить».</div>
 
 <div class="actions">
 <button id="refresh" data-i="refresh">Обновить</button>
 <button class="outline" id="copy" data-i="copy">Копировать курс</button>
 <button class="outline" id="details" data-i="details">Источник</button>
+</div>
+
+<div class="auto-row">
+<label style="display:flex;align-items:center;gap:7px;cursor:pointer">
+<input type="checkbox" id="autoRefreshToggle" checked style="accent-color:#ed3441">
+<span data-i="autoRefresh">Автообновление</span>
+</label>
+<span id="autoCountdown">02:00</span>
 </div>
 
 <p class="small" id="updated"></p>
@@ -735,6 +943,11 @@ main{padding-top:30px}
 <section class="card">
 <div class="tag" data-i="calculatorTag">КАЛЬКУЛЯТОР</div>
 <h2 data-i="calculatorTitle">Пересчёт для ознакомления</h2>
+
+<div class="dir-switch">
+<button class="dir-btn active" id="dirSellBtn" data-dir="sell" data-i="dirSell">📤 GRAM → UAH</button>
+<button class="dir-btn" id="dirBuyBtn" data-dir="buy" data-i="dirBuy">📥 UAH → GRAM</button>
+</div>
 
 <div class="fields">
 <div class="field">
@@ -747,10 +960,18 @@ main{padding-top:30px}
 </div>
 </div>
 
+<div class="limit-warn" id="limitWarn"></div>
+
 <div class="calc-summary" id="calcSummary">
 <div><span data-i="calcNoFee">Без комиссии:</span> <b id="calcNoFeeVal">—</b></div>
-<div><span data-i="calcWithFee">С учётом комиссии</span> (<b id="calcFeePct">3%</b>): <b id="calcWithFeeVal">—</b></div>
+<div><span id="calcFinalLabel" data-i="calcWithFeeSell">К получению</span> (<b id="calcFeePct">5%</b>): <b id="calcWithFeeVal">—</b></div>
 <div><span data-i="calcFeeAmt">Размер комиссии:</span> <b id="calcFeeAmtVal">—</b></div>
+<div><span data-i="calcLimitLabel">Лимит направления:</span> <b id="calcLimitVal">13 – 2000 GRAM</b></div>
+</div>
+
+<div class="calc-actions">
+<button class="outline" id="copyCalcBtn" data-i="copyCalc">📋 Копировать расчёт</button>
+<button class="reset-btn" id="resetCalc" data-i="reset">Сброс</button>
 </div>
 
 <div class="presets">
@@ -760,7 +981,6 @@ main{padding-top:30px}
 <button class="preset-btn" data-ton="500">500 GRAM</button>
 <button class="preset-btn" data-uah="1000">1 000 ₴</button>
 <button class="preset-btn" data-uah="5000">5 000 ₴</button>
-<button class="reset-btn" id="resetCalc" data-i="reset">Сброс</button>
 </div>
 
 <p class="small" data-i="calcNote">Расчёт справочный и использует актуальный курс и комиссию сервиса SPIDEX.</p>
@@ -783,14 +1003,41 @@ main{padding-top:30px}
 </div>
 <div class="live-item">
 <div class="live-label" data-i="liveFee">Комиссия бота</div>
-<div class="live-value" id="liveFee">3%</div>
+<div class="live-value" id="liveFee">5%</div>
 </div>
 <div class="live-item">
 <div class="live-label" data-i="liveUpdate">Последнее обновление</div>
 <div class="live-value" id="liveUpdate">—</div>
 </div>
 </div>
-<p class="small" data-i="liveNote">Данные синхронизируются с сервером SPIDEX и источниками котировок.</p>
+<p class="small" data-i="liveNote">Данные синхронизируются с сервером SPIDEX.</p>
+</section>
+
+<section class="card reveal" style="margin-top:18px">
+<div class="tag" data-i="howTag">ПРОЦЕСС</div>
+<h2 data-i="howTitle">Как проходит обмен</h2>
+<div class="steps-grid">
+<div class="step-card">
+<div class="step-num">1</div>
+<h3 data-i="step1Title">Расчёт</h3>
+<p data-i="step1Text">Выберите направление GRAM → UAH или UAH → GRAM и проверьте сумму в калькуляторе.</p>
+</div>
+<div class="step-card">
+<div class="step-num">2</div>
+<h3 data-i="step2Title">Заявка</h3>
+<p data-i="step2Text">Нажмите кнопку оформления и заполните короткую форму в Telegram-боте SPIDEX.</p>
+</div>
+<div class="step-card">
+<div class="step-num">3</div>
+<h3 data-i="step3Title">Подтверждение</h3>
+<p data-i="step3Text">Администратор примет заявку и пришлёт точные реквизиты для перевода.</p>
+</div>
+<div class="step-card">
+<div class="step-num">4</div>
+<h3 data-i="step4Title">Выплата</h3>
+<p data-i="step4Text">После проверки оплаты вы получаете средства на карту или кошелёк.</p>
+</div>
+</div>
 </section>
 
 <section class="card chart-card reveal">
@@ -876,6 +1123,7 @@ main{padding-top:30px}
 <div class="search-row">
 <input class="search-input" id="scamSearch" type="text" placeholder="@username или ID..." data-i-placeholder="scamPlaceholder">
 <button id="scamSearchBtn" data-i="scamSearchBtn">Найти</button>
+<button class="outline" id="scamClearBtn" data-i="scamClearBtn">Очистить</button>
 <button class="outline" id="scamReloadBtn" data-i="scamReloadBtn">Обновить список</button>
 <a class="btn-link btn-buy" href="https://t.me/SpidexExchangeBot?start=scam" target="_blank" rel="noopener noreferrer" data-i="scamSubmitLink">Подать заявку в боте</a>
 </div>
@@ -970,14 +1218,23 @@ main{padding-top:30px}
 </main>
 
 <footer>
-<div class="foot" data-i="footer">
-SPIDEX • Информационный проект. Котировки носят справочный характер и не являются финансовой рекомендацией или предложением совершить операцию.
+<div class="foot">
+<span data-i="footer">SPIDEX • Информационный проект. Котировки носят справочный характер и не являются финансовой рекомендацией или предложением совершить операцию.</span>
+<button class="mini-btn" id="shareSiteBtn" data-i="shareSite">🔗 Поделиться сайтом</button>
 </div>
 </footer>
+
+<button id="toTopBtn" aria-label="Наверх">↑</button>
+<div id="toast"></div>
 
 <script>
 const WORKER_URL = "https://spidex.spidexofficial.workers.dev";
 const COINGECKO_API = "https://api.coingecko.com/api/v3/simple/price?ids=the-open-network&vs_currencies=uah&include_last_updated_at=true&include_24hr_change=true";
+
+const LIMITS = {
+  sell: { min: 13, max: 2000 },
+  buy: { min: 5, max: 5000 }
+};
 
 const translations = {
 ru: {
@@ -988,13 +1245,24 @@ description:"Информация об обозначении GRAM, справо
 botOrder:"Оформить заявку в боте",bot:"Открыть Telegram-бот",support:"Поддержка",
 reference:"СПРАВОЧНЫЕ ДАННЫЕ",priceDescription:"Ориентировочная котировка TON в гривнах.",
 unit:"UAH за 1 TON",refresh:"Обновить",copy:"Копировать курс",details:"Источник",
+staleWarn:"⚠️ Данные старше 5 минут — нажмите «Обновить».",
+autoRefresh:"Автообновление",
 sourceNote:"Источник: SPIDEX / CoinGecko. Данные могут быть задержаны.",
 calculatorTag:"КАЛЬКУЛЯТОР",calculatorTitle:"Пересчёт для ознакомления",
+dirSell:"📤 GRAM → UAH",dirBuy:"📥 UAH → GRAM",
 tonLabel:"Количество TON (GRAM)",uahLabel:"Сумма в UAH",reset:"Сброс",
-calcNoFee:"Без комиссии:",calcWithFee:"С учётом комиссии",calcFeeAmt:"Размер комиссии:",
-calcNote:"Расчёт справочный и использует актуальный курс и комиссию бота.",
+calcNoFee:"Без комиссии:",calcWithFeeSell:"К получению",calcWithFeeBuy:"К оплате",
+calcFeeAmt:"Размер комиссии:",calcLimitLabel:"Лимит направления:",
+copyCalc:"📋 Копировать расчёт",calcCopied:"Расчёт скопирован!",
+limitError:"⚠️ Вне лимита: укажите от {min} до {max} GRAM.",
+calcNote:"Расчёт справочный и использует актуальный курс и комиссию сервиса SPIDEX.",
 liveTitle:"Рыночная информация",livePrice:"Текущий курс",liveFee:"Комиссия бота",liveUpdate:"Последнее обновление",
 liveNote:"Данные синхронизируются с сервером SPIDEX.",
+howTag:"ПРОЦЕСС",howTitle:"Как проходит обмен",
+step1Title:"Расчёт",step1Text:"Выберите направление GRAM → UAH или UAH → GRAM и проверьте сумму в калькуляторе.",
+step2Title:"Заявка",step2Text:"Нажмите кнопку оформления и заполните короткую форму в Telegram-боте SPIDEX.",
+step3Title:"Подтверждение",step3Text:"Администратор примет заявку и пришлёт точные реквизиты для перевода.",
+step4Title:"Выплата",step4Text:"После проверки оплаты вы получаете средства на карту или кошелёк.",
 chartTag:"АНАЛИТИКА",chartTitle:"История котировки TON",
 chartDescription:"История цен, успешно полученных этим браузером.",
 chartEmpty:"Пока недостаточно данных для графика",
@@ -1004,10 +1272,10 @@ benefit2Title:"Три языка",benefit2Text:"Интерфейс доступ�
 benefit3Title:"Безопасность",benefit3Text:"Сайт не запрашивает seed-фразы, пароли и приватные ключи.",
 tabLearn:"О GRAM",tabScam:"Scam-list",tabReviews:"Отзывы",tabData:"Данные",tabFaq:"Вопросы",tabSafety:"Безопасность",tabRules:"Правила",
 scamTitle:"Проверка и база Scam-list",scamDesc:"Проверьте @username или числовой ID перед сделкой либо подайте заявку через Telegram-бот.",
-scamPlaceholder:"@username или ID...",scamSearchBtn:"Найти",scamReloadBtn:"Обновить список",
+scamPlaceholder:"@username или ID...",scamSearchBtn:"Найти",scamClearBtn:"Очистить",scamReloadBtn:"Обновить список",
 scamSubmitLink:"Подать заявку в боте",scamLoading:"Загрузка базы Scam-list…",
 scamEmpty:"База Scam-list пока пуста.",scamNotFound:"Совпадений в базе Scam-list не найдено.",
-scamReason:"ПРИЧИНА",
+scamReason:"ПРИЧИНА",scamCopy:"Копировать",scamCopied:"Запись скопирована!",
 reviewsTitle:"Одобренные отзывы",reviewsDesc:"Отзывы пользователей, прошедшие проверку модератора в боте SPIDEX.",
 reviewLeaveLink:"Оставить отзыв в боте",reviewsReloadBtn:"Обновить отзывы",reviewsLoading:"Загрузка отзывов…",
 reviewsEmpty:"Одобренных отзывов пока нет.",
@@ -1027,12 +1295,12 @@ rule3Title:"3. Различие активов",rule3Text:"Котировка TO
 rule4Title:"4. Безопасность",rule4Text:"Не передавайте третьим лицам пароли, коды подтверждения, seed-фразы и приватные ключи.",
 rule5Title:"5. Ответственность",rule5Text:"Пользователь самостоятельно проверяет информацию и условия сторонних сервисов.",
 footer:"SPIDEX • Информационный проект. Котировки носят справочный характер и не являются финансовой рекомендацией или предложением совершить операцию.",
+shareSite:"🔗 Поделиться сайтом",siteCopied:"Ссылка на сайт скопирована!",
 loading:"Загрузка…",getting:"Получаем данные…",saved:"Показана последняя сохранённая котировка.",
 success:"Успешно обновлено",failed:"Не удалось обновить.",noPrice:"Не удалось получить цену.",
-copySuccess:"Курс скопирован!",copyError:"Не удалось скопировать курс.",
+copySuccess:"Курс скопирован!",copyError:"Не удалось скопировать.",
 time:"Последнее обновление",offline:"OFFLINE / OFF",online:"● ONLINE"
 },
-
 uk: {
 navHome:"Головна",navMarket:"Курс",navLearn:"Про GRAM",navFaq:"FAQ",
 maintBanner:"🔴 Бот тимчасово недоступний, вибачте за незручності.",
@@ -1041,13 +1309,24 @@ description:"Інформація про позначення GRAM, довідк
 botOrder:"Оформити заявку в боті",bot:"Відкрити Telegram-бот",support:"Підтримка",
 reference:"ДОВІДКОВІ ДАНІ",priceDescription:"Орієнтовне котирування TON у гривнях.",
 unit:"UAH за 1 TON",refresh:"Оновити",copy:"Копіювати курс",details:"Джерело",
+staleWarn:"⚠️ Дані старіші за 5 хвилин — натисніть «Оновити».",
+autoRefresh:"Автооновлення",
 sourceNote:"Джерело: SPIDEX / CoinGecko. Дані можуть затримуватися.",
 calculatorTag:"КАЛЬКУЛЯТОР",calculatorTitle:"Перерахунок для ознайомлення",
+dirSell:"📤 GRAM → UAH",dirBuy:"📥 UAH → GRAM",
 tonLabel:"Кількість TON (GRAM)",uahLabel:"Сума в UAH",reset:"Скинути",
-calcNoFee:"Без комісії:",calcWithFee:"З урахуванням комісії",calcFeeAmt:"Розмір комісії:",
-calcNote:"Розрахунок довідковий і використовує актуальний курс та комісію бота.",
+calcNoFee:"Без комісії:",calcWithFeeSell:"До отримання",calcWithFeeBuy:"До оплати",
+calcFeeAmt:"Розмір комісії:",calcLimitLabel:"Ліміт напрямку:",
+copyCalc:"📋 Копіювати розрахунок",calcCopied:"Розрахунок скопійовано!",
+limitError:"⚠️ Поза лімітом: вкажіть від {min} до {max} GRAM.",
+calcNote:"Розрахунок довідковий і використовує актуальний курс та комісію сервісу SPIDEX.",
 liveTitle:"Ринкова інформація",livePrice:"Поточний курс",liveFee:"Комісія бота",liveUpdate:"Останнє оновлення",
 liveNote:"Дані синхронізуються із сервером SPIDEX.",
+howTag:"ПРОЦЕС",howTitle:"Як проходить обмін",
+step1Title:"Розрахунок",step1Text:"Оберіть напрямок GRAM → UAH або UAH → GRAM і перевірте суму в калькуляторі.",
+step2Title:"Заявка",step2Text:"Натисніть кнопку оформлення і заповніть коротку форму в Telegram-боті SPIDEX.",
+step3Title:"Підтвердження",step3Text:"Адміністратор прийме заявку та надішле точні реквізити для переказу.",
+step4Title:"Виплата",step4Text:"Після перевірки оплати ви отримуєте кошти на картку або гаманець.",
 chartTag:"АНАЛІТИКА",chartTitle:"Історія котирування TON",
 chartDescription:"Історія цін, успішно отриманих цим браузером.",
 chartEmpty:"Поки недостатньо даних для графіка",
@@ -1057,10 +1336,10 @@ benefit2Title:"Три мови",benefit2Text:"Інтерфейс доступн�
 benefit3Title:"Безпека",benefit3Text:"Сайт не запитує seed-фрази, паролі та приватні ключі.",
 tabLearn:"Про GRAM",tabScam:"Scam-list",tabReviews:"Відгуки",tabData:"Дані",tabFaq:"Питання",tabSafety:"Безпека",tabRules:"Правила",
 scamTitle:"Перевірка та база Scam-list",scamDesc:"Перевірте @username або числовий ID перед угодою чи подайте заявку через Telegram-бот.",
-scamPlaceholder:"@username або ID...",scamSearchBtn:"Знайти",scamReloadBtn:"Оновити список",
+scamPlaceholder:"@username або ID...",scamSearchBtn:"Знайти",scamClearBtn:"Очистити",scamReloadBtn:"Оновити список",
 scamSubmitLink:"Подати заявку в боті",scamLoading:"Завантаження бази Scam-list…",
 scamEmpty:"База Scam-list поки порожня.",scamNotFound:"Збігів у базі Scam-list не знайдено.",
-scamReason:"ПРИЧИНА",
+scamReason:"ПРИЧИНА",scamCopy:"Копіювати",scamCopied:"Запис скопійовано!",
 reviewsTitle:"Схвалені відгуки",reviewsDesc:"Відгуки користувачів, які пройшли перевірку модератора в боті SPIDEX.",
 reviewLeaveLink:"Залишити відгук у боті",reviewsReloadBtn:"Оновити відгуки",reviewsLoading:"Завантаження відгуків…",
 reviewsEmpty:"Схвалених відгуків поки немає.",
@@ -1080,12 +1359,12 @@ rule3Title:"3. Різниця активів",rule3Text:"Котирування 
 rule4Title:"4. Безпека",rule4Text:"Не передавайте третім особам паролі, коди підтвердження, seed-фрази та приватні ключі.",
 rule5Title:"5. Відповідальність",rule5Text:"Користувач самостійно перевіряє інформацію та умови сторонніх сервісів.",
 footer:"SPIDEX • Інформаційний проєкт. Котирування мають довідковий характер і не є фінансовою рекомендацією або пропозицією здійснити операцію.",
+shareSite:"🔗 Поділитися сайтом",siteCopied:"Посилання на сайт скопійовано!",
 loading:"Завантаження…",getting:"Отримуємо дані…",saved:"Показано останнє збережене котирування.",
 success:"Успішно оновлено",failed:"Не вдалося оновити.",noPrice:"Не вдалося отримати ціну.",
-copySuccess:"Курс скопійовано!",copyError:"Не вдалося скопіювати курс.",
+copySuccess:"Курс скопійовано!",copyError:"Не вдалося скопіювати.",
 time:"Останнє оновлення",offline:"OFFLINE / OFF",online:"● ONLINE"
 },
-
 en: {
 navHome:"Home",navMarket:"Rate",navLearn:"About GRAM",navFaq:"FAQ",
 maintBanner:"🔴 The bot is temporarily unavailable, sorry for the inconvenience.",
@@ -1094,13 +1373,24 @@ description:"Information about GRAM, reference quotes, fee and service status fo
 botOrder:"Submit request in bot",bot:"Open Telegram bot",support:"Support",
 reference:"REFERENCE DATA",priceDescription:"Indicative TON price in Ukrainian hryvnia.",
 unit:"UAH per 1 TON",refresh:"Refresh",copy:"Copy rate",details:"Source",
+staleWarn:"⚠️ Data is older than 5 minutes — tap Refresh.",
+autoRefresh:"Auto-refresh",
 sourceNote:"Source: SPIDEX / CoinGecko. Data may be delayed.",
 calculatorTag:"CALCULATOR",calculatorTitle:"Currency calculator",
+dirSell:"📤 GRAM → UAH",dirBuy:"📥 UAH → GRAM",
 tonLabel:"TON (GRAM) amount",uahLabel:"Amount in UAH",reset:"Reset",
-calcNoFee:"Without fee:",calcWithFee:"With fee",calcFeeAmt:"Fee amount:",
+calcNoFee:"Without fee:",calcWithFeeSell:"You receive",calcWithFeeBuy:"You pay",
+calcFeeAmt:"Fee amount:",calcLimitLabel:"Direction limit:",
+copyCalc:"📋 Copy calculation",calcCopied:"Calculation copied!",
+limitError:"⚠️ Out of limits: enter {min} to {max} GRAM.",
 calcNote:"Reference calculation using the live rate and fee from SPIDEX.",
 liveTitle:"Market information",livePrice:"Current rate",liveFee:"Bot fee",liveUpdate:"Last update",
 liveNote:"Data is synced with the SPIDEX server.",
+howTag:"PROCESS",howTitle:"How exchange works",
+step1Title:"Calculate",step1Text:"Choose GRAM → UAH or UAH → GRAM and check the amount in the calculator.",
+step2Title:"Request",step2Text:"Tap the button and fill in the short form inside the SPIDEX Telegram bot.",
+step3Title:"Confirm",step3Text:"An administrator accepts the request and sends exact payment details.",
+step4Title:"Payout",step4Text:"After payment verification, funds are sent to your card or wallet.",
 chartTag:"ANALYTICS",chartTitle:"TON price history",
 chartDescription:"Prices successfully retrieved by this browser.",
 chartEmpty:"Not enough data for a chart yet",
@@ -1110,10 +1400,10 @@ benefit2Title:"Three languages",benefit2Text:"The interface is available in Russ
 benefit3Title:"Security",benefit3Text:"The website does not request seed phrases, passwords or private keys.",
 tabLearn:"About GRAM",tabScam:"Scam-list",tabReviews:"Reviews",tabData:"Data",tabFaq:"Questions",tabSafety:"Security",tabRules:"Rules",
 scamTitle:"Scam-list check & database",scamDesc:"Check @username or numeric ID before a deal or submit a report via the Telegram bot.",
-scamPlaceholder:"@username or ID...",scamSearchBtn:"Search",scamReloadBtn:"Reload list",
+scamPlaceholder:"@username or ID...",scamSearchBtn:"Search",scamClearBtn:"Clear",scamReloadBtn:"Reload list",
 scamSubmitLink:"Submit report in bot",scamLoading:"Loading Scam-list…",
 scamEmpty:"Scam-list is empty.",scamNotFound:"No matches found in Scam-list.",
-scamReason:"REASON",
+scamReason:"REASON",scamCopy:"Copy",scamCopied:"Entry copied!",
 reviewsTitle:"Approved reviews",reviewsDesc:"User reviews approved by moderators in the SPIDEX bot.",
 reviewLeaveLink:"Leave a review in bot",reviewsReloadBtn:"Reload reviews",reviewsLoading:"Loading reviews…",
 reviewsEmpty:"No approved reviews yet.",
@@ -1133,65 +1423,28 @@ rule3Title:"3. Different assets",rule3Text:"A TON quote is for reference and may
 rule4Title:"4. Security",rule4Text:"Do not share passwords, verification codes, seed phrases or private keys with third parties.",
 rule5Title:"5. Responsibility",rule5Text:"Users should independently verify information and third-party service conditions.",
 footer:"SPIDEX • Informational project. Quotes are for reference only and do not constitute financial advice or an offer to perform a transaction.",
+shareSite:"🔗 Share website",siteCopied:"Website link copied!",
 loading:"Loading…",getting:"Fetching data…",saved:"Showing the last saved quote.",
 success:"Successfully updated",failed:"Failed to update.",noPrice:"Unable to retrieve the price.",
-copySuccess:"Rate copied!",copyError:"Could not copy the rate.",
+copySuccess:"Rate copied!",copyError:"Could not copy.",
 time:"Last update",offline:"OFFLINE / OFF",online:"● ONLINE"
 }
 };
 
 let currentLang = localStorage.getItem("spidex_language") || "ru";
-
-function t(key){
-return translations[currentLang]?.[key] || translations.ru[key] || key;
-}
-
-function escapeHtml(str){
-return String(str ?? "").replace(/[&<>"]/g, c => ({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"
-}[c]));
-}
-
-function setLanguage(lang){
-if(!translations[lang]) return;
-currentLang = lang;
-localStorage.setItem("spidex_language", lang);
-document.documentElement.lang = lang;
-
-document.querySelectorAll("[data-i]").forEach(el=>{
-const key = el.dataset.i;
-if(translations[lang][key]) el.textContent = translations[lang][key];
-});
-
-document.querySelectorAll("[data-i-placeholder]").forEach(el=>{
-const key = el.dataset.iPlaceholder;
-if(translations[lang][key]) el.placeholder = translations[lang][key];
-});
-
-document.querySelectorAll(".lang").forEach(btn=>{
-btn.classList.toggle("active", btn.dataset.lang === lang);
-});
-
-updateTime();
-updateCalcSummary();
-renderScamList();
-renderReviews();
-}
-
-document.querySelectorAll(".lang").forEach(btn=>{
-btn.addEventListener("click", ()=>setLanguage(btn.dataset.lang));
-});
-
-const KEY = "spidex_last_ton_uah_v5";
-const HISTORY = "spidex_history_v5";
-
+let calcDirection = "sell";
 let rate = null;
-let feePercent = 3;
+let feePercent = 5;
 let botDisabled = false;
 let busy = false;
 let chartPeriod = 1;
 let scamItems = [];
 let reviewItems = [];
+let lastSavedTime = 0;
+let autoSecondsLeft = 120;
+
+const KEY = "spidex_last_ton_uah_v5";
+const HISTORY = "spidex_history_v5";
 
 const priceEl = document.getElementById("price");
 const statusEl = document.getElementById("status");
@@ -1199,478 +1452,552 @@ const btn = document.getElementById("refresh");
 const coinInput = document.getElementById("coin");
 const fiatInput = document.getElementById("fiat");
 
+let toastTimer = null;
+function showToast(msg){
+  const el = document.getElementById("toast");
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove("show"), 2500);
+}
+
+function t(key){
+  return translations[currentLang]?.[key] || translations.ru[key] || key;
+}
+
+function escapeHtml(str){
+  return String(str ?? "").replace(/[&<>"]/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"
+  }[c]));
+}
+
+function highlightMatch(text, query){
+  const safe = escapeHtml(text);
+  if(!query) return safe;
+  const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return safe.replace(new RegExp(`(${escapedQ})`, "gi"), "<mark>$1</mark>");
+}
+
+function setLanguage(lang){
+  if(!translations[lang]) return;
+  currentLang = lang;
+  localStorage.setItem("spidex_language", lang);
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-i]").forEach(el=>{
+    const key = el.dataset.i;
+    if(translations[lang][key]) el.textContent = translations[lang][key];
+  });
+
+  document.querySelectorAll("[data-i-placeholder]").forEach(el=>{
+    const key = el.dataset.iPlaceholder;
+    if(translations[lang][key]) el.placeholder = translations[lang][key];
+  });
+
+  document.querySelectorAll(".lang").forEach(btn=>{
+    btn.classList.toggle("active", btn.dataset.lang === lang);
+  });
+
+  updateTime();
+  updateCalcSummary();
+  renderScamList();
+  renderReviews();
+}
+
+document.querySelectorAll(".lang").forEach(b=>{
+  b.addEventListener("click", ()=>setLanguage(b.dataset.lang));
+});
+
 function formatPrice(value){
-return new Intl.NumberFormat(
-currentLang === "en" ? "en-US" : "uk-UA",
-{ style:"currency", currency:"UAH", maximumFractionDigits:2 }
-).format(value);
+  return new Intl.NumberFormat(
+    currentLang === "en" ? "en-US" : "uk-UA",
+    { style:"currency", currency:"UAH", maximumFractionDigits:2 }
+  ).format(value);
 }
 
 function formatNum(value, digits = 2){
-return Number(value).toLocaleString(
-currentLang === "en" ? "en-US" : "uk-UA",
-{ minimumFractionDigits:digits, maximumFractionDigits:digits }
-);
+  return Number(value).toLocaleString(
+    currentLang === "en" ? "en-US" : "uk-UA",
+    { minimumFractionDigits:digits, maximumFractionDigits:digits }
+  );
 }
 
 function updateMaintenanceBanner(){
-const banner = document.getElementById("maintBanner");
-const liveEl = document.getElementById("liveStatus");
-if(banner){
-banner.style.display = botDisabled ? "block" : "none";
-}
-if(liveEl){
-if(botDisabled){
-liveEl.textContent = t("offline");
-liveEl.className = "online off";
-}else{
-liveEl.textContent = t("online");
-liveEl.className = "online";
-}
-}
+  const banner = document.getElementById("maintBanner");
+  const liveEl = document.getElementById("liveStatus");
+  if(banner) banner.style.display = botDisabled ? "block" : "none";
+  if(liveEl){
+    liveEl.textContent = botDisabled ? t("offline") : t("online");
+    liveEl.className = botDisabled ? "online off" : "online";
+  }
 }
 
 function updateFeeDisplay(){
-const feeText = `${feePercent}%`;
-const liveFeeEl = document.getElementById("liveFee");
-const calcFeePctEl = document.getElementById("calcFeePct");
-if(liveFeeEl) liveFeeEl.textContent = feeText;
-if(calcFeePctEl) calcFeePctEl.textContent = feeText;
+  const feeText = `${feePercent}%`;
+  const liveFeeEl = document.getElementById("liveFee");
+  const calcFeePctEl = document.getElementById("calcFeePct");
+  if(liveFeeEl) liveFeeEl.textContent = feeText;
+  if(calcFeePctEl) calcFeePctEl.textContent = feeText;
+}
+
+function updateRateDelta(newRate){
+  const el = document.getElementById("rateDelta");
+  if(!el) return;
+  const hist = getHistory();
+  if(hist.length < 2){ el.className = "rate-delta"; return; }
+  const prev = hist[hist.length - 2].rate;
+  if(!Number.isFinite(prev) || prev <= 0 || prev === newRate){
+    el.className = "rate-delta";
+    return;
+  }
+  const pct = ((newRate - prev) / prev) * 100;
+  const sign = pct > 0 ? "↑ +" : "↓ ";
+  el.textContent = `${sign}${pct.toFixed(2)}%`;
+  el.className = "rate-delta " + (pct > 0 ? "up" : "down");
 }
 
 function updateCalcSummary(){
-const amount = Number(coinInput.value);
-const noFeeEl = document.getElementById("calcNoFeeVal");
-const withFeeEl = document.getElementById("calcWithFeeVal");
-const feeAmtEl = document.getElementById("calcFeeAmtVal");
+  const amount = Number(coinInput.value);
+  const noFeeEl = document.getElementById("calcNoFeeVal");
+  const withFeeEl = document.getElementById("calcWithFeeVal");
+  const feeAmtEl = document.getElementById("calcFeeAmtVal");
+  const finalLabelEl = document.getElementById("calcFinalLabel");
+  const limitValEl = document.getElementById("calcLimitVal");
+  const limitWarnEl = document.getElementById("limitWarn");
 
-if(!Number.isFinite(rate) || rate <= 0 || !Number.isFinite(amount) || amount <= 0){
-if(noFeeEl) noFeeEl.textContent = "—";
-if(withFeeEl) withFeeEl.textContent = "—";
-if(feeAmtEl) feeAmtEl.textContent = "—";
-return;
+  const lim = LIMITS[calcDirection];
+  if(limitValEl) limitValEl.textContent = `${lim.min} – ${lim.max} GRAM`;
+  if(finalLabelEl) finalLabelEl.textContent = calcDirection === "sell" ? t("calcWithFeeSell") : t("calcWithFeeBuy");
+
+  if(limitWarnEl){
+    if(coinInput.value !== "" && Number.isFinite(amount) && (amount < lim.min || amount > lim.max)){
+      limitWarnEl.textContent = t("limitError").replace("{min}", lim.min).replace("{max}", lim.max);
+      limitWarnEl.style.display = "block";
+    }else{
+      limitWarnEl.style.display = "none";
+    }
+  }
+
+  if(!Number.isFinite(rate) || rate <= 0 || !Number.isFinite(amount) || amount <= 0){
+    if(noFeeEl) noFeeEl.textContent = "—";
+    if(withFeeEl) withFeeEl.textContent = "—";
+    if(feeAmtEl) feeAmtEl.textContent = "—";
+    return;
+  }
+
+  const gross = amount * rate;
+  const feeAmt = gross * (feePercent / 100);
+  const finalVal = calcDirection === "sell" ? (gross - feeAmt) : (gross + feeAmt);
+
+  if(noFeeEl) noFeeEl.textContent = `${formatNum(gross, 2)} UAH`;
+  if(withFeeEl) withFeeEl.textContent = `${formatNum(finalVal, 2)} UAH`;
+  if(feeAmtEl) feeAmtEl.textContent = `${formatNum(feeAmt, 2)} UAH`;
 }
 
-const gross = amount * rate;
-const feeAmt = gross * (feePercent / 100);
-const net = gross - feeAmt;
+document.querySelectorAll(".dir-btn").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    calcDirection = b.dataset.dir;
+    document.querySelectorAll(".dir-btn").forEach(x=>x.classList.toggle("active", x === b));
+    updateCalcSummary();
+  });
+});
 
-if(noFeeEl) noFeeEl.textContent = `${formatNum(gross, 2)} UAH`;
-if(withFeeEl) withFeeEl.textContent = `${formatNum(net, 2)} UAH`;
-if(feeAmtEl) feeAmtEl.textContent = `${formatNum(feeAmt, 2)} UAH`;
+function updateStaleBadge(){
+  const badge = document.getElementById("staleBadge");
+  if(!badge || !lastSavedTime) return;
+  const isStale = (Date.now() - lastSavedTime) > 5 * 60 * 1000;
+  badge.style.display = isStale ? "block" : "none";
 }
 
 function updateTime(){
-const saved = JSON.parse(localStorage.getItem(KEY) || "null");
-if(!saved || !saved.time) return;
-const date = new Date(saved.time);
-const locale = currentLang === "en" ? "en-US" : currentLang === "uk" ? "uk-UA" : "ru-RU";
-document.getElementById("updated").textContent = t("time") + ": " + date.toLocaleString(locale);
-document.getElementById("liveUpdate").textContent = date.toLocaleTimeString(locale, { hour:"2-digit", minute:"2-digit" });
+  const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+  if(!saved || !saved.time) return;
+  lastSavedTime = saved.time;
+  const date = new Date(saved.time);
+  const locale = currentLang === "en" ? "en-US" : currentLang === "uk" ? "uk-UA" : "ru-RU";
+  document.getElementById("updated").textContent = t("time") + ": " + date.toLocaleString(locale);
+  document.getElementById("liveUpdate").textContent = date.toLocaleTimeString(locale, { hour:"2-digit", minute:"2-digit" });
+  updateStaleBadge();
 }
 
 function updateLive(){
-if(rate === null) return;
-document.getElementById("livePrice").textContent = formatPrice(rate);
-updateFeeDisplay();
-updateCalcSummary();
+  if(rate === null) return;
+  document.getElementById("livePrice").textContent = formatPrice(rate);
+  updateFeeDisplay();
+  updateCalcSummary();
 }
 
 function syncPresets(){
-const ton = Number(coinInput.value);
-const uah = Number(fiatInput.value);
-
-document.querySelectorAll(".preset-btn").forEach(b=>{
-const active =
-(b.dataset.ton !== undefined && coinInput.value !== "" && Number(b.dataset.ton) === ton) ||
-(b.dataset.uah !== undefined && fiatInput.value !== "" && Number(b.dataset.uah) === uah);
-b.classList.toggle("active", active);
-});
+  const ton = Number(coinInput.value);
+  const uah = Number(fiatInput.value);
+  document.querySelectorAll(".preset-btn").forEach(b=>{
+    const active =
+      (b.dataset.ton !== undefined && coinInput.value !== "" && Number(b.dataset.ton) === ton) ||
+      (b.dataset.uah !== undefined && fiatInput.value !== "" && Number(b.dataset.uah) === uah);
+    b.classList.toggle("active", active);
+  });
 }
 
 function calc(from){
-syncPresets();
-if(!Number.isFinite(rate) || rate <= 0){
-updateCalcSummary();
-return;
-}
-
-if(from === "coin"){
-fiatInput.value = coinInput.value === "" ? "" : (Number(coinInput.value) * rate).toFixed(2);
-}else{
-coinInput.value = fiatInput.value === "" ? "" : (Number(fiatInput.value) / rate).toFixed(4);
-}
-updateCalcSummary();
+  syncPresets();
+  if(!Number.isFinite(rate) || rate <= 0){ updateCalcSummary(); return; }
+  if(from === "coin"){
+    fiatInput.value = coinInput.value === "" ? "" : (Number(coinInput.value) * rate).toFixed(2);
+  }else{
+    coinInput.value = fiatInput.value === "" ? "" : (Number(fiatInput.value) / rate).toFixed(4);
+  }
+  updateCalcSummary();
 }
 
 coinInput.addEventListener("input", ()=>calc("coin"));
 fiatInput.addEventListener("input", ()=>calc("fiat"));
 
 document.querySelectorAll(".preset-btn").forEach(b=>{
-b.addEventListener("click", ()=>{
-if(b.dataset.ton !== undefined){
-coinInput.value = b.dataset.ton;
-calc("coin");
-}
-if(b.dataset.uah !== undefined){
-fiatInput.value = b.dataset.uah;
-calc("fiat");
-}
-});
+  b.addEventListener("click", ()=>{
+    if(b.dataset.ton !== undefined){ coinInput.value = b.dataset.ton; calc("coin"); }
+    if(b.dataset.uah !== undefined){ fiatInput.value = b.dataset.uah; calc("fiat"); }
+  });
 });
 
 document.getElementById("resetCalc").addEventListener("click", ()=>{
-coinInput.value = "";
-fiatInput.value = "";
-syncPresets();
-updateCalcSummary();
+  coinInput.value = "";
+  fiatInput.value = "";
+  syncPresets();
+  updateCalcSummary();
+});
+
+document.getElementById("copyCalcBtn").addEventListener("click", async()=>{
+  const amount = coinInput.value || "0";
+  const finalVal = document.getElementById("calcWithFeeVal").textContent;
+  const dirText = calcDirection === "sell" ? "GRAM → UAH" : "UAH → GRAM";
+  const rateText = rate ? `${rate.toFixed(2)} UAH` : "—";
+  const summary = `SPIDEX (${dirText})\nTON/UAH: ${rateText}\nGRAM: ${amount}\n${document.getElementById("calcFinalLabel").textContent} (${feePercent}%): ${finalVal}`;
+  try{
+    await navigator.clipboard.writeText(summary);
+    showToast(t("calcCopied"));
+  }catch(_){
+    showToast(t("copyError"));
+  }
 });
 
 function getHistory(){
-try{ return JSON.parse(localStorage.getItem(HISTORY) || "[]"); }
-catch(e){ return []; }
+  try{ return JSON.parse(localStorage.getItem(HISTORY) || "[]"); }
+  catch(e){ return []; }
 }
 
 function saveHistory(value){
-let history = getHistory();
-const now = Date.now();
-if(history.length && now - history[history.length - 1].time < 60000) return;
-
-history.push({ time:now, rate:value });
-history = history.slice(-8640);
-localStorage.setItem(HISTORY, JSON.stringify(history));
+  let history = getHistory();
+  const now = Date.now();
+  if(history.length && now - history[history.length - 1].time < 60000) return;
+  history.push({ time:now, rate:value });
+  history = history.slice(-8640);
+  localStorage.setItem(HISTORY, JSON.stringify(history));
 }
 
 function drawChart(){
-const canvas = document.getElementById("chart");
-const ctx = canvas.getContext("2d");
-const rect = canvas.getBoundingClientRect();
-const dpr = window.devicePixelRatio || 1;
+  const canvas = document.getElementById("chart");
+  const ctx = canvas.getContext("2d");
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const w = rect.width, h = rect.height;
+  ctx.clearRect(0, 0, w, h);
 
-canvas.width = rect.width * dpr;
-canvas.height = rect.height * dpr;
-ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cutoff = Date.now() - chartPeriod * 24 * 60 * 60 * 1000;
+  const history = getHistory().filter(x => x.time >= cutoff);
+  const empty = document.getElementById("chartEmpty");
+  if(history.length < 2){ empty.style.display = "flex"; return; }
+  empty.style.display = "none";
 
-const w = rect.width;
-const h = rect.height;
-ctx.clearRect(0, 0, w, h);
+  const values = history.map(x => x.rate);
+  const min = Math.min(...values), max = Math.max(...values);
+  const range = max - min || 1, pad = 18;
 
-const cutoff = Date.now() - chartPeriod * 24 * 60 * 60 * 1000;
-const history = getHistory().filter(x => x.time >= cutoff);
-const empty = document.getElementById("chartEmpty");
+  ctx.strokeStyle = "#292d36"; ctx.lineWidth = 1;
+  for(let i = 0; i < 4; i++){
+    const y = pad + i * (h - pad * 2) / 3;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  }
 
-if(history.length < 2){
-empty.style.display = "flex";
-return;
-}
+  const points = values.map((v, i)=>({
+    x: pad + i * (w - pad * 2) / (values.length - 1),
+    y: h - pad - ((v - min) / range) * (h - pad * 2)
+  }));
 
-empty.style.display = "none";
+  ctx.beginPath();
+  points.forEach((p, i)=>{ if(i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+  ctx.strokeStyle = "#ed3441"; ctx.lineWidth = 2.5; ctx.stroke();
 
-const values = history.map(x => x.rate);
-const min = Math.min(...values);
-const max = Math.max(...values);
-const range = max - min || 1;
-const pad = 18;
+  const gradient = ctx.createLinearGradient(0, pad, 0, h);
+  gradient.addColorStop(0, "rgba(237,52,65,0.25)");
+  gradient.addColorStop(1, "rgba(237,52,65,0)");
+  ctx.lineTo(points[points.length - 1].x, h);
+  ctx.lineTo(points[0].x, h);
+  ctx.closePath(); ctx.fillStyle = gradient; ctx.fill();
 
-ctx.strokeStyle = "#292d36";
-ctx.lineWidth = 1;
-
-for(let i = 0; i < 4; i++){
-const y = pad + i * (h - pad * 2) / 3;
-ctx.beginPath();
-ctx.moveTo(0, y);
-ctx.lineTo(w, y);
-ctx.stroke();
-}
-
-const points = values.map((v, i)=>({
-x: pad + i * (w - pad * 2) / (values.length - 1),
-y: h - pad - ((v - min) / range) * (h - pad * 2)
-}));
-
-ctx.beginPath();
-points.forEach((p, i)=>{
-if(i === 0) ctx.moveTo(p.x, p.y);
-else ctx.lineTo(p.x, p.y);
-});
-
-ctx.strokeStyle = "#ed3441";
-ctx.lineWidth = 2.5;
-ctx.stroke();
-
-const gradient = ctx.createLinearGradient(0, pad, 0, h);
-gradient.addColorStop(0, "rgba(237,52,65,0.25)");
-gradient.addColorStop(1, "rgba(237,52,65,0)");
-
-ctx.lineTo(points[points.length - 1].x, h);
-ctx.lineTo(points[0].x, h);
-ctx.closePath();
-ctx.fillStyle = gradient;
-ctx.fill();
-
-const last = points[points.length - 1];
-ctx.beginPath();
-ctx.arc(last.x, last.y, 4, 0, Math.PI * 2);
-ctx.fillStyle = "#ed3441";
-ctx.fill();
+  const last = points[points.length - 1];
+  ctx.beginPath(); ctx.arc(last.x, last.y, 4, 0, Math.PI * 2);
+  ctx.fillStyle = "#ed3441"; ctx.fill();
 }
 
 document.querySelectorAll(".period").forEach(b=>{
-b.addEventListener("click", ()=>{
-chartPeriod = Number(b.dataset.period);
-document.querySelectorAll(".period").forEach(x=>x.classList.toggle("active", x === b));
-drawChart();
-});
+  b.addEventListener("click", ()=>{
+    chartPeriod = Number(b.dataset.period);
+    document.querySelectorAll(".period").forEach(x=>x.classList.toggle("active", x === b));
+    drawChart();
+  });
 });
 
 function showSaved(){
-try{
-const saved = JSON.parse(localStorage.getItem(KEY));
-if(saved && Number.isFinite(saved.rate)){
-rate = saved.rate;
-if(Number.isFinite(saved.feePercent)) feePercent = saved.feePercent;
-if(typeof saved.botDisabled === "boolean") botDisabled = saved.botDisabled;
-priceEl.textContent = formatPrice(rate);
-statusEl.textContent = t("saved");
-statusEl.className = "status";
-updateMaintenanceBanner();
-calc("coin");
-updateTime();
-updateLive();
-}
-}catch(e){}
+  try{
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if(saved && Number.isFinite(saved.rate)){
+      rate = saved.rate;
+      if(Number.isFinite(saved.feePercent)) feePercent = saved.feePercent;
+      if(typeof saved.botDisabled === "boolean") botDisabled = saved.botDisabled;
+      priceEl.textContent = formatPrice(rate);
+      statusEl.textContent = t("saved");
+      statusEl.className = "status";
+      updateMaintenanceBanner();
+      calc("coin");
+      updateTime();
+      updateLive();
+    }
+  }catch(e){}
 }
 
 async function fetchFromWorkerOrFallback(){
-try{
-const res = await fetch(`${WORKER_URL}/api/public`, { cache:"no-store" });
-if(res.ok){
-const data = await res.json();
-if(data && data.success && Number(data.uah) > 0){
-return {
-rate: Number(data.uah),
-feePercent: Number.isFinite(Number(data.feePercent)) ? Number(data.feePercent) : 3,
-botDisabled: Boolean(data.botDisabled),
-source: data.source || "SPIDEX Worker",
-time: data.updated ? Date.parse(data.updated) : Date.now()
-};
-}
-}
-}catch(_){}
+  try{
+    const res = await fetch(`${WORKER_URL}/api/public`, { cache:"no-store" });
+    if(res.ok){
+      const data = await res.json();
+      if(data && data.success && Number(data.uah) > 0){
+        return {
+          rate: Number(data.uah),
+          feePercent: Number.isFinite(Number(data.feePercent)) ? Number(data.feePercent) : 5,
+          botDisabled: Boolean(data.botDisabled),
+          source: data.source || "SPIDEX Worker",
+          time: data.updated ? Date.parse(data.updated) : Date.now()
+        };
+      }
+    }
+  }catch(_){}
 
-const cgRes = await fetch(COINGECKO_API, { cache:"no-store" });
-if(!cgRes.ok) throw new Error("HTTP " + cgRes.status);
-const cgData = await cgRes.json();
-const val = Number(cgData?.["the-open-network"]?.uah);
-if(!Number.isFinite(val) || val <= 0) throw new Error("Invalid rate");
+  const cgRes = await fetch(COINGECKO_API, { cache:"no-store" });
+  if(!cgRes.ok) throw new Error("HTTP " + cgRes.status);
+  const cgData = await cgRes.json();
+  const val = Number(cgData?.["the-open-network"]?.uah);
+  if(!Number.isFinite(val) || val <= 0) throw new Error("Invalid rate");
 
-return {
-rate: val,
-feePercent,
-botDisabled,
-source: "CoinGecko",
-time: (cgData?.["the-open-network"]?.last_updated_at || Math.floor(Date.now() / 1000)) * 1000
-};
+  return {
+    rate: val, feePercent, botDisabled, source: "CoinGecko",
+    time: (cgData?.["the-open-network"]?.last_updated_at || Math.floor(Date.now() / 1000)) * 1000
+  };
 }
 
 async function load(){
-if(busy) return;
-busy = true;
-btn.disabled = true;
-statusEl.textContent = t("getting");
-statusEl.className = "status";
+  if(busy) return;
+  busy = true; btn.disabled = true;
+  statusEl.textContent = t("getting"); statusEl.className = "status";
+  try{
+    const result = await fetchFromWorkerOrFallback();
+    rate = result.rate;
+    feePercent = result.feePercent;
+    botDisabled = result.botDisabled;
+    autoSecondsLeft = 120;
 
-try{
-const result = await fetchFromWorkerOrFallback();
-rate = result.rate;
-feePercent = result.feePercent;
-botDisabled = result.botDisabled;
+    localStorage.setItem(KEY, JSON.stringify({ rate, feePercent, botDisabled, time: result.time }));
+    saveHistory(rate);
+    updateRateDelta(rate);
+    updateMaintenanceBanner();
 
-localStorage.setItem(KEY, JSON.stringify({
-rate,
-feePercent,
-botDisabled,
-time: result.time
-}));
+    priceEl.textContent = formatPrice(rate);
+    statusEl.innerHTML = '<span class="status-dot"></span>' + t("success") + ` (${escapeHtml(result.source)})`;
+    statusEl.className = "status ok";
 
-saveHistory(rate);
-updateMaintenanceBanner();
-
-priceEl.textContent = formatPrice(rate);
-statusEl.innerHTML = '<span class="status-dot"></span>' + t("success") + ` (${escapeHtml(result.source)})`;
-statusEl.className = "status ok";
-
-updateTime();
-updateLive();
-calc("coin");
-drawChart();
-}catch(error){
-statusEl.textContent = (rate ? t("failed") : t("noPrice")) + " " + error.message;
-statusEl.className = "status bad";
-}finally{
-busy = false;
-btn.disabled = false;
-}
+    updateTime(); updateLive(); calc("coin"); drawChart();
+  }catch(error){
+    statusEl.textContent = (rate ? t("failed") : t("noPrice")) + " " + error.message;
+    statusEl.className = "status bad";
+  }finally{
+    busy = false; btn.disabled = false;
+  }
 }
 
 document.getElementById("refresh").addEventListener("click", load);
 
 document.getElementById("copy").addEventListener("click", async()=>{
-if(!rate){
-statusEl.textContent = t("noPrice");
-return;
-}
-try{
-await navigator.clipboard.writeText("TON/UAH: " + rate.toFixed(2) + " UAH");
-statusEl.textContent = t("copySuccess");
-statusEl.className = "status ok";
-}catch(e){
-statusEl.textContent = t("copyError");
-statusEl.className = "status bad";
-}
+  if(!rate){ showToast(t("noPrice")); return; }
+  try{
+    await navigator.clipboard.writeText("TON/UAH: " + rate.toFixed(2) + " UAH");
+    showToast(t("copySuccess"));
+  }catch(e){
+    showToast(t("copyError"));
+  }
 });
+
+document.getElementById("shareSiteBtn").addEventListener("click", async()=>{
+  try{
+    await navigator.clipboard.writeText(window.location.href);
+    showToast(t("siteCopied"));
+  }catch(_){
+    showToast(t("copyError"));
+  }
+});
+
+// Автообновление с таймером
+setInterval(()=>{
+  updateStaleBadge();
+  const toggle = document.getElementById("autoRefreshToggle");
+  const cdEl = document.getElementById("autoCountdown");
+  if(!toggle?.checked){
+    if(cdEl) cdEl.textContent = "—";
+    return;
+  }
+  autoSecondsLeft -= 1;
+  if(autoSecondsLeft <= 0){
+    load();
+    autoSecondsLeft = 120;
+  }
+  const m = String(Math.floor(autoSecondsLeft / 60)).padStart(2, "0");
+  const s = String(autoSecondsLeft % 60).padStart(2, "0");
+  if(cdEl) cdEl.textContent = `${m}:${s}`;
+}, 1000);
 
 // ---------- SCAM-LIST & REVIEWS ----------
 
 function renderScamList(){
-const container = document.getElementById("scamListContainer");
-if(!container) return;
+  const container = document.getElementById("scamListContainer");
+  if(!container) return;
 
-const query = String(document.getElementById("scamSearch")?.value || "")
-.trim()
-.replace(/^@/, "")
-.toLowerCase();
+  const rawQuery = String(document.getElementById("scamSearch")?.value || "").trim().replace(/^@/, "");
+  const query = rawQuery.toLowerCase();
 
-const filtered = query
-? scamItems.filter(it =>
-String(it.scamId || "").toLowerCase().includes(query) ||
-String(it.scamUsername || "").replace(/^@/, "").toLowerCase().includes(query)
-)
-: scamItems;
+  const filtered = query
+    ? scamItems.filter(it =>
+        String(it.scamId || "").toLowerCase().includes(query) ||
+        String(it.scamUsername || "").replace(/^@/, "").toLowerCase().includes(query)
+      )
+    : scamItems;
 
-if(!scamItems.length){
-container.innerHTML = `<p class="muted">${escapeHtml(t("scamEmpty"))}</p>`;
-return;
-}
+  if(!scamItems.length){ container.innerHTML = `<p class="muted">${escapeHtml(t("scamEmpty"))}</p>`; return; }
+  if(!filtered.length){ container.innerHTML = `<p class="muted">${escapeHtml(t("scamNotFound"))}</p>`; return; }
 
-if(!filtered.length){
-container.innerHTML = `<p class="muted">${escapeHtml(t("scamNotFound"))}</p>`;
-return;
-}
+  container.innerHTML = filtered.map((it, idx) => {
+    const uname = highlightMatch(it.scamUsername || "", rawQuery);
+    const sid = highlightMatch(it.scamId || "", rawQuery);
+    const reason = escapeHtml(it.reasonText || "");
+    const code = it.code ? `<code>${escapeHtml(it.code)}</code>` : "";
+    return (
+      `<div class="scam-item">` +
+      `<div class="scam-meta"><span>🚨 SPIDEX SCAM-LIST ${code}</span>` +
+      `<button class="mini-btn scam-copy-btn" data-idx="${idx}">${escapeHtml(t("scamCopy"))}</button></div>` +
+      `<div class="scam-lines">SKAMER - ${uname}\nid - [${sid}]\n\n${escapeHtml(t("scamReason"))} - ${reason}</div>` +
+      `</div>`
+    );
+  }).join("");
 
-container.innerHTML = filtered.map(it => {
-const uname = escapeHtml(it.scamUsername || "");
-const sid = escapeHtml(it.scamId || "");
-const reason = escapeHtml(it.reasonText || "");
-const code = it.code ? `<code>${escapeHtml(it.code)}</code>` : "";
-return (
-`<div class="scam-item">` +
-`<div class="scam-meta"><span>🚨 SPIDEX SCAM-LIST</span><span>${code}</span></div>` +
-`<div class="scam-lines">SKAMER - ${uname}\nid - [${sid}]\n\n${escapeHtml(t("scamReason"))} - ${reason}</div>` +
-`</div>`
-);
-}).join("");
+  container.querySelectorAll(".scam-copy-btn").forEach(b=>{
+    b.addEventListener("click", async()=>{
+      const item = filtered[Number(b.dataset.idx)];
+      if(!item) return;
+      const txt = `SKAMER - ${item.scamUsername || ""}\nid - [${item.scamId || ""}]\n${t("scamReason")} - ${item.reasonText || ""}`;
+      try{
+        await navigator.clipboard.writeText(txt);
+        showToast(t("scamCopied"));
+      }catch(_){
+        showToast(t("copyError"));
+      }
+    });
+  });
 }
 
 async function loadScamList(){
-const container = document.getElementById("scamListContainer");
-if(container && !scamItems.length){
-container.innerHTML = `<p class="muted">${escapeHtml(t("scamLoading"))}</p>`;
-}
-try{
-const res = await fetch(`${WORKER_URL}/api/scam`, { cache:"no-store" });
-const data = await res.json();
-if(data && data.success && Array.isArray(data.items)){
-scamItems = data.items;
-}
-}catch(_){}
-renderScamList();
+  const container = document.getElementById("scamListContainer");
+  if(container && !scamItems.length) container.innerHTML = `<p class="muted">${escapeHtml(t("scamLoading"))}</p>`;
+  try{
+    const res = await fetch(`${WORKER_URL}/api/scam`, { cache:"no-store" });
+    const data = await res.json();
+    if(data && data.success && Array.isArray(data.items)) scamItems = data.items;
+  }catch(_){}
+  renderScamList();
 }
 
 function renderReviews(){
-const container = document.getElementById("reviewsContainer");
-if(!container) return;
+  const container = document.getElementById("reviewsContainer");
+  if(!container) return;
+  if(!reviewItems.length){ container.innerHTML = `<p class="muted">${escapeHtml(t("reviewsEmpty"))}</p>`; return; }
 
-if(!reviewItems.length){
-container.innerHTML = `<p class="muted">${escapeHtml(t("reviewsEmpty"))}</p>`;
-return;
-}
-
-container.innerHTML = reviewItems.map(r => {
-const num = escapeHtml(r.num ?? "");
-const uname = escapeHtml(r.username || "нет");
-const text = escapeHtml(r.text || "");
-return (
-`<div class="review-item">` +
-`<div class="review-meta"><b>#${num}</b><span>${uname}</span></div>` +
-`<p class="review-text">${text}</p>` +
-`</div>`
-);
-}).join("");
+  container.innerHTML = reviewItems.map(r => (
+    `<div class="review-item">` +
+    `<div class="review-meta"><b>#${escapeHtml(r.num ?? "")}</b><span>${escapeHtml(r.username || "нет")}</span></div>` +
+    `<p class="review-text">${escapeHtml(r.text || "")}</p>` +
+    `</div>`
+  )).join("");
 }
 
 async function loadReviews(){
-const container = document.getElementById("reviewsContainer");
-if(container && !reviewItems.length){
-container.innerHTML = `<p class="muted">${escapeHtml(t("reviewsLoading"))}</p>`;
-}
-try{
-const res = await fetch(`${WORKER_URL}/api/reviews`, { cache:"no-store" });
-const data = await res.json();
-if(data && data.success && Array.isArray(data.items)){
-reviewItems = data.items;
-}
-}catch(_){}
-renderReviews();
+  const container = document.getElementById("reviewsContainer");
+  if(container && !reviewItems.length) container.innerHTML = `<p class="muted">${escapeHtml(t("reviewsLoading"))}</p>`;
+  try{
+    const res = await fetch(`${WORKER_URL}/api/reviews`, { cache:"no-store" });
+    const data = await res.json();
+    if(data && data.success && Array.isArray(data.items)) reviewItems = data.items;
+  }catch(_){}
+  renderReviews();
 }
 
 document.getElementById("scamSearchBtn").addEventListener("click", renderScamList);
 document.getElementById("scamSearch").addEventListener("input", renderScamList);
+document.getElementById("scamClearBtn").addEventListener("click", ()=>{
+  document.getElementById("scamSearch").value = "";
+  renderScamList();
+});
 document.getElementById("scamReloadBtn").addEventListener("click", loadScamList);
 document.getElementById("reviewsReloadBtn").addEventListener("click", loadReviews);
 
-// ---------- NAVIGATION & TABS ----------
+// ---------- NAVIGATION, TABS & SCROLL TO TOP ----------
 
 function activate(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active", p.id === id));
-document.querySelectorAll(".tab").forEach(tab=>tab.classList.toggle("active", tab.dataset.target === id));
-if(id === "scam") loadScamList();
-if(id === "reviews") loadReviews();
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active", p.id === id));
+  document.querySelectorAll(".tab").forEach(tab=>tab.classList.toggle("active", tab.dataset.target === id));
+  if(id === "scam") loadScamList();
+  if(id === "reviews") loadReviews();
 }
 
 document.getElementById("details").addEventListener("click", ()=>{
-activate("marketinfo");
-document.querySelector(".tabs").scrollIntoView({ behavior:"smooth" });
+  activate("marketinfo");
+  document.querySelector(".tabs").scrollIntoView({ behavior:"smooth" });
 });
 
 document.querySelectorAll(".tab").forEach(tab=>{
-tab.addEventListener("click", ()=>activate(tab.dataset.target));
+  tab.addEventListener("click", ()=>activate(tab.dataset.target));
 });
 
 document.querySelectorAll("nav a[data-page]").forEach(a=>{
-a.addEventListener("click", e=>{
-e.preventDefault();
-const id = a.dataset.page;
-if(id === "home"){
-window.scrollTo({ top:0, behavior:"smooth" });
-}else if(id === "market"){
-document.getElementById("market").scrollIntoView({ behavior:"smooth" });
-}else{
-activate(id);
-document.querySelector(".tabs").scrollIntoView({ behavior:"smooth" });
-}
+  a.addEventListener("click", e=>{
+    e.preventDefault();
+    const id = a.dataset.page;
+    if(id === "home") window.scrollTo({ top:0, behavior:"smooth" });
+    else if(id === "market") document.getElementById("market").scrollIntoView({ behavior:"smooth" });
+    else { activate(id); document.querySelector(".tabs").scrollIntoView({ behavior:"smooth" }); }
+  });
 });
+
+const toTopBtn = document.getElementById("toTopBtn");
+window.addEventListener("scroll", ()=>{
+  toTopBtn.classList.toggle("show", window.scrollY > 360);
 });
+toTopBtn.addEventListener("click", ()=>window.scrollTo({ top:0, behavior:"smooth" }));
 
 const observer = new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add("visible");
-observer.unobserve(entry.target);
-}
-});
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){ entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+  });
 }, { threshold:.08 });
-
 document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 
 window.addEventListener("resize", drawChart);
@@ -1683,13 +2010,11 @@ load();
 loadScamList();
 loadReviews();
 
-setInterval(load, 120000);
-
 window.addEventListener("load", ()=>{
-setTimeout(()=>{
-document.getElementById("splash").classList.add("hide");
-document.body.classList.remove("loading");
-}, 700);
+  setTimeout(()=>{
+    document.getElementById("splash").classList.add("hide");
+    document.body.classList.remove("loading");
+  }, 700);
 });
 </script>
 
